@@ -72,7 +72,7 @@ Java_java_util_zip_CRC32_updateByteBuffer0(jint crc, jlong address, jint off, ji
 #include <nativehelper/JNIHelp.h>
 #include <nativehelper/jni_macros.h>
 
-static JNINativeMethod gMethods[] = {
+static const JNINativeMethod gMethods[] = {
   CRITICAL_NATIVE_METHOD(Java_java_util_zip_CRC32, update, "(II)I"),
   FAST_NATIVE_METHOD(Java_java_util_zip_CRC32, updateBytes0, "(I[BII)I"),
   CRITICAL_NATIVE_METHOD(Java_java_util_zip_CRC32, updateByteBuffer0, "(IJII)I"),

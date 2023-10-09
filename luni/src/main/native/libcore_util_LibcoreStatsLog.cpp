@@ -57,7 +57,7 @@ static void LibcoreStatsLog_writeRuntimeUnsafeDclReported(
 #endif
 }
 
-static JNINativeMethod gMethods[] = {
+static const JNINativeMethod gMethods[] = {
     NATIVE_METHOD(LibcoreStatsLog, writeRuntimeUnsafeDclReported,
                   "(ILjava/lang/String;Ljava/lang/String;)V"),
 };
