@@ -26,10 +26,11 @@ public final class SocketUtil {
 
     public static void checkIfNetworkUnavailable(SocketException ex) {
         // If the test environment does not have connectivity, the connect() will fail with
-        // ENETUNREACH straight away. In this case, we should not fail the test.
+        // ENETUNREACH or EHOSTUNREACH straight away. In this case, we should not fail the test.
         String msg = ex.getMessage();
         boolean isNetworkUnreachable = (msg != null) &&
-            (msg.contains("ENETUNREACH") || msg.contains("Network is unreachable"));
+            (msg.contains("ENETUNREACH") || msg.contains("Network is unreachable") ||
+             msg.contains("EHOSTUNREACH") || msg.contains("No route to host"));
         Assume.assumeFalse(
                 "Connection failed due to unavailable connectivity in the test environment",
                 isNetworkUnreachable);

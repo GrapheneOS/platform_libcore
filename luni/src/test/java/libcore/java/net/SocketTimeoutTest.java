@@ -78,7 +78,8 @@ public class SocketTimeoutTest {
                 // ENETUNREACH straight away, rather than timing out. In this
                 // case, we should not fail the test.
                 String msg = connectException.getMessage();
-                boolean isNetworkUnreachable = (msg != null) && msg.contains("ENETUNREACH");
+                boolean isNetworkUnreachable = (msg != null) &&
+                            (msg.contains("ENETUNREACH") || msg.contains("EHOSTUNREACH"));
                 Assume.assumeFalse(
                         "Connection failed due to unavailable connectivity in the test environment",
                         isNetworkUnreachable);
