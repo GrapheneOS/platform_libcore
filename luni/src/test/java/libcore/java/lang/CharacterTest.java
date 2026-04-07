@@ -19,6 +19,9 @@ package libcore.java.lang;
 import android.icu.text.UnicodeSet;
 import android.icu.text.UnicodeSetIterator;
 
+import libcore.test.annotation.NonCts;
+import libcore.test.reasons.NonCtsReasons;
+
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.function.IntPredicate;
@@ -243,6 +246,7 @@ public class CharacterTest extends junit.framework.TestCase {
   }
 
   // http://b/9690863
+  @NonCts(bug = 498867260, reason = NonCtsReasons.NON_BREAKING_BEHAVIOR_FIX)
   public void test_isSpaceChar_against_icu4c() throws Exception {
     Method m = Character.class.getDeclaredMethod("isSpaceChar" + "Impl", int.class);
     m.setAccessible(true);
@@ -261,6 +265,7 @@ public class CharacterTest extends junit.framework.TestCase {
   }
 
   // http://b/9690863
+  @NonCts(bug = 498867260, reason = NonCtsReasons.NON_BREAKING_BEHAVIOR_FIX)
   public void test_isWhitespace_against_icu4c() throws Exception {
     Method m = Character.class.getDeclaredMethod("isWhitespace" + "Impl", int.class);
     m.setAccessible(true);
