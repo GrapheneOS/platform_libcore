@@ -228,6 +228,13 @@
   },
   {
     "bug": 498867260,
+    "description": "Test encodes list of field names",
+    "names": [
+      "libcore.android.system.OsConstantsTest#check_no_field_is_missing_in_macro"
+    ]
+  },
+  {
+    "bug": 498867260,
     "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
     "names": [
       "libcore.java.lang.CharacterTest#test_isSpaceChar_against_icu4c",
