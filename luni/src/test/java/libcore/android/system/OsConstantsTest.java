@@ -37,6 +37,9 @@ import static org.junit.Assert.*;
 
 import android.system.OsConstants;
 
+import libcore.test.annotation.NonCts;
+import libcore.test.reasons.NonCtsReasons;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -535,6 +538,10 @@ public class OsConstantsTest {
     }
 
     @Test
+    // Native part of this test (libcore_android_system_OsConstantsTest.cpp) lists all the fields
+    // which are initialized in Java. Because newer ART module might introduce new fields, this test
+    // can fail after ART module update.
+    @NonCts(bug = 498867260, reason = "Test encodes list of field names")
     public void check_no_field_is_missing_in_macro() throws Exception {
         Class<?> osConstantsHolderClass = Class.forName("android.system.OsConstantsHolder");
         Class<?> osConstantsClass = Class.forName("android.system.OsConstants");
