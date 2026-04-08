@@ -69,6 +69,7 @@ import java.util.stream.Stream;
 
 import libcore.junit.junit3.TestCaseWithRules;
 import libcore.junit.util.ResourceLeakageDetector;
+import libcore.test.util.SocketUtil;
 
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -468,9 +469,14 @@ public class SocketTest {
                     s.connect(unreachableIp, 0 /* infinite */);
                     throw new AssertionError(
                             "connect() to address(" + unreachableIp + ") did not block as required");
-                } catch (Exception exception) {
-                    // Return the exception so that it can be inspected.
-                    return exception;
+                } catch (SocketException ex) {
+                    // This will skip the test if the exception indicates network unavailability.
+                    SocketUtil.checkIfNetworkUnavailable(ex);
+                    // If the test is not skipped, return the exception to be inspected.
+                    return ex;
+                } catch (Exception ex) {
+                    // Catch other exceptions if necessary
+                    return ex;
                 }
             };
             Future<Throwable> connectResult = Executors.newSingleThreadScheduledExecutor().submit(connectWorker);
