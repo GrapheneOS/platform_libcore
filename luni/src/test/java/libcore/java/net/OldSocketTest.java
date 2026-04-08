@@ -732,16 +732,14 @@ public class OldSocketTest extends OldSocketTestCase {
         s.bind(new InetSocketAddress(InetAddress.getByName("0.0.0.0"), 0));
 
         assertTrue("ANY address not IPv6: " + s.getLocalSocketAddress(),
-                ((InetSocketAddress) s.getLocalSocketAddress()).getAddress()
-                        instanceof Inet6Address);
+                ((InetSocketAddress) s.getLocalSocketAddress()).getAddress() instanceof Inet6Address);
         s.close();
 
         // now validate the same for getLocalAddress
         s = new Socket();
         s.bind(new InetSocketAddress(InetAddress.getByName("0.0.0.0"), 0));
         assertTrue("ANY address not IPv6: " + s.getLocalSocketAddress(),
-                ((InetSocketAddress) s.getLocalSocketAddress()).getAddress()
-                        instanceof Inet6Address);
+                ((InetSocketAddress) s.getLocalSocketAddress()).getAddress() instanceof Inet6Address);
         s.close();
     }
 
@@ -969,8 +967,7 @@ public class OldSocketTest extends OldSocketTestCase {
 
         byte[] theBytes = { 0, 0, 0, 0 };
         SocketAddress theAddress = new InetSocketAddress(InetAddress.getLocalHost(), 0);
-        SocketAddress nonConnectableAddress = new InetSocketAddress(
-                InetAddress.getByAddress(theBytes), 0);
+        SocketAddress nonConnectableAddress = new InetSocketAddress(InetAddress.getByAddress(theBytes), 0);
         SocketAddress nonReachableAddress = UNREACHABLE_ADDRESS;
         SocketAddress invalidType = new mySocketAddress();
 
@@ -1128,8 +1125,7 @@ public class OldSocketTest extends OldSocketTestCase {
         // start by validating the error checks
         byte[] theBytes = { 0, 0, 0, 0 };
         SocketAddress theAddress = new InetSocketAddress(InetAddress.getLocalHost(), 0);
-        SocketAddress nonConnectableAddress = new InetSocketAddress(
-                InetAddress.getByAddress(theBytes), 0);
+        SocketAddress nonConnectableAddress = new InetSocketAddress(InetAddress.getByAddress(theBytes), 0);
         SocketAddress nonReachableAddress = UNREACHABLE_ADDRESS;
         SocketAddress invalidType = new mySocketAddress();
 
@@ -1204,19 +1200,18 @@ public class OldSocketTest extends OldSocketTestCase {
         try (Socket theSocket = new Socket()) {
             try {
                 theSocket.connect(nonReachableAddress, 200);
-                fail("No interrupted exception when connecting to address nobody listening on "
-                        + "with short timeout 200: ");
+                fail("No interrupted exception when connecting to address nobody listening on with short timeout 200: ");
             } catch (ConnectException ce) {
                 SocketUtil.checkIfNetworkUnavailable(ce);
                 // some networks will quickly reset the TCP connection attempt to this fake IP
                 assertTrue(
-                    "Wrong exception when connecting to address nobody listening on "
-                        + "with short timeout 200: " + ce.toString(),
+                    "Wrong exception when connecting to address nobody listening on with short timeout 200: "
+                        + ce.toString(),
                     (ce.getMessage() != null && ce.getMessage().contains("ECONNREFUSED")));
             } catch (Exception e) {
                 assertTrue(
-                    "Wrong exception when connecting to address nobody listening on "
-                        + "with short timeout 200: " + e.toString(),
+                    "Wrong exception when connecting to address nobody listening on with short timeout 200: "
+                        + e.toString(),
                     (e instanceof SocketTimeoutException));
             }
         }
@@ -1227,19 +1222,18 @@ public class OldSocketTest extends OldSocketTestCase {
         try (Socket theSocket = new Socket()) {
             try {
                 theSocket.connect(nonReachableAddress, 40);
-                fail("No interrupted exception when connecting to address nobody listening on "
-                        + "with short timeout 40: ");
+                fail("No interrupted exception when connecting to address nobody listening on with short timeout 40: ");
             } catch (ConnectException ce) {
                 SocketUtil.checkIfNetworkUnavailable(ce);
                 // some networks will quickly reset the TCP connection attempt to this fake IP
                 assertTrue(
-                    "Wrong exception when connecting to address nobody listening on "
-                        + "with short timeout 40: " + ce.toString(),
+                    "Wrong exception when connecting to address nobody listening on with short timeout 40: "
+                        + ce.toString(),
                     (ce.getMessage() != null && ce.getMessage().contains("ECONNREFUSED")));
             } catch (Exception e) {
                 assertTrue(
-                    "Wrong exception when connecting to address nobody listening on "
-                        + "with short timeout 40: " + e.toString(),
+                    "Wrong exception when connecting to address nobody listening on with short timeout 40: "
+                        + e.toString(),
                     (e instanceof SocketTimeoutException));
             }
         }
@@ -1367,43 +1361,35 @@ public class OldSocketTest extends OldSocketTestCase {
             }
         }
 
-        try (final Socket theSocket = new Socket();
-             ServerSocket serverSocket = new ServerSocket(0)) {
+        // Now try to set options while we are connecting
+        try (final Socket theSocket = new Socket()) {
             // Force SocketImpl creation to prevent race between connect() and setSoTimeout()
             // creating it. b/144258500
             theSocket.getSoTimeout();
-
-            // Create a server socket to connect to, but never accept the connection.
-            SocketAddress targetAddress = serverSocket.getLocalSocketAddress();
-
             final SocketConnector connector
-                = new SocketConnector(5000, theSocket, targetAddress);
+                = new SocketConnector(5000, theSocket, UNREACHABLE_ADDRESS);
             connector.start();
-            connector.await(); // Wait for connect() to be called
-
-            // Give a moment for the connect() call to block in the other thread.
-            Thread.sleep(100);
-
-            assertFalse("Socket should not be closed while connect is pending",
-                    theSocket.isClosed());
+            connector.await();
             theSocket.setSoTimeout(1000);
-            assertTrue("Failed to set SO_TIMEOUT to 1000 while connecting, value is: "
-                            + theSocket.getSoTimeout(),
+            Thread.sleep(10);
+            // The socket would still try to reach UNREACHABLE_ADDRESS, unless the network is
+            // unavailable.
+            assertFalse("Socket closed early, network probably unavailable",
+                theSocket.isClosed());
+            assertTrue("Socket option not set during connect: 10 ",
                     Math.abs(1000 - theSocket.getSoTimeout()) <= 10);
-
             Thread.sleep(50);
-            assertFalse("Socket should not be closed while connect is pending",
-                    theSocket.isClosed());
+            // The socket would still try to reach UNREACHABLE_ADDRESS, unless the network is
+            // unavailable.
+            assertFalse("Socket closed early, network probably unavailable",
+                theSocket.isClosed());
             theSocket.setSoTimeout(2000);
-            assertTrue("Failed to set SO_TIMEOUT to 2000 while connecting, value is: "
-                            + theSocket.getSoTimeout(),
+            assertTrue("Socket option not set during connect: 50 ",
                     Math.abs(2000 - theSocket.getSoTimeout()) <= 10);
-
             connector.join();
             Exception e = exceptionRef.get();
             if (!(e instanceof SocketTimeoutException)) {
-                fail("Expected SocketTimeoutException because the server never accepts, but got: "
-                        + (e != null ? printStackTraceToString(e) : "null"));
+                fail(printStackTraceToString(e));
             }
         }
     }
