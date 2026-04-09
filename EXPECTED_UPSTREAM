@@ -1029,7 +1029,7 @@ ojluni/src/main/java/java/util/TooManyListenersException.java,jdk25u/jdk-25.0.1-
 ojluni/src/main/java/java/util/TreeMap.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/java/util/TreeMap.java
 ojluni/src/main/java/java/util/TreeSet.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/java/util/TreeSet.java
 ojluni/src/main/java/java/util/Tripwire.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/java/util/Tripwire.java
-ojluni/src/main/java/java/util/UUID.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/java/util/UUID.java
+ojluni/src/main/java/java/util/UUID.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/java/util/UUID.java
 ojluni/src/main/java/java/util/UnknownFormatConversionException.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/java/util/UnknownFormatConversionException.java
 ojluni/src/main/java/java/util/UnknownFormatFlagsException.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/java/util/UnknownFormatFlagsException.java
 ojluni/src/main/java/java/util/Vector.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/java/util/Vector.java
@@ -1477,6 +1477,7 @@ ojluni/src/main/java/jdk/internal/ref/PhantomCleanable.java,jdk11u/jdk-11.0.26-g
 ojluni/src/main/java/jdk/internal/reflect/CallerSensitive.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/reflect/CallerSensitive.java
 ojluni/src/main/java/jdk/internal/reflect/Reflection.java,jdk11u/jdk-11.0.26-ga,src/java.base/share/classes/jdk/internal/reflect/Reflection.java
 ojluni/src/main/java/jdk/internal/util/ArraysSupport.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/util/ArraysSupport.java
+ojluni/src/main/java/jdk/internal/util/ByteArrayLittleEndian.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/util/ByteArrayLittleEndian.java
 ojluni/src/main/java/jdk/internal/util/HexDigits.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/util/HexDigits.java
 ojluni/src/main/java/jdk/internal/util/NullableKeyValueHolder.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/util/NullableKeyValueHolder.java
 ojluni/src/main/java/jdk/internal/util/Preconditions.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/jdk/internal/util/Preconditions.java
