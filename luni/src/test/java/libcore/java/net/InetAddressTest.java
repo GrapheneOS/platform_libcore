@@ -281,7 +281,16 @@ public class InetAddressTest {
     //   sudo sysctl -w net.ipv4.ping_group_range="0 65535"
     @Test
     public void test_isReachable_by_ICMP() throws Exception {
-        InetAddress[] inetAddresses = InetAddress.getAllByName("www.google.com");
+        InetAddress[] inetAddresses;
+        try {
+            inetAddresses = InetAddress.getAllByName("www.google.com");
+        } catch (UnknownHostException ex) {
+            // Skip the test if DNS resolution fails, likely due to network issues (e.g. EAI_NODATA)
+            Assume.assumeNoException(
+                "Skipping test: Failed to resolve www.google.com, network or DNS might be "
+                + "unavailable.", ex);
+            return; // Should be unreachable due to the assumption failure
+        }
         assertTrue("Failed to resolve www.google.com", inetAddresses.length > 0);
         for (InetAddress ia : inetAddresses) {
             // ICMP is not reliable, allow 5 attempts to each IP address before failing.
