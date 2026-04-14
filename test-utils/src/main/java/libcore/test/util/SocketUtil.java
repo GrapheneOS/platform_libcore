@@ -17,10 +17,19 @@
 package libcore.test.util;
 
 import java.net.SocketException;
+import java.util.Arrays;
 
 import org.junit.Assume;
 
 public final class SocketUtil {
+
+    private static final String[] UNREACHABLE_MESSAGES = {
+        "ENETUNREACH",
+        "Network is unreachable",
+        "EHOSTUNREACH",
+        "No route to host",
+        "Host unreachable"
+    };
 
     private SocketUtil() {}
 
@@ -28,9 +37,8 @@ public final class SocketUtil {
         // If the test environment does not have connectivity, the connect() will fail with
         // ENETUNREACH or EHOSTUNREACH straight away. In this case, we should not fail the test.
         String msg = ex.getMessage();
-        boolean isNetworkUnreachable = (msg != null) &&
-            (msg.contains("ENETUNREACH") || msg.contains("Network is unreachable") ||
-             msg.contains("EHOSTUNREACH") || msg.contains("No route to host"));
+        boolean isNetworkUnreachable = msg != null &&
+            Arrays.stream(UNREACHABLE_MESSAGES).anyMatch(msg::contains);
         Assume.assumeFalse(
                 "Connection failed due to unavailable connectivity in the test environment",
                 isNetworkUnreachable);
