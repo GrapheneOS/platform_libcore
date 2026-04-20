@@ -22,6 +22,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import junit.framework.TestCase;
 
 public class OldThreadGroupTest extends TestCase implements Thread.UncaughtExceptionHandler {
@@ -237,28 +239,36 @@ public class OldThreadGroupTest extends TestCase implements Thread.UncaughtExcep
     /**
      * java.lang.ThreadGroup#interrupt()
      */
-    private static boolean interrupted = false;
+    private volatile boolean interrupted = false;
     public void test_interrupt() {
-
+        interrupted = false;
+        final CountDownLatch latch = new CountDownLatch(1);
         Thread.setDefaultUncaughtExceptionHandler(this);
         ThreadGroup tg = new ThreadGroup("interrupt");
         Thread t1 = new Thread(tg, new Runnable() {
             public void run() {
+                latch.countDown();
                 try {
-                    Thread.sleep(5000);
+                    Thread.sleep(5_000);
                 } catch (InterruptedException e) {
-                    fail("ok");
+                    interrupted = true;
                 }
             }
         });
         assertFalse("Incorrect state of thread", interrupted);
         t1.start();
-        assertFalse("Incorrect state of thread", interrupted);
-        t1.interrupt();
         try {
-            t1.join();
+            assertTrue("Timed out waiting for thread to start", latch.await(5, TimeUnit.SECONDS));
+        } catch (InterruptedException e) {
+            fail("unexpected interrupt");
+        }
+        assertFalse("Incorrect state of thread", interrupted);
+        tg.interrupt();
+        try {
+            t1.join(5_000);
         } catch (InterruptedException e) {
         }
+        assertFalse("Thread failed to die", t1.isAlive());
         assertTrue("Incorrect state of thread", interrupted);
         tg.destroy();
     }
