@@ -471,7 +471,12 @@ public class SocketTest {
                             "connect() to address(" + unreachableIp + ") did not block as required");
                 } catch (SocketException ex) {
                     // This will skip the test if the exception indicates network unavailability.
-                    SocketUtil.checkIfNetworkUnavailable(ex);
+                    try {
+                        SocketUtil.checkIfNetworkUnavailable(ex);
+                    } catch (org.junit.AssumptionViolatedException avex) {
+                        // Return the assumption failure so it is handled correctly in the test thread.
+                        return avex;
+                    }
                     // If the test is not skipped, return the exception to be inspected.
                     return ex;
                 } catch (Exception ex) {
