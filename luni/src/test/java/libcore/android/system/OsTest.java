@@ -1894,9 +1894,7 @@ public class OsTest {
 
             if (useReceiveAddr && !clientBound) {
                 // Receiving from an unbound UNIX socket does not return any address.
-                // TODO: on existing releases this throws SocketException, not IAE.
-                // Consider changing back to SocketException to maintain backwards compatibility.
-                assertThrows(IllegalArgumentException.class,
+                assertThrows(SocketException.class,
                         () -> Os.recvmsg(serverFd, msg, 0));
             } else {
                 int rc = Os.recvmsg(serverFd, msg, 0);
@@ -1952,9 +1950,7 @@ public class OsTest {
             if (useReceiveAddr) {
                 try {
                     Os.recvmsg(acceptedFd, msg, 0);
-                } catch (IllegalArgumentException expected) {
-                    // TODO: on existing releases this throws SocketException, not IAE.
-                    // Consider changing back to SocketException to maintain backwards compatibility.
+                } catch (SocketException expected) {
                 }
             } else {
                 int rc = Os.recvmsg(acceptedFd, msg, 0);

@@ -2287,13 +2287,18 @@ static jint Linux_recvmsg(JNIEnv* env, jobject, jobject javaFd, jobject structMs
     }
 
     if (javaSocketAddress) {
-        sockaddr_storage* interfaceAddr = NULL;
-        if (!scopedMsghdrValue.isNameLenValid()) {
+        // In some cases (connected sockets, UNIX dgram sockets with unbound peer, ...) the kernel
+        // does not populate msg_name and sets msg_namelen to zero. There's no correct value to
+        // write to javaSocketAddress. Throw SocektException, which matches the historical
+        // behaviour from when recvmsg only supported AF_INET and AF_INET6 sockets.
+        // Without this check, the code would throw IllegalArgumentException later when
+        // fillInetSocketAddress calls sockaddrToInetAddress or getUnixSocketPath.
+        if (scopedMsghdrValue.getObject().msg_namelen == 0) {
             jniThrowException(env, "java/net/SocketException",
                                    "unknown socket address type");
-                return -1;
+            return -1;
         }
-
+        sockaddr_storage* interfaceAddr = NULL;
         interfaceAddr = reinterpret_cast<sockaddr_storage*>(scopedMsghdrValue.getObject().msg_name);
         if (fillSocketAddress(env, javaSocketAddress, *interfaceAddr,
                 scopedMsghdrValue.getObject().msg_namelen) == false) {
