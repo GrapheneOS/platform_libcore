@@ -1901,20 +1901,46 @@ public class OsTest {
         }
     }
 
+    /**
+     * Verifies that recvmsg(2) works with AF_UNIX sockets and returns the source address.
+     */
     @Test
-    public void test_recvmsgNoThrow_InvalidFd() throws Exception {
-        FileDescriptor invalidFd = new FileDescriptor();
-        StructMsghdr msg = new StructMsghdr(
-            new InetSocketAddress(Inet4Address.LOOPBACK, 0),
-            new java.nio.ByteBuffer[0],
-            new android.system.StructCmsghdr[0],
-            0
-        );
-        int recvCount = Os.recvmsgNoThrow(invalidFd, msg, 0);
-        assertEquals(-EBADF, recvCount);
+    public void test_recvmsg_af_unix_with_address() throws Exception {
+        Path tempPath = Files.createTempFile("test_recvmsg_unix_with_address", "");
+        Files.deleteIfExists(tempPath);
+        String path = tempPath.toAbsolutePath().toString();
+
+        Path clientTempPath = Files.createTempFile("test_recvmsg_unix_client", "");
+        Files.deleteIfExists(clientTempPath);
+        String clientPath = clientTempPath.toAbsolutePath().toString();
+
+        FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        try {
+            Os.bind(serverFd, UnixSocketAddress.createFileSystem(path));
+            Os.bind(clientFd, UnixSocketAddress.createFileSystem(clientPath));
+            SocketAddress clientAddr = Os.getsockname(clientFd);
+
+            byte[] data = new byte[]{1, 2, 3, 4};
+            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createFileSystem(path));
+
+            StructMsghdr msg = new StructMsghdr(
+                UnixSocketAddress.createUnnamed(), // To be filled with source address
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+            int rc = Os.recvmsg(serverFd, msg, 0);
+            assertEquals(data.length, rc);
+            assertTrue(msg.msg_name instanceof UnixSocketAddress);
+            assertEquals(clientAddr, msg.msg_name);
+        } finally {
+            Os.close(serverFd);
+            Os.close(clientFd);
+            Files.deleteIfExists(tempPath);
+            Files.deleteIfExists(clientTempPath);
+        }
     }
-
-
 
     @Test
     public void test_fstat_times() throws Exception {

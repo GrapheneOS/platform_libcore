@@ -53,11 +53,21 @@ public:
         if (mMsghdrValue.msg_name == NULL) {
             return false;
         }
-        if ((mMsghdrValue.msg_namelen != sizeof(sockaddr_in6)) &&
-            (mMsghdrValue.msg_namelen != sizeof(sockaddr_in))) {
-            return false;
+        if (static_cast<size_t>(mMsghdrValue.msg_namelen) < sizeof(sa_family_t)) {
+            return mMsghdrValue.msg_namelen == 0;
         }
-        return true;
+
+        const sockaddr* sa = static_cast<const sockaddr*>(mMsghdrValue.msg_name);
+        if (sa->sa_family == AF_INET) {
+            return mMsghdrValue.msg_namelen == sizeof(sockaddr_in);
+        } else if (sa->sa_family == AF_INET6) {
+            return mMsghdrValue.msg_namelen == sizeof(sockaddr_in6);
+        } else if (sa->sa_family == AF_UNIX) {
+            return static_cast<size_t>(mMsghdrValue.msg_namelen) <= sizeof(sockaddr_un);
+        } else if (sa->sa_family == AF_UNSPEC) {
+            return true;
+        }
+        return false;
     }
 
 private:
