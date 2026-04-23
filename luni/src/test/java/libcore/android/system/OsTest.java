@@ -1838,7 +1838,7 @@ public class OsTest {
              DatagramSocket srcSock = new DatagramSocket()) {
             srcSock.send(new DatagramPacket(new byte[0], 0, ds.getLocalSocketAddress()));
 
-            android.system.StructMsghdr msg = new android.system.StructMsghdr(
+            StructMsghdr msg = new StructMsghdr(
                 new InetSocketAddress(),
                 new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
                 null,
@@ -1856,7 +1856,7 @@ public class OsTest {
         try (DatagramSocket ds = new DatagramSocket()) {
             FileDescriptor fd = ds.getFileDescriptor$();
             Os.fcntlInt(fd, F_SETFL, O_NONBLOCK);
-            android.system.StructMsghdr msg = new android.system.StructMsghdr(
+            StructMsghdr msg = new StructMsghdr(
                 new InetSocketAddress(),
                 new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
                 null,
@@ -1867,10 +1867,44 @@ public class OsTest {
         }
     }
 
+    /**
+     * Verifies that recvmsg(2) works with AF_UNIX sockets.
+     * This test ensures that the native recvmsg implementation can successfully
+     * receive data over a Unix domain socket.
+     */
+    @Test
+    public void test_recvmsg_af_unix() throws Exception {
+        Path tempPath = Files.createTempFile("test_recvmsg_unix", "");
+        Files.deleteIfExists(tempPath);
+        String path = tempPath.toAbsolutePath().toString();
+
+        FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        try {
+            Os.bind(serverFd, UnixSocketAddress.createFileSystem(path));
+            byte[] data = new byte[]{1, 2, 3, 4};
+            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createFileSystem(path));
+
+            StructMsghdr msg = new StructMsghdr(
+                null, // No need to receive source address for this test
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+            int rc = Os.recvmsg(serverFd, msg, 0);
+            assertEquals(data.length, rc);
+            assertEquals(data[0], msg.msg_iov[0].get(0));
+        } finally {
+            Os.close(serverFd);
+            Os.close(clientFd);
+            Files.deleteIfExists(tempPath);
+        }
+    }
+
     @Test
     public void test_recvmsgNoThrow_InvalidFd() throws Exception {
         FileDescriptor invalidFd = new FileDescriptor();
-        android.system.StructMsghdr msg = new android.system.StructMsghdr(
+        StructMsghdr msg = new StructMsghdr(
             new InetSocketAddress(Inet4Address.LOOPBACK, 0),
             new java.nio.ByteBuffer[0],
             new android.system.StructCmsghdr[0],

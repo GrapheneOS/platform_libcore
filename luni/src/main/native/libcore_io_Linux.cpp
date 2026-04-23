@@ -2276,8 +2276,7 @@ static jint Linux_recvmsg(JNIEnv* env, jobject, jobject javaFd, jobject structMs
     jobject javaSocketAddress = env->GetObjectField(structMsghdr, msgNameFid);
     if (javaSocketAddress) {
         // client want to get source address, then set msg_name and msg_namelen.
-        scopedMsghdrValue.setMsgNameAndLen(reinterpret_cast<sockaddr*>(&ss),
-                                              sizeof(sockaddr_in6));
+        scopedMsghdrValue.setMsgNameAndLen(reinterpret_cast<sockaddr*>(&ss), sizeof(ss));
     }
 
     rc = NET_FAILURE_RETRY(env, ssize_t, recvmsg, javaFd, \
@@ -2332,7 +2331,7 @@ static jint Linux_recvmsgNoThrow(JNIEnv* env, jobject, jobject javaFd, jobject s
     if (javaSocketAddress) {
         // client want to get source address, then set msg_name and msg_namelen.
         scopedMsghdrValue.setMsgNameAndLen(reinterpret_cast<sockaddr*>(&ss),
-                                              sizeof(sockaddr_in6));
+                                              sizeof(ss));
     }
 
     ssize_t rc = IO_FAILURE_RETRY_NOTHROW(env, ssize_t, recvmsg, javaFd, &scopedMsghdrValue.getObject(), flags);
@@ -2344,12 +2343,18 @@ static jint Linux_recvmsgNoThrow(JNIEnv* env, jobject, jobject javaFd, jobject s
     if (javaSocketAddress) {
         sockaddr_storage* interfaceAddr = NULL;
         interfaceAddr = reinterpret_cast<sockaddr_storage*>(scopedMsghdrValue.getObject().msg_name);
-        fillSocketAddress(env, javaSocketAddress, *interfaceAddr,
-                scopedMsghdrValue.getObject().msg_namelen);
+        if (fillSocketAddress(env, javaSocketAddress, *interfaceAddr,
+                scopedMsghdrValue.getObject().msg_namelen) == false) {
+            // Return to throw the pending exception created by fillSocketAddress.
+            return -EINVAL;
+        }
     }
 
-    msghdrCToJava(env, structMsghdr, scopedMsghdrValue.getObject(),
-                            scopedBytesArray);
+    if (msghdrCToJava(env, structMsghdr, scopedMsghdrValue.getObject(),
+                            scopedBytesArray) == false) {
+        // Return to throw the pending exception created by fillSocketAddress.
+        return -EINVAL;
+    }
 
     return static_cast<jint>(rc);
 }

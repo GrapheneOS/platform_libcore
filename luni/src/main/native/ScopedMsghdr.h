@@ -53,8 +53,11 @@ public:
         if (mMsghdrValue.msg_name == NULL) {
             return false;
         }
-        return (mMsghdrValue.msg_namelen == sizeof(sockaddr_in6)) ||
-               (mMsghdrValue.msg_namelen == sizeof(sockaddr_in));
+        if ((mMsghdrValue.msg_namelen != sizeof(sockaddr_in6)) &&
+            (mMsghdrValue.msg_namelen != sizeof(sockaddr_in))) {
+            return false;
+        }
+        return true;
     }
 
 private:
