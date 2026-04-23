@@ -1874,16 +1874,14 @@ public class OsTest {
      */
     @Test
     public void test_recvmsg_af_unix() throws Exception {
-        Path tempPath = Files.createTempFile("test_recvmsg_unix", "");
-        Files.deleteIfExists(tempPath);
-        String path = tempPath.toAbsolutePath().toString();
+        String path = "test_recvmsg_unix";
 
         FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         try {
-            Os.bind(serverFd, UnixSocketAddress.createFileSystem(path));
+            Os.bind(serverFd, UnixSocketAddress.createAbstract(path));
             byte[] data = new byte[]{1, 2, 3, 4};
-            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createFileSystem(path));
+            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createAbstract(path));
 
             StructMsghdr msg = new StructMsghdr(
                 null, // No need to receive source address for this test
@@ -1897,7 +1895,6 @@ public class OsTest {
         } finally {
             Os.close(serverFd);
             Os.close(clientFd);
-            Files.deleteIfExists(tempPath);
         }
     }
 
@@ -1906,23 +1903,18 @@ public class OsTest {
      */
     @Test
     public void test_recvmsg_af_unix_with_address() throws Exception {
-        Path tempPath = Files.createTempFile("test_recvmsg_unix_with_address", "");
-        Files.deleteIfExists(tempPath);
-        String path = tempPath.toAbsolutePath().toString();
-
-        Path clientTempPath = Files.createTempFile("test_recvmsg_unix_client", "");
-        Files.deleteIfExists(clientTempPath);
-        String clientPath = clientTempPath.toAbsolutePath().toString();
+        String path = "test_recvmsg_unix_server";
+        String clientPath = "test_recvmsg_unix_client";
 
         FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         try {
-            Os.bind(serverFd, UnixSocketAddress.createFileSystem(path));
-            Os.bind(clientFd, UnixSocketAddress.createFileSystem(clientPath));
+            Os.bind(serverFd, UnixSocketAddress.createAbstract(path));
+            Os.bind(clientFd, UnixSocketAddress.createAbstract(clientPath));
             SocketAddress clientAddr = Os.getsockname(clientFd);
 
             byte[] data = new byte[]{1, 2, 3, 4};
-            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createFileSystem(path));
+            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createAbstract(path));
 
             StructMsghdr msg = new StructMsghdr(
                 UnixSocketAddress.createUnnamed(), // To be filled with source address
@@ -1937,8 +1929,6 @@ public class OsTest {
         } finally {
             Os.close(serverFd);
             Os.close(clientFd);
-            Files.deleteIfExists(tempPath);
-            Files.deleteIfExists(clientTempPath);
         }
     }
 
