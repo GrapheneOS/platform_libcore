@@ -1867,70 +1867,115 @@ public class OsTest {
         }
     }
 
-    /**
-     * Verifies that recvmsg(2) works with AF_UNIX sockets.
-     * This test ensures that the native recvmsg implementation can successfully
-     * receive data over a Unix domain socket.
-     */
-    @Test
-    public void test_recvmsg_af_unix() throws Exception {
-        String path = "test_recvmsg_unix";
-
-        FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
-        FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
-        try {
-            Os.bind(serverFd, UnixSocketAddress.createAbstract(path));
-            byte[] data = new byte[]{1, 2, 3, 4};
-            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createAbstract(path));
-
-            StructMsghdr msg = new StructMsghdr(
-                null, // No need to receive source address for this test
-                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
-                null,
-                0
-            );
-            int rc = Os.recvmsg(serverFd, msg, 0);
-            assertEquals(data.length, rc);
-            assertEquals(data[0], msg.msg_iov[0].get(0));
-        } finally {
-            Os.close(serverFd);
-            Os.close(clientFd);
-        }
-    }
-
-    /**
-     * Verifies that recvmsg(2) works with AF_UNIX sockets and returns the source address.
-     */
-    @Test
-    public void test_recvmsg_af_unix_with_address() throws Exception {
-        String path = "test_recvmsg_unix_server";
+    private void do_test_recvmsg_af_unix(boolean clientBound, boolean useReceiveAddr)
+            throws Exception {
+        String serverPath = "test_recvmsg_unix_server";
+        UnixSocketAddress serverAddr = UnixSocketAddress.createAbstract(serverPath);
         String clientPath = "test_recvmsg_unix_client";
+        UnixSocketAddress clientAddr = UnixSocketAddress.createAbstract(clientPath);
 
         FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
         try {
-            Os.bind(serverFd, UnixSocketAddress.createAbstract(path));
-            Os.bind(clientFd, UnixSocketAddress.createAbstract(clientPath));
-            SocketAddress clientAddr = Os.getsockname(clientFd);
+            Os.bind(serverFd, serverAddr);
+            if (clientBound) {
+                Os.bind(clientFd, clientAddr);
+            }
 
             byte[] data = new byte[]{1, 2, 3, 4};
-            Os.sendto(clientFd, data, 0, data.length, 0, UnixSocketAddress.createAbstract(path));
+            Os.sendto(clientFd, data, 0, data.length, 0, serverAddr);
 
             StructMsghdr msg = new StructMsghdr(
-                UnixSocketAddress.createUnnamed(), // To be filled with source address
+                useReceiveAddr ? UnixSocketAddress.createUnnamed() : null,
                 new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
                 null,
                 0
             );
-            int rc = Os.recvmsg(serverFd, msg, 0);
-            assertEquals(data.length, rc);
-            assertTrue(msg.msg_name instanceof UnixSocketAddress);
-            assertEquals(clientAddr, msg.msg_name);
+
+            if (useReceiveAddr && !clientBound) {
+                // Receiving from an unbound UNIX socket does not return any address.
+                // TODO: on existing releases this throws SocketException, not IAE.
+                // Consider changing back to SocketException to maintain backwards compatibility.
+                assertThrows(IllegalArgumentException.class,
+                        () -> Os.recvmsg(serverFd, msg, 0));
+            } else {
+                int rc = Os.recvmsg(serverFd, msg, 0);
+                assertEquals(data.length, rc);
+                assertEquals(data[0], msg.msg_iov[0].get(0));
+                if (useReceiveAddr) {
+                    assertEquals(clientAddr, msg.msg_name);
+                }
+            }
         } finally {
             Os.close(serverFd);
             Os.close(clientFd);
         }
     }
+
+    @Test
+    public void test_recvmsg_af_unix_clientUnbound() throws Exception {
+        do_test_recvmsg_af_unix(false, false);
+        do_test_recvmsg_af_unix(false, true);
+    }
+
+    @Test
+    public void test_recvmsg_af_unix_clientBound() throws Exception {
+        do_test_recvmsg_af_unix(true, false);
+        do_test_recvmsg_af_unix(true, true);
+    }
+
+    private void do_test_recvmsg_tcp(boolean useReceiveAddr) throws Exception {
+        FileDescriptor serverFd = Os.socket(AF_INET6, SOCK_STREAM, 0);
+        FileDescriptor clientFd = Os.socket(AF_INET6, SOCK_STREAM, 0);
+        FileDescriptor acceptedFd = null;
+        try {
+            Os.bind(serverFd, new InetSocketAddress(Os.inet_pton(AF_INET6, "::1"), 0));
+            Os.listen(serverFd, 10);
+            InetSocketAddress serverAddr = (InetSocketAddress) Os.getsockname(serverFd);
+
+            Os.connect(clientFd, serverAddr);
+            InetSocketAddress clientAddr = new InetSocketAddress();
+            acceptedFd = Os.accept(serverFd, clientAddr);
+            assertEquals(Os.getsockname(clientFd), clientAddr);
+
+            byte[] data = new byte[]{1, 2, 3, 4};
+            Os.write(clientFd, data, 0, data.length);
+
+            InetSocketAddress addr = useReceiveAddr ? clientAddr : null;
+            StructMsghdr msg = new StructMsghdr(
+                addr,
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+
+            if (useReceiveAddr) {
+                try {
+                    Os.recvmsg(acceptedFd, msg, 0);
+                } catch (IllegalArgumentException expected) {
+                    // TODO: on existing releases this throws SocketException, not IAE.
+                    // Consider changing back to SocketException to maintain backwards compatibility.
+                }
+            } else {
+                int rc = Os.recvmsg(acceptedFd, msg, 0);
+                assertEquals(data.length, rc);
+                assertEquals(data[0], msg.msg_iov[0].get(0));
+            }
+        } finally {
+            Os.close(serverFd);
+            Os.close(clientFd);
+            if (acceptedFd != null) {
+                Os.close(acceptedFd);
+            }
+        }
+    }
+
+    @Test
+    public void test_recvmsg_tcp() throws Exception {
+        do_test_recvmsg_tcp(false);
+        do_test_recvmsg_tcp(true);
+    }
+
 
     @Test
     public void test_fstat_times() throws Exception {
