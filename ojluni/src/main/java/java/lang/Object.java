@@ -45,7 +45,7 @@ public class Object {
     //     registerNatives();
     // }
 
-    // Android-added: Use Android specific fields for Class and monitor.
+    // Android-added: Use Android specific fields for Class.
     private transient Class<?> shadow$_klass_;
     private transient int shadow$_monitor_;
 
@@ -123,25 +123,10 @@ public class Object {
     }
 
     // Package-private to be used by j.l.System. We do the implementation here
-    // to avoid Object.hashCode doing a clinit check on j.l.System, and also
-    // to avoid leaking shadow$_monitor_ outside of this class.
-    /* package-private */ static int identityHashCode(Object obj) {
-        int lockWord = obj.shadow$_monitor_;
-        final int lockWordStateMask = 0xC0000000;  // Top 2 bits.
-        final int lockWordStateHash = 0x80000000;  // Top 2 bits are value 2 (kStateHash).
-        final int lockWordHashMask = 0x0FFFFFFF;  // Low 28 bits.
-        if ((lockWord & lockWordStateMask) == lockWordStateHash) {
-            return lockWord & lockWordHashMask;
-        }
-        return identityHashCodeNative(obj);
-    }
-
-    /**
-     * Return the identity hash code when the information in the monitor field
-     * is not sufficient.
-     */
+    // to avoid Object.hashCode doing a clinit check on j.l.System.
     @FastNative
-    private static native int identityHashCodeNative(Object obj);
+    /* package-private */ static native int identityHashCode(Object obj);
+
     // END Android-changed: Added a local helper for identityHashCode.
 
     /**
