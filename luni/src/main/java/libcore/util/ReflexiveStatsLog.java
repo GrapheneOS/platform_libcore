@@ -20,14 +20,11 @@ package libcore.util;
  * @hide
  */
 public class ReflexiveStatsLog {
-    private static final Class<?> c_statsLog;
-    private static final Class<?> c_statsEvent;
-    private static final OptionalMethod write;
-
-    static {
-        c_statsLog = initStatsLogClass();
-        c_statsEvent = initStatsEventClass();
-        write = new OptionalMethod(c_statsLog, "write", c_statsEvent);
+    // Holder class to defer initialization and avoid deadlocks involving ART and class loading.
+    private static class Holder {
+        private static final Class<?> CLASS_STATS_LOG = initStatsLogClass();
+        private static final Class<?> CLASS_STATS_EVENT = initStatsEventClass();
+        private static final OptionalMethod WRITE = new OptionalMethod(CLASS_STATS_LOG, "write", CLASS_STATS_EVENT);
     }
 
     private static Class<?> initStatsLogClass() {
@@ -51,7 +48,7 @@ public class ReflexiveStatsLog {
     public static void write(ReflexiveStatsEvent event) {
         Object statsEvent = event.getStatsEvent();
         if (statsEvent != null) {
-            write.invokeStatic(statsEvent);
+            Holder.WRITE.invokeStatic(statsEvent);
         }
     }
 }
