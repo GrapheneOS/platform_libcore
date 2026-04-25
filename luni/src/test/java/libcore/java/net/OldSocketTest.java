@@ -35,6 +35,7 @@ import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.NoRouteToHostException;
 import java.net.Proxy;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -48,6 +49,7 @@ import java.nio.channels.SocketChannel;
 import java.security.Permission;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.Locale;
 import libcore.junit.util.ResourceLeakageDetector.DisableResourceLeakageDetection;
 import libcore.test.util.SocketUtil;
 import tests.support.Support_Configuration;
@@ -1370,26 +1372,41 @@ public class OldSocketTest extends OldSocketTestCase {
                 = new SocketConnector(5000, theSocket, UNREACHABLE_ADDRESS);
             connector.start();
             connector.await();
-            theSocket.setSoTimeout(1000);
-            Thread.sleep(10);
-            // The socket would still try to reach UNREACHABLE_ADDRESS, unless the network is
-            // unavailable.
-            assertFalse("Socket closed early, network probably unavailable",
-                theSocket.isClosed());
-            assertTrue("Socket option not set during connect: 10 ",
-                    Math.abs(1000 - theSocket.getSoTimeout()) <= 10);
-            Thread.sleep(50);
-            // The socket would still try to reach UNREACHABLE_ADDRESS, unless the network is
-            // unavailable.
-            assertFalse("Socket closed early, network probably unavailable",
-                theSocket.isClosed());
-            theSocket.setSoTimeout(2000);
-            assertTrue("Socket option not set during connect: 50 ",
-                    Math.abs(2000 - theSocket.getSoTimeout()) <= 10);
+
+            try {
+                theSocket.setSoTimeout(1000);
+                Thread.sleep(10);
+                // The socket would still try to reach UNREACHABLE_ADDRESS, unless the network is
+                // unavailable.
+                if (!theSocket.isClosed()) {
+                    assertTrue("Socket option not set during connect: 10 ",
+                            Math.abs(1000 - theSocket.getSoTimeout()) <= 10);
+                }
+                Thread.sleep(50);
+                if (!theSocket.isClosed()) {
+                    theSocket.setSoTimeout(2000);
+                    assertTrue("Socket option not set during connect: 50 ",
+                            Math.abs(2000 - theSocket.getSoTimeout()) <= 10);
+                }
+            } catch (SocketException e) {
+                // If the network quickly rejects the connection, the socket may already be closed.
+                if (!e.getMessage().toLowerCase(Locale.ROOT).contains("closed")) {
+                    throw e;
+                }
+            }
+
             connector.join();
             Exception e = exceptionRef.get();
             if (!(e instanceof SocketTimeoutException)) {
-                fail(printStackTraceToString(e));
+                // In some network environments, the connection may be rejected immediately
+                // (e.g. by the router returning ICMP Destination Unreachable), in which case
+                // we'll get a ConnectException or NoRouteToHostException.
+                String message = e.getMessage();
+                if (!((e instanceof ConnectException || e instanceof NoRouteToHostException)
+                        && message != null
+                        && (message.contains("ECONNREFUSED") || message.contains("UNREACH")))) {
+                    fail(printStackTraceToString(e));
+                }
             }
         }
     }
