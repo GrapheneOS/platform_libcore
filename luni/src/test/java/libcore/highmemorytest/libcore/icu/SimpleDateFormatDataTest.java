@@ -23,33 +23,28 @@ import java.text.DateFormat;
 import libcore.icu.SimpleDateFormatData;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.runners.JUnit4;
 
 import java.util.Locale;
 
-@RunWith(Parameterized.class)
+@RunWith(JUnit4.class)
 public class SimpleDateFormatDataTest {
-
-    @Parameterized.Parameters(name = "{0}")
-    public static Locale[] getAllLocales() {
-        return Locale.getAvailableLocales();
-    }
-
-    @Parameterized.Parameter(0)
-    public Locale locale;
 
     @Test
     public void testLongDateTimeFormat() {
-        SimpleDateFormatData d = SimpleDateFormatData.getInstance(locale);
+        for (Locale locale : Locale.getAvailableLocales()) {
+            SimpleDateFormatData d = SimpleDateFormatData.getInstance(locale);
+            String message = "Failed for locale: " + locale;
 
-        assertNotEquals(0, d.getDateFormat(DateFormat.FULL).length());
-        assertNotEquals(0, d.getDateFormat(DateFormat.LONG).length());
-        assertNotEquals(0, d.getDateFormat(DateFormat.MEDIUM).length());
-        assertNotEquals(0, d.getDateFormat(DateFormat.SHORT).length());
+            assertNotEquals(message, 0, d.getDateFormat(DateFormat.FULL).length());
+            assertNotEquals(message, 0, d.getDateFormat(DateFormat.LONG).length());
+            assertNotEquals(message, 0, d.getDateFormat(DateFormat.MEDIUM).length());
+            assertNotEquals(message, 0, d.getDateFormat(DateFormat.SHORT).length());
 
-        assertNotEquals(0, d.getTimeFormat(DateFormat.FULL).length());
-        assertNotEquals(0, d.getTimeFormat(DateFormat.LONG).length());
-        assertNotEquals(0, d.getTimeFormat(DateFormat.MEDIUM).length());
-        assertNotEquals(0, d.getTimeFormat(DateFormat.SHORT).length());
+            assertNotEquals(message, 0, d.getTimeFormat(DateFormat.FULL).length());
+            assertNotEquals(message, 0, d.getTimeFormat(DateFormat.LONG).length());
+            assertNotEquals(message, 0, d.getTimeFormat(DateFormat.MEDIUM).length());
+            assertNotEquals(message, 0, d.getTimeFormat(DateFormat.SHORT).length());
+        }
     }
 }
