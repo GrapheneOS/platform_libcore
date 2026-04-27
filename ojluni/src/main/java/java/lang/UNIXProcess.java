@@ -249,6 +249,19 @@ final class UNIXProcess extends Process {
         return sb.toString();
     }
 
+    // Android-added: Implement pid() without ProcessHandle.
+    /**
+     * Returns the native process ID.
+     * A {@code long} is used to be able to fit the system specific binary values
+     * for the process.
+     *
+     * @return the native process ID
+     */
+    @Override
+    public long pid() {
+        return pid;
+    }
+
     /* This routine initializes JNI field offsets for the class */
     private static native void initIDs();
 

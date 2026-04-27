@@ -3953,6 +3953,7 @@ package java.lang {
     method public abstract java.io.InputStream getInputStream();
     method public abstract java.io.OutputStream getOutputStream();
     method public boolean isAlive();
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") public long pid();
     method public abstract int waitFor() throws InterruptedException;
     method public boolean waitFor(long, java.util.concurrent.TimeUnit) throws InterruptedException;
   }
