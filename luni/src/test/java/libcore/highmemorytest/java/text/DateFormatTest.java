@@ -19,10 +19,9 @@ package libcore.highmemorytest.java.text;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import androidx.test.filters.LargeTest;
 
+import org.junit.Test;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -36,16 +35,8 @@ import java.util.stream.Collectors;
  * in ART test environment. See http://b/161420453. No known users/apps load all locale data like
  * this test.
  */
-@RunWith(Parameterized.class)
+@LargeTest
 public class DateFormatTest {
-
-    @Parameterized.Parameters(name = "{0}")
-    public static Locale[] getAllLocales() {
-        return Locale.getAvailableLocales();
-    }
-
-    @Parameterized.Parameter(0)
-    public Locale locale;
 
     // 1 January 2022 00:00:00 GMT+00:00
     private static final Date TEST_DATE = new Date(1640995200000L);
@@ -55,16 +46,32 @@ public class DateFormatTest {
      */
     @Test
     public void test_format_allLocales() {
-        for (int formatStyle = DateFormat.FULL; formatStyle <= DateFormat.SHORT;
-                formatStyle++) {
-            try {
-                assertNonEmpty(DateFormat.getDateInstance(formatStyle, locale).format(TEST_DATE));
-                assertNonEmpty(DateFormat.getTimeInstance(formatStyle, locale).format(TEST_DATE));
-                assertNonEmpty(DateFormat.getDateTimeInstance(formatStyle, formatStyle, locale)
-                        .format(TEST_DATE));
-            } catch (RuntimeException cause) {
-                throw new RuntimeException("locale:" + locale +
-                        " formatStyle:" + formatStyle, cause);
+        for (Locale locale : Locale.getAvailableLocales()) {
+            for (int formatStyle = DateFormat.FULL; formatStyle <= DateFormat.SHORT;
+                    formatStyle++) {
+                try {
+                    String msg = "locale: " + locale
+                            + " style: " + formatStyle;
+
+                    DateFormat dfDate = DateFormat.getDateInstance(formatStyle, locale);
+                    assertNonEmpty(
+                            "Date instance format failed for " + msg,
+                            dfDate.format(TEST_DATE));
+
+                    DateFormat dfTime = DateFormat.getTimeInstance(formatStyle, locale);
+                    assertNonEmpty(
+                            "Time instance format failed for " + msg,
+                            dfTime.format(TEST_DATE));
+
+                    DateFormat dfDateTime = DateFormat.getDateTimeInstance(
+                            formatStyle, formatStyle, locale);
+                    assertNonEmpty(
+                            "DateTime instance format failed for " + msg,
+                            dfDateTime.format(TEST_DATE));
+                } catch (RuntimeException cause) {
+                    throw new RuntimeException("locale:" + locale +
+                            " formatStyle:" + formatStyle, cause);
+                }
             }
         }
     }
@@ -74,16 +81,23 @@ public class DateFormatTest {
      */
     @Test
     public void test_toPattern_allLocales() {
-        for (int formatStyle = DateFormat.FULL; formatStyle <= DateFormat.SHORT;
-                formatStyle++) {
-            try {
-                assertSupportedSymbols(DateFormat.getDateInstance(formatStyle, locale), locale);
-                assertSupportedSymbols(DateFormat.getTimeInstance(formatStyle, locale), locale);
-                assertSupportedSymbols(DateFormat.getDateTimeInstance(
-                        formatStyle, formatStyle, locale), locale);
-            } catch (RuntimeException cause) {
-                throw new RuntimeException("locale:" + locale +
-                        " formatStyle:" + formatStyle, cause);
+        for (Locale locale : Locale.getAvailableLocales()) {
+            for (int formatStyle = DateFormat.FULL; formatStyle <= DateFormat.SHORT;
+                    formatStyle++) {
+                try {
+                    DateFormat dfDate = DateFormat.getDateInstance(formatStyle, locale);
+                    assertSupportedSymbols(dfDate, locale);
+
+                    DateFormat dfTime = DateFormat.getTimeInstance(formatStyle, locale);
+                    assertSupportedSymbols(dfTime, locale);
+
+                    DateFormat dfDateTime = DateFormat.getDateTimeInstance(
+                            formatStyle, formatStyle, locale);
+                    assertSupportedSymbols(dfDateTime, locale);
+                } catch (RuntimeException cause) {
+                    throw new RuntimeException("locale:" + locale +
+                            " formatStyle:" + formatStyle, cause);
+                }
             }
         }
     }
@@ -114,8 +128,8 @@ public class DateFormatTest {
         }
     }
 
-    private static void assertNonEmpty(String s) {
-        assertNotNull(s);
-        assertTrue(s.length() > 0);
+    private static void assertNonEmpty(String message, String s) {
+        assertNotNull(message, s);
+        assertTrue(message, s.length() > 0);
     }
 }
