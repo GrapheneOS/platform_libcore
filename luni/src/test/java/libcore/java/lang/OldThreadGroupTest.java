@@ -249,28 +249,46 @@ public class OldThreadGroupTest extends TestCase implements Thread.UncaughtExcep
             public void run() {
                 latch.countDown();
                 try {
-                    Thread.sleep(5_000);
+                    Thread.sleep(25_000);
                 } catch (InterruptedException e) {
                     interrupted = true;
                 }
             }
         });
-        assertFalse("Incorrect state of thread", interrupted);
-        t1.start();
         try {
-            assertTrue("Timed out waiting for thread to start", latch.await(5, TimeUnit.SECONDS));
-        } catch (InterruptedException e) {
-            fail("unexpected interrupt");
+            assertFalse("Incorrect state of thread", interrupted);
+            t1.start();
+            try {
+                assertTrue("Timed out waiting for thread to start", latch.await(5, TimeUnit.SECONDS));
+            } catch (InterruptedException e) {
+                fail("unexpected interrupt");
+            }
+            assertFalse("Incorrect state of thread", interrupted);
+            tg.interrupt();
+            try {
+                t1.join(5_000);
+            } catch (InterruptedException e) {
+            }
+            assertFalse("Thread failed to die", t1.isAlive());
+            assertTrue("Incorrect state of thread", interrupted);
+        } finally {
+            Thread.setDefaultUncaughtExceptionHandler(null);
+            if (t1.isAlive()) {
+                t1.interrupt(); // Force a direct interrupt on the thread as a fallback
+                try {
+                    t1.join(5_000);
+                } catch (InterruptedException e) {
+                    // Ignore, we are just trying to clean up
+                }
+            }
+            try {
+                if (!tg.isDestroyed()) {
+                    tg.destroy();
+                }
+            } catch (IllegalThreadStateException e) {
+                // Ignore, means threads are still somehow stuck in the group
+            }
         }
-        assertFalse("Incorrect state of thread", interrupted);
-        tg.interrupt();
-        try {
-            t1.join(5_000);
-        } catch (InterruptedException e) {
-        }
-        assertFalse("Thread failed to die", t1.isAlive());
-        assertTrue("Incorrect state of thread", interrupted);
-        tg.destroy();
     }
 
     public void test_isDestroyed() {
