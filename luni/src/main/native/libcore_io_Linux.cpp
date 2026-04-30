@@ -2289,7 +2289,7 @@ static jint Linux_recvmsg(JNIEnv* env, jobject, jobject javaFd, jobject structMs
     if (javaSocketAddress) {
         // In some cases (connected sockets, UNIX dgram sockets with unbound peer, ...) the kernel
         // does not populate msg_name and sets msg_namelen to zero. There's no correct value to
-        // write to javaSocketAddress. Throw SocektException, which matches the historical
+        // write to javaSocketAddress. Throw SocketException, which matches the historical
         // behaviour from when recvmsg only supported AF_INET and AF_INET6 sockets.
         // Without this check, the code would throw IllegalArgumentException later when
         // fillInetSocketAddress calls sockaddrToInetAddress or getUnixSocketPath.
@@ -2351,6 +2351,11 @@ static jint Linux_recvmsgNoThrow(JNIEnv* env, jobject, jobject javaFd, jobject s
         if (fillSocketAddress(env, javaSocketAddress, *interfaceAddr,
                 scopedMsghdrValue.getObject().msg_namelen) == false) {
             // Return to throw the pending exception created by fillSocketAddress.
+            // As per the comment in recvmsg above, this can also happen if the caller passes in a
+            // non-null SocketAddress but the kernel sets msg_namelen because there is no source
+            // address (e.g., connected socket). It's appropriate for this case to throw IAE instead
+            // of returning an error code because it's a programming error and not an exceptional
+            // condition.
             return -EINVAL;
         }
     }
