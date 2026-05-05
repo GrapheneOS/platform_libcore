@@ -83,9 +83,6 @@ java_sdk_library {
     api_dir: "api/intra",
     api_only: true,
     annotations_enabled: true,
-    droiddoc_options: [
-        "--show-single-annotation libcore.api.IntraCoreApi",
-    ],
 
     public: {
         // Select api-surface defined in build/soong/java/metalava/main-config.xml
