@@ -1112,7 +1112,7 @@ public final class Pattern
      *
      * @since   21
      */
-    @libcore.api.Hide
+    @android.annotation.Hide
     public String[] splitWithDelimiters(CharSequence input, int limit) {
         return split(input, limit, true);
     }

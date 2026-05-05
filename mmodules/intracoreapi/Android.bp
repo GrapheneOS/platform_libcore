@@ -84,7 +84,6 @@ java_sdk_library {
     api_only: true,
     annotations_enabled: true,
     droiddoc_options: [
-        "--hide-annotation libcore.api.Hide",
         "--show-single-annotation libcore.api.IntraCoreApi",
     ],
 

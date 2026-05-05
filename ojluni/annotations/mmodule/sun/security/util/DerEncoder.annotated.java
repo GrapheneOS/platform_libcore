@@ -28,7 +28,7 @@ package sun.security.util;
 import java.io.IOException;
 import java.io.OutputStream;
 
-@libcore.api.Hide
+@android.annotation.Hide
 @libcore.api.IntraCoreApi
 public interface DerEncoder {
 

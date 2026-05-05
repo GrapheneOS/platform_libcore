@@ -1348,7 +1348,6 @@ java_sdk_library {
     api_only: true,
     droiddoc_options: [
         "--force-convert-to-warning-nullability-annotations +*:-android.*:+android.icu.*:-dalvik.* ",
-        "--hide-annotation libcore.api.Hide",
     ],
 
     merge_inclusion_annotations_dirs: [
@@ -1403,8 +1402,7 @@ droidstubs {
     sdk_version: "none",
     system_modules: "none",
     annotations_enabled: true,
-    args: "--hide-annotation libcore.api.Hide " +
-        "--validate-nullability-from-merged-stubs ",
+    args: "--validate-nullability-from-merged-stubs ",
     merge_inclusion_annotations_dirs: ["ojluni-annotated-mmodule-stubs"],
     merge_annotations_dirs: [
         // N.B. Stubs in this filegroup will be validated:

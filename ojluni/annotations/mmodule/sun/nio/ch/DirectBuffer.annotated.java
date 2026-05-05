@@ -27,7 +27,7 @@
 package sun.nio.ch;
 
 
-@libcore.api.Hide
+@android.annotation.Hide
 @SuppressWarnings({"unchecked", "deprecation", "all"})
 public interface DirectBuffer {
 

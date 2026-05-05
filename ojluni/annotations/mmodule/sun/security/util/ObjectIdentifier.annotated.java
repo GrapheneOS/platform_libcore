@@ -27,37 +27,37 @@
 package sun.security.util;
 
 @android.annotation.SystemApi(client = android.annotation.SystemApi.Client.MODULE_LIBRARIES)
-@libcore.api.Hide
+@android.annotation.Hide
 @SuppressWarnings({"unchecked", "deprecation", "all"})
 public final class ObjectIdentifier implements java.io.Serializable {
 
 @android.annotation.SystemApi(client = android.annotation.SystemApi.Client.MODULE_LIBRARIES)
-@libcore.api.Hide
+@android.annotation.Hide
 public ObjectIdentifier(java.lang.String oid) throws java.io.IOException { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public ObjectIdentifier(int[] values) throws java.io.IOException { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public ObjectIdentifier(DerInputStream in) throws java.io.IOException { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public static sun.security.util.ObjectIdentifier newInternal(int[] values) { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 @Deprecated
 public boolean equals(sun.security.util.ObjectIdentifier other) { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public boolean equals(java.lang.Object obj) { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public int hashCode() { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public int[] toIntArray() { throw new RuntimeException("Stub!"); }
 
-@libcore.api.Hide
+@android.annotation.Hide
 public java.lang.String toString() { throw new RuntimeException("Stub!"); }
 }
 
