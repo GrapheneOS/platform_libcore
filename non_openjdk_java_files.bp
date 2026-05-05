@@ -115,7 +115,6 @@ filegroup {
     name: "visible_api_surface_annotation_files",
     srcs: [
         "luni/src/main/java/libcore/api/CorePlatformApi.java",
-        "luni/src/main/java/libcore/api/Hide.java",
         "luni/src/main/java/libcore/api/IntraCoreApi.java",
     ],
     visibility: ["//external/conscrypt"],
