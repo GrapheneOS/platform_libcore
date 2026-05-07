@@ -52,7 +52,9 @@ public final class StringUTF16 {
 
     @HotSpotIntrinsicCandidate
     // intrinsic performs no bounds checks
-    static void putChar(byte[] val, int index, int c) {
+    // Android-changed: made public to access from jdk.internal.math.
+    // static void putChar(byte[] val, int index, int c) {
+    public static void putChar(byte[] val, int index, int c) {
         assert index >= 0 && index < length(val) : "Trusted caller missed bounds check";
         index <<= 1;
         val[index++] = (byte)(c >> HI_BYTE_SHIFT);

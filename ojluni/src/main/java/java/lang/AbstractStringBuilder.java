@@ -925,13 +925,14 @@ abstract class AbstractStringBuilder implements Appendable, CharSequence {
      * @return  a reference to this object.
      */
     public AbstractStringBuilder append(float f) {
-        // Android-changed: imported from Java 21.
+        // Android-changed: taken from Java 25.
         // FloatingDecimal.appendTo(f,this);
-        try {
-            FloatToDecimal.appendTo(f, this);
-        } catch (IOException e) {
-            throw new AssertionError(e);
-        }
+        byte coder = this.coder;
+        int count = this.count;
+        byte[] value = ensureCapacitySameCoder(this.value, coder,count + FloatToDecimal.MAX_CHARS);
+        FloatToDecimal toDecimal = isLatin1(coder) ? FloatToDecimal.LATIN1 : FloatToDecimal.UTF16;
+        this.count = toDecimal.putDecimal(value, count, f);
+        this.value = value;
         return this;
     }
 
@@ -948,13 +949,14 @@ abstract class AbstractStringBuilder implements Appendable, CharSequence {
      * @return  a reference to this object.
      */
     public AbstractStringBuilder append(double d) {
-        // Android-changed: imported from Java 21.
-        // FloatingDecimal.appendTo(d,this);
-        try {
-            DoubleToDecimal.appendTo(d, this);
-        } catch (IOException e) {
-            throw new AssertionError(e);
-        }
+        // Android-changed: taken from Java 25
+        // FloatingDecimal.appendTo(f,this);
+        byte coder = this.coder;
+        int count = this.count;
+        byte[] value = ensureCapacitySameCoder(this.value, coder,count + DoubleToDecimal.MAX_CHARS);
+        DoubleToDecimal toDecimal = isLatin1(coder) ? DoubleToDecimal.LATIN1 : DoubleToDecimal.UTF16;
+        this.count = toDecimal.putDecimal(value, count, d);
+        this.value = value;
         return this;
     }
 

@@ -2065,6 +2065,7 @@ filegroup {
         "ojluni/src/main/java/jdk/internal/math/FormattedFloatingDecimal.java",
         "ojluni/src/main/java/jdk/internal/math/FormattedFPDecimal.java",
         "ojluni/src/main/java/jdk/internal/math/MathUtils.java",
+        "ojluni/src/main/java/jdk/internal/math/ToDecimal.java",
         "ojluni/src/main/java/jdk/internal/util/random/RandomSupport.java",
     ],
 }
