@@ -262,4 +262,26 @@ public abstract class Process {
             return true;
         }
     }
+
+
+    /**
+     * Returns the native process ID of the process.
+     * The native process ID is an identification number that the operating
+     * system assigns to the process.
+     *
+     * @implSpec
+     * The implementation of this method returns the process id as:
+     * {@link #toHandle toHandle().pid()}.
+     *
+     * @return the native process id of the process
+     * @throws UnsupportedOperationException if the Process implementation
+     *         does not support this operation
+     * @since 9
+     */
+    public long pid() {
+        // Android-changed: Implement pid() without ProcessHandle.
+        // return toHandle().pid();
+        throw new UnsupportedOperationException(this.getClass()
+                + ".pid() is not supported");
+    }
 }
