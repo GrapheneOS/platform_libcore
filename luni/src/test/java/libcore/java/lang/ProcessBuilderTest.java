@@ -159,9 +159,6 @@ public class ProcessBuilderTest extends TestCase {
 
         Process process = pb.start();
         Future<String> processOutput = asyncRead(process.getInputStream());
-        try (OutputStream outputStream = process.getOutputStream()) {
-            outputStream.write(new byte[] { 0 });
-        }
         assertEquals(0, process.waitFor());
         assertEquals(Long.toString(process.pid()), processOutput.get().trim());
     }
