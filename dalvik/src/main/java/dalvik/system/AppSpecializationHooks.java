@@ -22,8 +22,6 @@ import android.annotation.SystemApi;
 
 /**
  * Used by frameworks to specialize libcore in an app process.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class AppSpecializationHooks {
@@ -38,8 +36,6 @@ public class AppSpecializationHooks {
      *
      * This is a good place to change system properties / clear cache due to an app compat change
      * before an app starts.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void handleCompatChangesBeforeBindingApplication() {

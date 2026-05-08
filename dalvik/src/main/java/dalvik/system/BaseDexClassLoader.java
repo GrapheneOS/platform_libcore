@@ -170,8 +170,6 @@ public class BaseDexClassLoader extends ClassLoader {
 
     /**
      * Reports the current class loader chain to the registered {@code reporter}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void reportClassLoaderChain() {
@@ -270,8 +268,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * Adds a new dex path to path list.
      *
      * @param dexPath dex path to add to path list
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -292,8 +288,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * {@link #findLibrary(String)}.
      *
      * @param libPaths collection of paths to be added to path list
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void addNativePath(@NonNull Collection<String> libPaths) {
@@ -421,8 +415,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * searched for first, before the standard set of directories.
      *
      * @return colon-separated set of search directories
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -448,7 +440,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * constructions the loaded dex files.
      *
      * @param newReporter the new Reporter. Setting {@code null} will cancel reporting.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setReporter(@Nullable Reporter newReporter) {
@@ -465,8 +456,6 @@ public class BaseDexClassLoader extends ClassLoader {
     /**
      * Reports the construction of a {@link BaseDexClassLoader} and provides opaque
      * information about the class loader chain.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface Reporter {
@@ -479,8 +468,6 @@ public class BaseDexClassLoader extends ClassLoader {
          *
          * @param contextsMap A map from dex file paths to the class loader context used to load
          *     each dex file.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         void report(@NonNull Map<String, String> contextsMap);

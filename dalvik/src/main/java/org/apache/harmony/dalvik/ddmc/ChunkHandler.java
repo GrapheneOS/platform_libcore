@@ -28,16 +28,12 @@ import java.nio.ByteOrder;
  *
  * To handle a chunk type, sub-class {@link ChunkHandler} and register your class
  * with {@link DdmServer}.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public abstract class ChunkHandler {
 
     /**
      * Byte order of the data in the chunk.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -50,8 +46,6 @@ public abstract class ChunkHandler {
 
     /**
      * Constructs chunk handler.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public ChunkHandler() {}
@@ -59,8 +53,6 @@ public abstract class ChunkHandler {
     /**
      * Called when the DDM server connects.  The handler is allowed to
      * send messages to the server.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract void onConnected();
@@ -68,8 +60,6 @@ public abstract class ChunkHandler {
     /**
      * Called when the DDM server disconnects.  Can be used to disable
      * periodic transmissions or clean up saved state.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract void onDisconnected();
@@ -82,8 +72,6 @@ public abstract class ChunkHandler {
      *
      * @param request chunk type and payload
      * @return        {@link Chunk} with response
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract Chunk handleChunk(Chunk request);
@@ -95,8 +83,6 @@ public abstract class ChunkHandler {
      * @param errorCode arbitrary number to distinguish error
      * @param msg       error message
      * @return          {@link Chunk} with response
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static Chunk createFailChunk(int errorCode, String msg) {
@@ -120,8 +106,6 @@ public abstract class ChunkHandler {
      *
      * @param request chunk to be wrapped
      * @return        {@link ByteBuffer} wrapping data from the given chunk
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static ByteBuffer wrapChunk(Chunk request) {
@@ -134,8 +118,6 @@ public abstract class ChunkHandler {
 
     /**
      * Convert a 4-character string to a 32-bit type.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int type(String typeName) {
@@ -151,8 +133,6 @@ public abstract class ChunkHandler {
 
     /**
      * Convert an integer type to a 4-character string.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static String name(int type)

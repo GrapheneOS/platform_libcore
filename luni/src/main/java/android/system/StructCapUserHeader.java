@@ -28,7 +28,6 @@ import libcore.util.Objects;
  * {@link Os#capset(StructCapUserHeader, StructCapUserData[])}.
  *
  * Capabilities defined in <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">capabilities(7)</a>
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructCapUserHeader {
@@ -56,8 +55,6 @@ public final class StructCapUserHeader {
      *
      * @param version linux capability version
      * @param pid     process id
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public StructCapUserHeader(int version, int pid) {

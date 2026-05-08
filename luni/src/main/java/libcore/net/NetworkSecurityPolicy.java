@@ -37,8 +37,6 @@ import java.lang.annotation.RetentionPolicy;
  * <p>The policy can be determined by the {@link #isCleartextTrafficPermitted()},
  * {@link #isCleartextTrafficPermitted(String)} and
  * {@link #isCertificateTransparencyVerificationRequired(String)} methods.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
@@ -50,8 +48,6 @@ public abstract class NetworkSecurityPolicy {
      * Constructs a default {@code NetworkSecurityPolicy}.
      *
      * @see {@link #DefaultNetworkSecurityPolicy}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public NetworkSecurityPolicy() {
@@ -61,8 +57,6 @@ public abstract class NetworkSecurityPolicy {
      * Gets current singleton {@code NetworkSecurityPolicy} instance.
      *
      * @return the current {@code NetworkSecurityPolicy}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -74,8 +68,6 @@ public abstract class NetworkSecurityPolicy {
      * Sets current singleton instance
      *
      * @param policy new {@code NetworlSecurityPolicy} instance.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setInstance(NetworkSecurityPolicy policy) {
@@ -105,8 +97,6 @@ public abstract class NetworkSecurityPolicy {
      * honor it.
      *
      * @return {@code true} if cleartext traffic is permitted and {@code false} otherwise.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -121,8 +111,6 @@ public abstract class NetworkSecurityPolicy {
      *
      * @param hostname hostname to check if cleartext traffic is permitted for
      * @return {@code true} if cleartext traffic is permitted and {@code false} otherwise
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract boolean isCleartextTrafficPermitted(String hostname);
@@ -137,8 +125,6 @@ public abstract class NetworkSecurityPolicy {
      *                 is required
      * @return {@code true} if certificate transparency verification is required and
      *         {@code false} otherwise
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -190,8 +176,6 @@ public abstract class NetworkSecurityPolicy {
      * returns false), return CERTIFICATE_TRANSPARENCY_REASON_UNKNOWN.
      *
      * <p>This method should be overridden by any subclass to return the exact reason.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -254,8 +238,6 @@ public abstract class NetworkSecurityPolicy {
      * Returns the domain encryption mode (including ECH).
      *
      * <p>This method should be overridden by any subclass to return the exact mode.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @DomainEncryptionMode

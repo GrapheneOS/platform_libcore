@@ -56,8 +56,6 @@ import java.nio.ByteBuffer;
  * operations (exec*, getpid), filesystem operations (mkdir, unlink, chmod, chown) and others.
  *
  * @see Linux
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public interface Os {
@@ -816,8 +814,6 @@ public interface Os {
      * @param expect the expected value.
      * @param update the new value to set; must not be null.
      * @return whether the update was successful.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static boolean compareAndSetDefault(Os expect, Os update) {
@@ -826,8 +822,6 @@ public interface Os {
 
     /**
      * @return the system's default {@link Os} implementation currently in use.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static Os getDefault() {

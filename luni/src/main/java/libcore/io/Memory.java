@@ -30,8 +30,6 @@ import libcore.util.NonNull;
 
 /**
  * Unsafe access to memory.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class Memory {
@@ -62,8 +60,6 @@ public final class Memory {
      * @param offset offset in {@code src} to get bytes from
      * @param order  byte order
      * @return int value
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int peekInt(@NonNull byte[] src, int offset, @NonNull ByteOrder order) {
@@ -115,8 +111,6 @@ public final class Memory {
      * @param offset offset in {@code src} to get bytes from
      * @param order  byte order
      * @return short value
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static short peekShort(@NonNull byte[] src, int offset, @NonNull ByteOrder order) {
@@ -135,8 +129,6 @@ public final class Memory {
      * @param offset offset in {@code dst} to put value to
      * @param value  int value to write
      * @param order  byte order
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void pokeInt(@NonNull byte[] dst, int offset, int value, @NonNull ByteOrder order) {
@@ -161,8 +153,6 @@ public final class Memory {
      * @param offset offset in {@code dst} to put value to
      * @param value  long value to write
      * @param order  byte order
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void pokeLong(@NonNull byte[] dst, int offset, long value, @NonNull ByteOrder order) {
@@ -199,8 +189,6 @@ public final class Memory {
      * @param offset offset in {@code dst} to put value to
      * @param value  short value to write
      * @param order  byte order
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void pokeShort(@NonNull byte[] dst, int offset, short value, @NonNull ByteOrder order) {
@@ -229,8 +217,6 @@ public final class Memory {
      * @param srcObject source buffer
      * @param srcOffset offset in the source buffer
      * @param byteCount number of bytes to copy
-     *
-     * @hide make type-safe before making public?
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void memmove(@NonNull Object dstObject, int dstOffset, @NonNull Object srcObject, int srcOffset, long byteCount);

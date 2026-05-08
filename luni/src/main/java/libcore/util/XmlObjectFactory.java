@@ -29,8 +29,6 @@ import org.xmlpull.v1.XmlSerializer;
 
 /**
  * An internal class for creating platform-default XML parsers and related objects.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class XmlObjectFactory {
@@ -42,8 +40,6 @@ public class XmlObjectFactory {
      * using {@code XmlPullParserFactory.newInstance().newSerializer()}.
      *
      * @return platform default {@link XmlSerializer}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull XmlSerializer newXmlSerializer() {
@@ -55,8 +51,6 @@ public class XmlObjectFactory {
      * using {@code XmlPullParserFactory.newInstance().newPullParser()}.
      *
      * @return platform default {@link XmlPullParser}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull XmlPullParser newXmlPullParser() {
@@ -67,8 +61,6 @@ public class XmlObjectFactory {
      * Returns the plaform default {@link XMLReader}.
      *
      * @return plaform default {@link XMLReader}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull XMLReader newXMLReader() {

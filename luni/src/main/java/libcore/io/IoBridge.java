@@ -91,8 +91,6 @@ import static android.system.OsConstants.*;
  *
  * All these errors require handling, and this class contains some wrapper methods that handle most
  * common cases, making usage of system calls more user friendly.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class IoBridge {
@@ -289,8 +287,6 @@ public final class IoBridge {
      *
      * @param fd file descriptor to be closed
      * @throws IOException if underlying system call fails with {@link ErrnoException}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void closeAndSignalBlockedThreads(@NonNull FileDescriptor fd) throws IOException {
@@ -550,8 +546,6 @@ public final class IoBridge {
      * @param flags bitmask of the access, file creation and file status flags
      * @return {@link FileDescriptor} of an opened file
      * @throws FileNotFoundException if there was error opening file under {@code path}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull FileDescriptor open(@NonNull String path, int flags) throws FileNotFoundException {
@@ -591,8 +585,6 @@ public final class IoBridge {
      * @param byteCount  number of bytes to read from {@code fd}
      * @return           number of bytes read, if read operation was successful
      * @throws IOException if underlying system call returned error
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int read(@NonNull FileDescriptor fd, @NonNull byte[] bytes, int byteOffset, int byteCount) throws IOException {
@@ -632,8 +624,6 @@ public final class IoBridge {
      * @param byteOffset offset in {@code bytes} buffer to read written data from
      * @param byteCount  number of bytes to write to {@code fd}
      * @throws IOException if underlying system call returned error
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void write(@NonNull FileDescriptor fd,@NonNull  byte[] bytes, int byteOffset, int byteCount) throws IOException {

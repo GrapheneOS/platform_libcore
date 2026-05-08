@@ -48,7 +48,6 @@ import java.lang.annotation.Target;
  * packages. When it is compiled, it is included in services.odex. Annotating this method with
  * NeverCompile can be seen to reduce the size of services.odex by roughly 28KB.
  * </p>
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @Retention(RetentionPolicy.CLASS)

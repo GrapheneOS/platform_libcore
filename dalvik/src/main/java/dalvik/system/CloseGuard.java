@@ -110,8 +110,6 @@ import android.compat.annotation.UnsupportedAppUsage;
  * the object is still active, but the "this" reference is no longer required.
  * If missing cleanup() calls are expected, additional @ReachabilitySensitive
  * annotations or reachabilityFence() calls may be required.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
@@ -145,8 +143,6 @@ public final class CloseGuard {
      * up the instance to warn on failure to close.
      *
      * @return {@link CloseGuard} instance.
-     *
-     * @hide
      */
     @UnsupportedAppUsage(trackingBug=111170242)
     @SystemApi(client = MODULE_LIBRARIES)
@@ -163,8 +159,6 @@ public final class CloseGuard {
      * one-line warning is logged.
      *
      * @param enabled whether stack capture and tracking is enabled.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -186,8 +180,6 @@ public final class CloseGuard {
      * violations when stack tracking is enabled. Must be non-null.
      *
      * @param rep replacement for default Reporter.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -202,8 +194,6 @@ public final class CloseGuard {
      * Returns non-null CloseGuard.Reporter.
      *
      * @return CloseGuard's Reporter.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static Reporter getReporter() {
@@ -247,8 +237,6 @@ public final class CloseGuard {
      *
      * @param closer non-null name of explicit termination method. Printed by warnIfOpen.
      * @throws NullPointerException if closer is null.
-     *
-     * @hide
      */
     @UnsupportedAppUsage(trackingBug=111170242)
     @SystemApi(client = MODULE_LIBRARIES)
@@ -266,8 +254,6 @@ public final class CloseGuard {
      *
      * @param closer Non-null name of explicit termination method. Printed by warnIfOpen.
      * @param callsite Non-null string uniquely identifying the callsite.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void openWithCallSite(String closer, String callsite) {
@@ -316,8 +302,6 @@ public final class CloseGuard {
     /**
      * Marks this CloseGuard instance as closed to avoid warnings on
      * finalization.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -337,8 +321,6 @@ public final class CloseGuard {
      * when the CloseGuard was created, passes the stacktrace associated with
      * the allocation to the current reporter. If it was not enabled, it just
      * directly logs a brief message.
-     *
-     * @hide
      */
     @UnsupportedAppUsage(trackingBug=111170242)
     @SystemApi(client = MODULE_LIBRARIES)
@@ -372,21 +354,16 @@ public final class CloseGuard {
 
     /**
      * Interface to allow customization of reporting behavior.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface Reporter {
         /**
-         *
-         * @hide
          */
         @UnsupportedAppUsage
         @SystemApi(client = MODULE_LIBRARIES)
         void report(String message, Throwable allocationSite);
 
         /**
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         default void report(String message) {}

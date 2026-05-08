@@ -28,31 +28,23 @@ import libcore.util.Objects;
  * {@link Os#capset(StructCapUserHeader, StructCapUserData[])}.
  *
  * See <a href="https://man7.org/linux/man-pages/man2/capget.2.html">capget(2)</a>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructCapUserData {
     /**
      * Effective capability mask.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final int effective; /* __u32 */
 
     /**
      * Permitted capability mask.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final int permitted; /* __u32 */
 
     /**
      * Inheritable capability mask.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final int inheritable; /* __u32 */
@@ -63,8 +55,6 @@ public final class StructCapUserData {
      * @param effective   effective capability mask
      * @param permitted   permitted capability mask
      * @param inheritable inheritable capability mask
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public StructCapUserData(int effective, int permitted, int inheritable) {

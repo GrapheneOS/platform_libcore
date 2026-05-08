@@ -35,8 +35,6 @@ public final class OsConstants {
      *
      * @param x capability
      * @return index of the element in the {@link StructCapUserData} array storing this capability
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -49,8 +47,6 @@ public final class OsConstants {
      *
      * @param x capability
      * @return mask for given capability
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -204,8 +200,6 @@ public final class OsConstants {
 
     /**
      * ARP protocol loopback device identifier.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -344,8 +338,6 @@ public final class OsConstants {
     /**
      * "Too many users" error.
      * See <a href="https://man7.org/linux/man-pages/man3/errno.3.html">errno(3)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -521,8 +513,6 @@ public final class OsConstants {
      * {@link Os#capget(StructCapUserHeader)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/capget.2.html">capget(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -533,8 +523,6 @@ public final class OsConstants {
      * Flag argument for {@code mmap(long, long, int, int, FileDescriptor, long)}.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/mmap.2.html">mmap(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -597,8 +585,6 @@ public final class OsConstants {
      * {@link O_SYNC} must be used in addition to {@link O_DIRECT}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/open.2.html">open(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -628,8 +614,6 @@ public final class OsConstants {
      * Has to be used as a first argument for {@link Os#prctl(int, long, long, long, long)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/prctl.2.html">prctl(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -641,7 +625,6 @@ public final class OsConstants {
      * Has to be used as a second argument for {@link Os#prctl(int, long, long, long, long)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/prctl.2.html">prctl(2)</a>.
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -663,13 +646,10 @@ public final class OsConstants {
      * limit yield the error {@link EMFILE}.
      *
      * See <a href="https://man7.org/linux/man-pages/man3/vlimit.3.html">getrlimit(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RLIMIT_NOFILE;
-    /** @hide */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RLIMIT_RTPRIO;
     public static final int RT_SCOPE_HOST;
@@ -682,8 +662,6 @@ public final class OsConstants {
      * Used in {@link NetlinkSocketAddress}.
      *
      * See <a href="https://man7.org/linux/man-pages/man7/netlink.7.html">netlink(7)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -832,8 +810,6 @@ public final class OsConstants {
      * buffers don't refer to full pages.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/splice.2.html">splice(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -849,8 +825,6 @@ public final class OsConstants {
      * a helpful hint when the {@code fdOut} refers to a socket.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/splice.2.html">splice(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -898,16 +872,12 @@ public final class OsConstants {
      * Get the number of bytes in the output buffer.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/ioctl.2.html">ioctl(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int TIOCOUTQ;
     /**
      * Sockopt option to encapsulate ESP packets in UDP.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -915,7 +885,6 @@ public final class OsConstants {
     /** @hide */
     @UnsupportedAppUsage
     public static final int UDP_ENCAP_ESPINUDP_NON_IKE;
-    /** @hide */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int UDP_ENCAP_ESPINUDP;
@@ -935,8 +904,6 @@ public final class OsConstants {
      * <p>Performs a pure create, which fails if the named attribute exists already.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/setxattr.2.html">setxattr(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -948,8 +915,6 @@ public final class OsConstants {
      * does not already exist.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/setxattr.2.html">setxattr(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

@@ -35,8 +35,6 @@ import libcore.util.Nullable;
 
 /**
  * Convenience class for reading and writing streams of bytes.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class Streams {
@@ -52,8 +50,6 @@ public final class Streams {
      * @param in {@link InputStream} to read byte from
      * @return singlge byte read from {@code in}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -71,8 +67,6 @@ public final class Streams {
      * @param out {@link OutputStream} to write byte to
      * @param b byte to write to stream {@code out}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -89,8 +83,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @param dst byte buffer to write data to
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -134,8 +126,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @return remaining bytes in {@code in} stream.
      * @throws IOException thrown by {@link InputStream#read(byte[])}.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -154,8 +144,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @return remaining bytes in {@code in} stream.
      * @throws IOException thrown by {@link InputStream#read(byte[])}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull byte[] readFullyNoClose(@NonNull InputStream in) throws IOException {
@@ -174,8 +162,6 @@ public final class Streams {
      * @param reader {@link Reader} instance.
      * @return remainder of {@code reader} as {@link String}.
      * @throws IOException thrown by {@link Reader#read(java.nio.CharBuffer)}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull String readFully(@NonNull Reader reader) throws IOException {
@@ -218,8 +204,6 @@ public final class Streams {
      * @param byteCount number of bytes to skip from {@code in}
      * @return number of bytes skipped from {@code in}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static long skipByReading(@NonNull InputStream in, long byteCount) throws IOException {
@@ -256,8 +240,6 @@ public final class Streams {
      * @param out {@link InputStream} to write copied data to
      * @return the total number of bytes transferred.
      * @throws IOException reading from {@link InputStream} or writing to {@link OutputStream}.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

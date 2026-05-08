@@ -28,16 +28,12 @@ import java.nio.ByteBuffer;
  *
  * The "offset" and "length" fields are present so handlers can over-allocate
  * or share byte buffers.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class Chunk {
 
     /**
      * Public members.  Do not rename without updating the VM.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int type;                // chunk type
@@ -69,8 +65,6 @@ public class Chunk {
      * @param data   chunk data
      * @param offset offset in {@code data} where actual data starts from
      * @param length length of the {@code data}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public Chunk(int type, byte[] data, int offset, int length) {
@@ -86,8 +80,6 @@ public class Chunk {
      *
      * @param type chunk type
      * @param buf  {@link ByteBuffer} containing chunk data
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

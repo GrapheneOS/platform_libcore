@@ -33,8 +33,6 @@ import libcore.util.NonNull;
  * Internal APIs for logging and gating compatibility changes.
  *
  * @see ChangeId
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @IntraCoreApi
@@ -51,8 +49,6 @@ public final class Compatibility {
      * a no-op.
      *
      * @param changeId The ID of the compatibility change taking effect.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @IntraCoreApi
@@ -74,8 +70,6 @@ public final class Compatibility {
      *
      * @param changeId The ID of the compatibility change in question.
      * @return {@code true} if the change is enabled for the current app.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @IntraCoreApi
@@ -91,8 +85,6 @@ public final class Compatibility {
      * Sets the behavior change delegate.
      *
      * All changes reported via the {@link Compatibility} class will be forwarded to this class.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setBehaviorChangeDelegate(BehaviorChangeDelegate callbacks) {
@@ -101,8 +93,6 @@ public final class Compatibility {
 
     /**
      * Removes a behavior change delegate previously set via {@link #setBehaviorChangeDelegate}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void clearBehaviorChangeDelegate() {
@@ -123,8 +113,6 @@ public final class Compatibility {
     /**
      * For use by tests only. Causes values from {@code overrides} to be returned instead of the
      * real value.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setOverrides(ChangeConfig overrides) {
@@ -141,8 +129,6 @@ public final class Compatibility {
 
     /**
      * For use by tests only. Removes overrides set by {@link #setOverrides}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void clearOverrides() {
@@ -158,15 +144,11 @@ public final class Compatibility {
      *
      * This is provided as a class rather than an interface to allow new methods to be added without
      * breaking @SystemApi binary compatibility.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface BehaviorChangeDelegate {
         /**
          * Called when a change is reported via {@link Compatibility#reportUnconditionalChange}
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         default void onChangeReported(long changeId) {
@@ -176,8 +158,6 @@ public final class Compatibility {
 
         /**
          * Called when a change is queried via {@link Compatibility#isChangeEnabled}
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         default boolean isChangeEnabled(long changeId) {
@@ -188,18 +168,12 @@ public final class Compatibility {
         }
     }
 
-    /**
-     * @hide
-     */
     @SystemApi(client = MODULE_LIBRARIES)
     @IntraCoreApi
     public static final class ChangeConfig {
         private final Set<Long> enabled;
         private final Set<Long> disabled;
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public ChangeConfig(@NonNull Set<@NonNull Long> enabled, @NonNull Set<@NonNull Long> disabled) {
@@ -219,9 +193,6 @@ public final class Compatibility {
             }
         }
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public boolean isEmpty() {
@@ -237,9 +208,6 @@ public final class Compatibility {
             return result;
         }
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public @NonNull long[] getEnabledChangesArray() {
@@ -247,9 +215,6 @@ public final class Compatibility {
         }
 
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public @NonNull long[] getDisabledChangesArray() {
@@ -257,9 +222,6 @@ public final class Compatibility {
         }
 
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public @NonNull Set<@NonNull Long> getEnabledSet() {
@@ -267,9 +229,6 @@ public final class Compatibility {
         }
 
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public @NonNull Set<@NonNull Long> getDisabledSet() {
@@ -277,9 +236,6 @@ public final class Compatibility {
         }
 
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public boolean isForceEnabled(long changeId) {
@@ -287,9 +243,6 @@ public final class Compatibility {
         }
 
 
-        /**
-         * @hide
-         */
         @SystemApi(client = MODULE_LIBRARIES)
         @IntraCoreApi
         public boolean isForceDisabled(long changeId) {

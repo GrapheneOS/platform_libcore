@@ -48,8 +48,6 @@ import libcore.util.Objects;
  * no multicasts will be received. A socket may multicast messages to any
  * of the multicast groups by setting {@code nlGroupsMask} to a bit mask of
  * the groups it wishes to send to.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetlinkSocketAddress extends SocketAddress {
@@ -87,8 +85,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
      *
      * @param nlPortId     port id
      * @param nlGroupsMask groups mask
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -101,8 +97,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
      * Returns this address's port id.
      *
      * @return port id
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int getPortId() {
@@ -113,8 +107,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
      * Returns this address's groups multicast mask.
      *
      * @return groups mask
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int getGroupsMask() {

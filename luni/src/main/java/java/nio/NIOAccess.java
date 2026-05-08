@@ -25,7 +25,6 @@ import android.compat.annotation.UnsupportedAppUsage;
 /**
  * This class is used via JNI by code in frameworks/base/ and
  * by the JniConstants cache in libnativehelper/.
- * @hide
  */
 // @VisibleForTesting : was default
 @SystemApi(client = MODULE_LIBRARIES)
@@ -55,8 +54,6 @@ public final class NIOAccess {
      *
      * @param b  {@code Buffer} to get its underlying data array
      * @return   underlying Java array
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -73,8 +70,6 @@ public final class NIOAccess {
      *
      * @param b {@code Buffer} to get its underlying data array's base offset
      * @return  underlying Java array's base offset
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

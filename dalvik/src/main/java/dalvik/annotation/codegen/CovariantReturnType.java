@@ -58,8 +58,6 @@ import java.lang.annotation.Target;
  * layers of platform class hierarchy must specify {@link CovariantReturnType} for all the overloads
  * that have to be generated. The annotation is marked as repeatable for this reason.</li>
  * </ul>
- *
- * @hide
  */
 @Repeatable(CovariantReturnType.CovariantReturnTypes.class)
 @Retention(RetentionPolicy.CLASS)
@@ -70,8 +68,6 @@ public @interface CovariantReturnType {
     /**
      * The return type of the synthetic method to generate. Must be a subclass of the return type
      * of the method being annotated.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     Class<?> returnType();
@@ -79,18 +75,14 @@ public @interface CovariantReturnType {
     /**
      * The last Android API level not to have the generated synthetic method. The annotation can be
      * removed and the actual return type updated when support for this API level is dropped.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     int presentAfter();
 
-    /** @hide */
     @Retention(RetentionPolicy.CLASS)
     @Target({ElementType.METHOD})
     @SystemApi(client = MODULE_LIBRARIES)
     @interface CovariantReturnTypes {
-        /** @hide */
         @SystemApi(client = MODULE_LIBRARIES)
         CovariantReturnType[] value();
     }

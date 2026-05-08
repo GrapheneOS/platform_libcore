@@ -25,8 +25,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * A singleton used to dispatch network events to registered listeners.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetworkEventDispatcher {
@@ -40,8 +38,6 @@ public final class NetworkEventDispatcher {
    * Returns the shared {@link NetworkEventDispatcher} instance.
    *
    * @return singleton instance of {@link NetworkEventDispatcher}
-   *
-   * @hide
    */
   @UnsupportedAppUsage
   @SystemApi(client = MODULE_LIBRARIES)
@@ -84,8 +80,6 @@ public final class NetworkEventDispatcher {
 
   /**
    * Notifies registered listeners of a network configuration change.
-   *
-   * @hide
    */
   @SystemApi(client = MODULE_LIBRARIES)
   public void dispatchNetworkConfigurationChange() {

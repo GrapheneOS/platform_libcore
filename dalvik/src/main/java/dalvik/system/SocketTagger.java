@@ -27,8 +27,6 @@ import java.net.SocketException;
 
 /**
  * Callbacks for socket assignment and reassignment.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public abstract class SocketTagger {
@@ -39,8 +37,6 @@ public abstract class SocketTagger {
     };
 
     /**
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public SocketTagger() {
@@ -53,8 +49,6 @@ public abstract class SocketTagger {
      *
      * @param socketDescriptor to be assigned to the current thread
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract void tag(FileDescriptor socketDescriptor) throws SocketException;
@@ -69,8 +63,6 @@ public abstract class SocketTagger {
      *
      * @param socketDescriptor to be released from the current thread to a connection pool
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public abstract void untag(FileDescriptor socketDescriptor) throws SocketException;
@@ -82,8 +74,6 @@ public abstract class SocketTagger {
      *
      * @param socket to be assigned to the current thread
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -104,8 +94,6 @@ public abstract class SocketTagger {
      * @param socket           to be released from the current thread
      *                         to a connection pool
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -122,8 +110,6 @@ public abstract class SocketTagger {
      *
      * @param socket           to be assigned to the current thread
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final void tag(DatagramSocket socket) throws SocketException {
@@ -143,8 +129,6 @@ public abstract class SocketTagger {
      * @param socket           to be released from the current thread
      *                         to a connection pool
      * @throws SocketException when {@link SocketException} occurs
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final void untag(DatagramSocket socket) throws SocketException {
@@ -157,8 +141,6 @@ public abstract class SocketTagger {
      * Sets this process' socket tagger to {@code tagger}.
      *
      * @param tagger socket tagger to be assigned to this process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static synchronized void set(SocketTagger tagger) {
@@ -172,8 +154,6 @@ public abstract class SocketTagger {
      * Returns this process socket tagger.
      *
      * @return {@link SocketTagger} assigned to this process
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

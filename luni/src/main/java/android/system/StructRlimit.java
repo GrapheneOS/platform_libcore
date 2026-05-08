@@ -27,16 +27,12 @@ import libcore.util.Objects;
  * {@code <sys/resource.h>}.
  *
  * See <a href="https://man7.org/linux/man-pages/man3/vlimit.3.html">getrlimit(2)</a>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructRlimit {
 
     /**
      * Soft limit
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final long rlim_cur;

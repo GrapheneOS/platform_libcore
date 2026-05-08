@@ -55,8 +55,6 @@ import libcore.util.Nullable;
 
 /**
  * Subclass this if you want to override some {@link Os} methods but otherwise delegate.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class ForwardingOs implements Os {
@@ -67,8 +65,6 @@ public class ForwardingOs implements Os {
      * Constructs new {@link ForwardingOs}.
      *
      * @param os {@link Os} delegate for not overridden methods
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -117,8 +113,6 @@ public class ForwardingOs implements Os {
      *                        or mode is {@link android.system.OsConstants#F_OK} and the file
      *                        does not exist, or some other error occurred. See the full list
      *                        of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -571,8 +565,6 @@ public class ForwardingOs implements Os {
      *                        path prefix of {@code path}, or the file did not exist yet and
      *                        write access to the parent directory is not allowed, or other error.
      *                        See the full list of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -692,8 +684,6 @@ public class ForwardingOs implements Os {
      * @param path file to delete
      * @throws ErrnoException if access to {@code path} is not allowed, an I/O error occurred.
      *                        See the full list of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -717,8 +707,6 @@ public class ForwardingOs implements Os {
      *                        one of the directories in the path prefix of {@code oldPath} or
      *                        {@code newPath}, or {@code oldPath} is a directory and does not allow
      *                        write permission. See the full list of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -865,8 +853,6 @@ public class ForwardingOs implements Os {
      * @param path path to file to get info about
      * @return {@link StructStat} containing information about the file
      * @throws ErrnoException See the full list of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -942,8 +928,6 @@ public class ForwardingOs implements Os {
      * @param pathname file to unlink
      * @throws ErrnoException if access to {@code pathname} is not allowed, an I/O error occurred.
      *                        See the full list of errors in the "See Also" list.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

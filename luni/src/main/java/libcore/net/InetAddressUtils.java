@@ -31,8 +31,6 @@ import static android.system.OsConstants.AI_NUMERICHOST;
 
 /**
  * Android specific utility methods for {@link InetAddress} instances.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class InetAddressUtils {
@@ -54,8 +52,6 @@ public class InetAddressUtils {
      *
      * @param address the address to parse.
      * @return true if the supplied address is numeric, false otherwise.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static boolean isNumericAddress(String address) {
@@ -74,8 +70,6 @@ public class InetAddressUtils {
      * @param address the address to parse, must be numeric.
      * @return an {@link InetAddress} instance corresponding to the address.
      * @throws IllegalArgumentException if {@code address} is not a numeric address.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static InetAddress parseNumericAddress(String address) {

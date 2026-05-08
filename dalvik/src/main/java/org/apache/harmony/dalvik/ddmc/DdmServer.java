@@ -30,8 +30,6 @@ import dalvik.annotation.optimization.FastNative;
 
 /**
  * This represents our connection to the DDM Server.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class DdmServer {
@@ -60,8 +58,6 @@ public final class DdmServer {
      * @param type    int describing registered handler
      * @param handler handler to be registered
      * @throws NullPointerException if {@code handler} is {@code null}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void registerHandler(int type, ChunkHandler handler) {
@@ -81,8 +77,6 @@ public final class DdmServer {
      * Unregister the existing handler for the specified type.
      *
      * Returns the old handler.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static ChunkHandler unregisterHandler(int type) {
@@ -94,8 +88,6 @@ public final class DdmServer {
     /**
      * The application must call here after it finishes registering
      * handlers.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void registrationComplete() {
@@ -114,8 +106,6 @@ public final class DdmServer {
      * Use this for "unsolicited" chunks.
      *
      * @param chunk to send
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

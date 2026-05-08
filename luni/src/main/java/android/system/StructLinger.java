@@ -37,8 +37,6 @@ import libcore.util.Objects;
  *
  * @see Os#getsockoptLinger(java.io.FileDescriptor, int, int)
  * @see OsConstants#SO_LINGER
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructLinger {
@@ -51,8 +49,6 @@ public final class StructLinger {
 
     /**
      * Linger time in seconds.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final int l_linger;
@@ -62,8 +58,6 @@ public final class StructLinger {
      *
      * @param l_onoff  whether or not linger is enabled, non-zero is on
      * @param l_linger linger time, in seconds
-     *
-     * @hide
      */
     @SuppressWarnings("NewApi") // False positive lint limitation, see b/177434707.
     @SystemApi(client = MODULE_LIBRARIES)
@@ -76,8 +70,6 @@ public final class StructLinger {
      * Returns whether linger is on or not.
      *
      * @return {@code true} if linger is enabled, and {@code false} otherwise
-     *
-     * @hide
      */
     @SuppressWarnings("NewApi") // False positive lint limitation, see b/177434707.
     @SystemApi(client = MODULE_LIBRARIES)

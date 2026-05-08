@@ -28,8 +28,6 @@ import libcore.util.Nullable;
 /**
  * Provides a limited interface to the Dalvik VM stack. This class is mostly
  * used for implementing security checks.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class VMStack {
@@ -107,8 +105,6 @@ public final class VMStack {
      *      thread of interest
      * @return an array of annotated stack frames, or null if the thread
      *      doesn't have a stack trace (e.g. because it exited)
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative

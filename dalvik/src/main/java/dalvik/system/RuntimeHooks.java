@@ -33,8 +33,6 @@ import libcore.util.Nullable;
  *
  * <p>Having a facade class helps to limit the container's knowledge of runtime and core libraries
  * internal details. All methods assume the container initialization is single threaded.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class RuntimeHooks {
@@ -56,8 +54,6 @@ public final class RuntimeHooks {
      * <p>Once set the supplier cannot be changed.
      *
      * @param zoneIdSupplier new {@link Supplier} of the time zone ID
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setTimeZoneIdSupplier(@NonNull Supplier<String> zoneIdSupplier) {
@@ -93,8 +89,6 @@ public final class RuntimeHooks {
      * {@link Thread#dispatchUncaughtException(Throwable)}.
      *
      * @param uncaughtExceptionHandler handler for uncaught exceptions
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setUncaughtExceptionPreHandler(

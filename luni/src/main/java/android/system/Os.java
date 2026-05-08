@@ -81,8 +81,6 @@ public final class Os {
      * @return list of capabilities data structures, each containing effective, permitted,
      *         and inheritable fields are bit masks of the capabilities
      * @throws ErrnoException if {@code hdr} structure contains invalid data
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructCapUserData[] capget(@NonNull StructCapUserHeader hdr) throws ErrnoException {
@@ -104,8 +102,6 @@ public final class Os {
      *                        to modify the capabilities of a thread other than itself,
      *                        but lacked sufficient privilege;
      *                        or there is no such thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void capset(@NonNull StructCapUserHeader hdr, @NonNull StructCapUserData[] data)
@@ -260,8 +256,6 @@ public final class Os {
      * @param pid process id to get the pgid of
      * @return process's pgid
      * @throws ErrnoException if {@code pid} does not match any process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int getpgid(int pid) throws ErrnoException { return Libcore.os.getpgid(pid); }
@@ -290,8 +284,6 @@ public final class Os {
      * @param resource resource id
      * @return         the limit of the given resource
      * @throws ErrnoException the value specified in {@code resource} is not valid
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructRlimit getrlimit(int resource) throws ErrnoException { return Libcore.os.getrlimit(resource); }
@@ -321,8 +313,6 @@ public final class Os {
      * @return socket options for file descriptor {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int getsockoptInt(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptInt(fd, level, option); }
@@ -341,8 +331,6 @@ public final class Os {
      * @param option name of the option to get
      * @return       {@link StructLinger} associated with given {@code fd}
      * @throws ErrnoException
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructLinger getsockoptLinger(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptLinger(fd, level, option); }
@@ -403,8 +391,6 @@ public final class Os {
      *              different from {@link #ioctlRet}, which returns the ioctl system call
      *              return value.
      * @throws ErrnoException A checked exception thrown when {@link Os} methods fail.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int ioctlInt(@NonNull FileDescriptor fd, int cmd) throws ErrnoException {
@@ -545,8 +531,6 @@ public final class Os {
      *                        has been reached; or
      *                        the user hard limit on memory that can be allocated for
      *                        pipes has been reached and the caller is not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable FileDescriptor[] pipe2(int flags) throws ErrnoException { return Libcore.os.pipe2(flags); }
@@ -613,8 +597,6 @@ public final class Os {
      *
      * @return the number of bytes read, or a negative errno value if an error occurred.
      *         {@link OsConstants} can be used to be compared against the errno value.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
@@ -643,8 +625,6 @@ public final class Os {
      *                        encountered in translating the pathname; or
      *                        the named file does not exist; or a component of the path
      *                        prefix is not a directory
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -679,7 +659,6 @@ public final class Os {
      *
      * @return the number of bytes received, or a negative errno value if an error occurred.
      *         {@link OsConstants} can be used to be compared against the errno value.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
@@ -706,7 +685,6 @@ public final class Os {
      *
      * @return the number of bytes received, or a negative errno value if an error occurred.
      *         {@link OsConstants} can be used to be compared against the errno value.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
@@ -802,8 +780,6 @@ public final class Os {
      *                        group ID of a session leader; or
      *                        {@code pid} is not the calling process and not a child
      *                        of the calling process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setpgid(int pid, int pgid) throws ErrnoException { Libcore.os.setpgid(pid, pgid); }
@@ -818,8 +794,6 @@ public final class Os {
      * @throws ErrnoException one or more of the target group IDs is not valid
      *                        in this user namespace; or the calling process is
      *                        not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setregid(int rgid, int egid) throws ErrnoException { Libcore.os.setregid(rgid, egid); }
@@ -834,8 +808,6 @@ public final class Os {
      * @throws ErrnoException one or more of the target user IDs is not valid
      *                        in this user namespace; or the calling process is
      *                        not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setreuid(int ruid, int euid) throws ErrnoException { Libcore.os.setreuid(ruid, euid); }
@@ -864,8 +836,6 @@ public final class Os {
      * @return socket options for file descriptor {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -892,8 +862,6 @@ public final class Os {
      * @param value  {@link StructLinger} to set for {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setsockoptLinger(@NonNull FileDescriptor fd, int level, int option, @NonNull StructLinger value) throws ErrnoException { Libcore.os.setsockoptLinger(fd, level, option, value); }
@@ -988,8 +956,6 @@ public final class Os {
      *                        one or both file descriptors are invalid; or
      *                        neither of file descriptors refer to a pipe; or
      *                        {@code fdIn} and {@code fdOut} refer to a same pipe
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static long splice(@NonNull FileDescriptor fdIn, @Nullable Int64Ref offIn, @NonNull FileDescriptor fdOut, @Nullable Int64Ref offOut, long len, int flags) throws ErrnoException { return Libcore.os.splice(fdIn, offIn, fdOut, offOut, len, flags); }
@@ -1057,8 +1023,6 @@ public final class Os {
      *                        {@code pathname} refers to directory; or
      *                        too many symbolic links were encountered in translating {@code pathname}; or
      *                        {@code pathname} is used by the system or another process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void unlink(@Nullable String pathname) throws ErrnoException { Libcore.os.unlink(pathname); }

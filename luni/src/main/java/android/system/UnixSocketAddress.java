@@ -30,8 +30,6 @@ import java.util.Arrays;
  * See <a href="https://man7.org/linux/man-pages/man7/unix.7.html">unix(7)</a>.
  *
  * @see OsConstants#AF_UNIX
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class UnixSocketAddress extends SocketAddress {
@@ -87,8 +85,6 @@ public final class UnixSocketAddress extends SocketAddress {
      * @param pathname filename for named unix socket
      * @throws NullPointerException if {@code name} is {@code null}
      * @throws IllegalArgumentException if {@code name} is invalid, e.g. too long
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static UnixSocketAddress createFileSystem(String pathName) {

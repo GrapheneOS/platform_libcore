@@ -41,7 +41,6 @@ import static android.system.OsConstants.F_SETFL;
 import static android.system.OsConstants.O_NONBLOCK;
 import static android.system.OsConstants.O_RDONLY;
 
-/** @hide */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class IoUtils {
     private IoUtils() {
@@ -60,8 +59,6 @@ public final class IoUtils {
      * @param fd {@link FileDescriptor} to take ownership from, must be non-{@code null}.
      * @return raw file descriptor
      * @throws NullPointerException if fd is null
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int acquireRawFd(@NonNull FileDescriptor fd) {
@@ -145,8 +142,6 @@ public final class IoUtils {
      * @param owner owner object
      * @throws NullPointerException if {@code fd} or {@code owner} are {@code null}
      * @throws IllegalStateException if {@code fd} is already owned
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setFdOwner(@NonNull FileDescriptor fd, @NonNull Object owner) {
@@ -172,8 +167,6 @@ public final class IoUtils {
      *
      * @param fd is {@link FileDescriptor} instance, invalid value is ignored.
      * @throws IOException if an I/O error occurred.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void close(@Nullable FileDescriptor fd) throws IOException {
@@ -184,8 +177,6 @@ public final class IoUtils {
      * Closes {@link AutoClosable} instance, ignoring any checked exceptions.
      *
      * @param close is AutoClosable instance, null value is ignored.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -204,8 +195,6 @@ public final class IoUtils {
      * Calls {@link #close(FileDescriptor)}, ignoring any exceptions.
      *
      * @param fd is {@link FileDescriptor} instance, invalid value is ignored.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -220,8 +209,6 @@ public final class IoUtils {
      * Closes socket, ignoring any exceptions.
      *
      * @param socket is {@link Socket} instance, {@code null} value is ignored.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -242,8 +229,6 @@ public final class IoUtils {
      * @param fd is {@link FileDescriptor} instance
      * @param blocking is a boolean that defines whether fd should be blocking or non-blocking
      * @throws IOException if system API call fails
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -267,8 +252,6 @@ public final class IoUtils {
      * @param absolutePath path to a file to read
      * @return contents of the file at {@code absolutePath} as byte array
      * @throws IOException if there was I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -282,8 +265,6 @@ public final class IoUtils {
      * @param absolutePath path to a file to read
      * @return contents of the file at {@code absolutePath} as {@link String}
      * @throws IOException if there was I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

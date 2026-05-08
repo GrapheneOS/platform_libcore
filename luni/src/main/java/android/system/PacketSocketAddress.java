@@ -30,8 +30,6 @@ import libcore.util.Objects;
  * Corresponds to Linux's {@code struct sockaddr_ll}.
  *
  * See <a href="https://man7.org/linux/man-pages/man7/packet.7.html">packet(7)</a>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class PacketSocketAddress extends SocketAddress {
@@ -94,8 +92,6 @@ public final class PacketSocketAddress extends SocketAddress {
      * @param sll_protocol protocol field in {@code struct sockaddr_ll}
      * @param sll_ifindex  interface index number field in {@code struct sockaddr_ll}
      * @param sll_addr     physical-layer address field in {@code struct sockaddr_ll}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public PacketSocketAddress(int sll_protocol, int sll_ifindex, byte[] sll_addr) {

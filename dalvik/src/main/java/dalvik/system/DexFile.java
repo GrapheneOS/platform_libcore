@@ -66,8 +66,6 @@ public final class DexFile {
      * Enforce the file passed to open DexFile to be set as read-only for apps targeting U+. This
      * is to prevent files to be dynamically loaded being unexpectedly overwritten by
      * malicious actors.
-     *
-     * @hide
      */
     // TODO (topjohnwu@): change to @EnabledSince with U API version
     @TestApi
@@ -499,8 +497,6 @@ public final class DexFile {
      * No dexopt should (or can) be done to update the apk/jar.
      *
      * See {@link #getDexOptNeeded(String, String, String, boolean, boolean)}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Deprecated
@@ -532,8 +528,6 @@ public final class DexFile {
      * is out of date with respect to the target compiler filter.
      *
      * See {@link #getDexOptNeeded(String, String, String, boolean, boolean)}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Deprecated
@@ -581,8 +575,6 @@ public final class DexFile {
      *         if problems occur while parsing it.
      * @throws java.lang.NullPointerException if {@code fileName} is {@code null}.
      * @deprecated Use {@code Artd.getDexoptNeeded} instead.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Deprecated
@@ -613,8 +605,6 @@ public final class DexFile {
          * Returns the human readable refined status of the validity of the odex file.
          *
          * @return optimization status
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public @NonNull String getStatus() {
@@ -625,8 +615,6 @@ public final class DexFile {
          * Returns the reason of a particular optimization used.
          *
          * @return optimization reason
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public @NonNull String getReason() {
@@ -665,8 +653,6 @@ public final class DexFile {
      * @throws FileNotFoundException if {@code fileName} not found
      * @deprecated Applications should use {@link VMRuntime#getCurrentOptimizationStatus()}.
      *         System server should use {@code ArtManagerLocal.getOptimizationStatus}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Deprecated
@@ -699,8 +685,6 @@ public final class DexFile {
      * @param instructionSet instruction set to get optimized files for
      * @return paths to optimized code, or {@code null} if they do not exist
      * @throws FileNotFoundException
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native @Nullable String[] getDexFileOutputPaths(@NonNull String fileName, @NonNull String instructionSet)
@@ -711,8 +695,6 @@ public final class DexFile {
      *
      * @param filter filter string
      * @return whether given filter string is a valid filter
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native static boolean isValidCompilerFilter(@NonNull String filter);
@@ -722,24 +704,18 @@ public final class DexFile {
      *
      * @param filter filter string
      * @return whether given filter string is based on profiles
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native static boolean isProfileGuidedCompilerFilter(@NonNull String filter);
 
     /**
      * Returns whether the given filter includes verification.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native static boolean isVerifiedCompilerFilter(@NonNull String filter);
 
     /**
      * Returns whether the given filter includes AOT compilation.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native static boolean isOptimizedCompilerFilter(@NonNull String filter);
@@ -748,7 +724,6 @@ public final class DexFile {
      * Returns whether JAR/DEX files' read-only status is enforced.
      *
      * @see #ENFORCE_READ_ONLY_JAVA_DCL
-     * @hide
      */
     @TestApi
     public static native boolean isReadOnlyJavaDclEnforced();
@@ -772,8 +747,6 @@ public final class DexFile {
      *
      * @param filter filter string
      * @return version of the compiler filter that is suitable for safe mode
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native static @NonNull String getSafeModeCompilerFilter(@NonNull String filter);

@@ -33,7 +33,7 @@ import static android.system.OsConstants.O_RDONLY;
 import static android.system.OsConstants.O_WRONLY;
 
 /**
- * @hide internal use only
+ * internal use only
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NioUtils {
@@ -44,8 +44,6 @@ public final class NioUtils {
      * Frees {@link DirectByteBuffer} running associated {@link sun.misc.Cleaner Cleaner}.
      *
      * @param buffer to free with associated {@code Cleaner}
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -92,8 +90,6 @@ public final class NioUtils {
      *
      * @param b  {@link java.nio.ByteBuffer ByteBuffer} to access its backing array.
      * @return   buffer's underlying array.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -109,8 +105,6 @@ public final class NioUtils {
      *
      * @param b  {@link java.nio.ByteBuffer ByteBuffer} to access its backing array offset.
      * @return   buffer's underlying array data offset.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
