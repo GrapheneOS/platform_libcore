@@ -162,9 +162,7 @@ public class InetSocketAddress
     }
 
     // BEGIN Android-added: InetSocketAddress() ctor used by IoBridge.
-    /**
-     * @hide internal use only
-     */
+    // @hide internal use only
     public InetSocketAddress() {
         // These will be filled in the native implementation of recvfrom.
         holder = new InetSocketAddressHolder(null, null, 0);

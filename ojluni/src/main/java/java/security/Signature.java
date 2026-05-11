@@ -1099,8 +1099,6 @@ public abstract class Signature extends SignatureSpi {
     // BEGIN Android-added: Allow access to the current SPI for testing purposes.
     /**
      * Returns the {@code SignatureSpi} backing this {@code Signature}.
-     *
-     * @hide
      */
     public SignatureSpi getCurrentSpi() {
       return null;

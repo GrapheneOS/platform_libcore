@@ -2471,9 +2471,6 @@ public abstract class ByteBuffer
         return true;
     }
 
-    /**
-     * @hide
-     */
     public void setAccessible(boolean value) {
         throw new UnsupportedOperationException();
     }

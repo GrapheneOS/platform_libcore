@@ -96,15 +96,11 @@ class Inet4Address extends InetAddress {
     // BEGIN Android-added: Define special-purpose IPv4 address.
     /**
      * Reserved address for {@code INADDR_ANY}, to specify any IPv4 address at all.
-     *
-     * @hide
      */
     public static final InetAddress ANY = new Inet4Address(null, new byte[] { 0, 0, 0, 0 });
 
     /**
      * Broadcast address to transmit to all devices on network.
-     *
-     * @hide
      */
     public static final InetAddress ALL =
             new Inet4Address(null, new byte[] { (byte) 255, (byte) 255,
@@ -112,8 +108,6 @@ class Inet4Address extends InetAddress {
 
     /**
      * Loopback address to the local host.
-     *
-     * @hide
      */
     public static final InetAddress LOOPBACK =
             new Inet4Address("localhost", new byte[] { 127, 0, 0, 1 });

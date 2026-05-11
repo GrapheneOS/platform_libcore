@@ -656,8 +656,6 @@ public abstract class DateFormat extends Format {
      * </ul>
      *
      * @param is24Hour whether to use 24-hour format or not. {@code null} uses locale default.
-     *
-     * @hide for internal use only.
      */
     // END Android-changed: Improve javadoc for stable SystemApi.
     public static final void set24HourTimePref(Boolean is24Hour) {

@@ -332,8 +332,6 @@ class HttpsURLConnection extends HttpURLConnection
      * checking on NIAP-certified devices.
      *
      * @see com.squareup.okhttp.internal.tls.OkHostnameVerifier
-     *
-     * @hide
      */
     public static HostnameVerifier getStrictHostnameVerifier() {
         try {

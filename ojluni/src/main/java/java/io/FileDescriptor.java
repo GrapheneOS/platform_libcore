@@ -171,8 +171,8 @@ public final class FileDescriptor {
     /**
      * Returns the int descriptor. It's highly unlikely you should be calling this. Please discuss
      * your needs with a libcore maintainer before using this method.
-     * @hide internal use only
      */
+    // internal use only
     public final int getInt$() {
         return descriptor;
     }
@@ -181,9 +181,8 @@ public final class FileDescriptor {
     /**
      * Sets the int descriptor. It's highly unlikely you should be calling this. Please discuss
      * your needs with a libcore maintainer before using this method.
-     *
-     * @hide This method is @SystemApi(MODULE_LIBRARIES) and used by AFileDescriptor_setFd.
      */
+    // This method is @SystemApi(MODULE_LIBRARIES) and used by AFileDescriptor_setFd.
     public final void setInt$(int fd) {
         this.descriptor = fd;
         if (fd != -1) {

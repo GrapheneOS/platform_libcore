@@ -1949,8 +1949,6 @@ public abstract class Provider extends Properties {
      *
      * Used by the zygote so that initialization is performed during preload for the providers
      * available at that point.
-     *
-     * @hide
      */
     public synchronized void warmUpServiceProvision() {
         checkInitialized();

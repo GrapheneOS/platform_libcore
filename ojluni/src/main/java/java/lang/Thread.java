@@ -3304,10 +3304,9 @@ public class Thread implements Runnable {
      * handlers to run, this handler should never terminate this process. Any
      * throwables thrown by the handler will be ignored by
      * {@link #dispatchUncaughtException(Throwable)}.
-     *
-     * @hide used when configuring the runtime for exception logging; see
-     *     {@link dalvik.system.RuntimeHooks} b/29624607
      */
+    // Used when configuring the runtime for exception logging; see
+    // {@link dalvik.system.RuntimeHooks} b/29624607
     public static void setUncaughtExceptionPreHandler(UncaughtExceptionHandler eh) {
         uncaughtExceptionPreHandler = eh;
     }
@@ -3319,8 +3318,6 @@ public class Thread implements Runnable {
      * {@link #setUncaughtExceptionPreHandler(UncaughtExceptionHandler)}.
      *
      * @return the uncaught exception prehandler for this thread
-     *
-     * @hide
      */
     public static UncaughtExceptionHandler getUncaughtExceptionPreHandler() {
         return uncaughtExceptionPreHandler;
