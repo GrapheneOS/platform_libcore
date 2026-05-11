@@ -1111,9 +1111,7 @@ droidstubs {
     sdk_version: "none",
     system_modules: "none",
     api_levels_sdk_type: "module-lib",
-    flags: [
-        "--show-for-stub-purposes-annotation android.annotation.SystemApi\\(client=android.annotation.SystemApi.Client.MODULE_LIBRARIES\\)",
-    ],
+    api_surface: "module-lib",
 
     // Use the compatibility check properties to supply the previously released API to which
     // flagged APIs can be reverted but disable the compatibility check as it is not required.
