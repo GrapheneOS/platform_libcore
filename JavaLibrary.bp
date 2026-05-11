@@ -241,7 +241,6 @@ java_defaults {
         optimize: false,
         obfuscate: false,
         protect_api_surface: true,
-        proguard_compatibility: false,
         ignore_warnings: false,
         proguard_flags_files: [
             ":framework-sdk-proguard-rules",
