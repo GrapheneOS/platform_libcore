@@ -118,6 +118,15 @@ public final class DdmServer {
     native private static void nativeSendChunk(int type, byte[] data,
         int offset, int length);
 
+    /**
+     * Returns true if DDM support is disabled via the
+     * `com.android.art.rw.flags.reject_ddm_packets_in_jdwp` aconfig flag.
+     * This native method is needed because the flag is defined in the ART module and
+     * there is a limitation that prevents us from using read-write flags directly
+     * here (see b/391379705).
+     */
+    private native static boolean isDdmDisabled();
+
     /*
      * Called by the VM when the DDM server connects or disconnects.
      *
@@ -159,6 +168,10 @@ public final class DdmServer {
      */
     private static Chunk dispatch(int type, byte[] data, int offset, int length)
     {
+        if (isDdmDisabled()) {
+            System.err.println("DDM is deprecated; rejecting chunk " + ChunkHandler.name(type));
+            return ChunkHandler.createFailChunk(1, "DDM is deprecated");
+        }
         ChunkHandler handler;
 
         synchronized (mHandlerMap) {
