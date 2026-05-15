@@ -19,9 +19,7 @@ package libcore.java.util.prefs;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.NodeChangeEvent;
 import java.util.prefs.NodeChangeListener;
@@ -29,8 +27,6 @@ import java.util.prefs.PreferenceChangeEvent;
 import java.util.prefs.PreferenceChangeListener;
 import java.util.prefs.Preferences;
 import java.util.prefs.PreferencesFactory;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import junit.framework.TestCase;
 
 import libcore.testing.io.TestIoUtils;
@@ -38,8 +34,6 @@ import libcore.testing.io.TestIoUtils;
 public final class OldPreferencesTest extends TestCase {
 
     private static final boolean ENCOURAGE_RACES = false;
-
-    private final PreferencesEventFlusher flusher = new PreferencesEventFlusher();
 
     private static final String longKey;
     private static final String longValue;
@@ -77,7 +71,6 @@ public final class OldPreferencesTest extends TestCase {
     @Override
     protected void tearDown() throws Exception {
         Preferences.setPreferencesFactory(defaultFactory);
-        flusher.cleanup();
     }
 
     public void testAbstractMethods() throws IOException, BackingStoreException {
@@ -657,7 +650,8 @@ public final class OldPreferencesTest extends TestCase {
             assertEquals(1, nl.getAdded());
             nl.reset();
             pref.node("mock1");
-            flusher.waitForEventsFlushed();
+            // There shouldn't be an event, but wait in case one arrives...
+            try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
             assertEquals(0, nl.getAdded());
             nl.reset();
         } finally {
@@ -714,15 +708,16 @@ public final class OldPreferencesTest extends TestCase {
             pref.node("mock4/mock5");
             nl.waitForEvent(1);
             assertEquals(1, nl.getAdded());
-
             nl.reset();
             child3 = pref.node("mock4/mock5/mock6");
-            flusher.waitForEventsFlushed();
+            // There shouldn't be an event, but wait in case one arrives...
+            try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
             assertEquals(0, nl.getAdded());
             nl.reset();
 
             child3.removeNode();
-            flusher.waitForEventsFlushed();
+            // There shouldn't be an event, but wait in case one arrives...
+            try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
             assertEquals(0, nl.getRemoved());
             nl.reset();
 
@@ -881,68 +876,6 @@ public final class OldPreferencesTest extends TestCase {
         } catch (IllegalArgumentException expected) {
         }
 
-    }
-
-    /**
-     * Encapsulates the logic and state required to flush the global shared
-     * Preferences event queue using a lightweight, timeout-protected key toggle.
-     */
-    private static class PreferencesEventFlusher {
-        private static final String FLUSH_KEY = "flush_key";
-        private static final String DUMMY_NODE_NAME = "events_flush_dummy";
-        private final Preferences dummyRoot = Preferences.userRoot().node(DUMMY_NODE_NAME);
-
-        /**
-         * Waits for any pending Preferences events to be flushed from the queue.
-         * This method has a maximum timeout of 1 second. If the events are not
-         * flushed within this time, an AssertionError is thrown.
-         *
-         * <p>{@link InterruptedException} is caught, and the interrupt status of the current thread
-         * is preserved by calling {@link Thread#currentThread() currentThread().interrupt()}.
-         * Note that JUnit relies on thread interruption to enforce test timeouts; preserving the
-         * interrupt status ensures timely and correct termination when a test exceeds its
-         * time limit.</p>
-         */
-        void waitForEventsFlushed() {
-            CountDownLatch latch = new CountDownLatch(1);
-
-            PreferenceChangeListener tempFlushListener = new PreferenceChangeListener() {
-                public void preferenceChange(PreferenceChangeEvent pce) {
-                    if (pce.getKey().equals(FLUSH_KEY)) {
-                        latch.countDown();
-                    }
-                }
-            };
-
-            try {
-                // Register temporary listener and trigger lightweight key write
-                dummyRoot.addPreferenceChangeListener(tempFlushListener);
-                dummyRoot.put(FLUSH_KEY, "flush"); // Unconditionally enqueues PreferenceChangeEvent
-
-                // Block test thread with a strict safety timeout to protect CI runner from hangs
-                if (!latch.await(1, TimeUnit.SECONDS)) {
-                    throw new AssertionError("Timeout waiting for Preferences event queue flush");
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new AssertionError(
-                        "Interrupted while waiting for Preferences event queue flush", e);
-            } finally {
-                // Mandatory cleanup of the temporary listener to avoid leaks
-                dummyRoot.removePreferenceChangeListener(tempFlushListener);
-            }
-        }
-
-        /**
-         * Cleans up the environment by removing the dummy node and flushing the store.
-         * This ensures no persistent side effects remain after the test.
-         */
-        void cleanup() throws BackingStoreException {
-            if (Preferences.userRoot().nodeExists(DUMMY_NODE_NAME)) {
-                Preferences.userRoot().node(DUMMY_NODE_NAME).removeNode();
-                Preferences.userRoot().flush();
-            }
-        }
     }
 
     static class MockNodeChangeListener implements NodeChangeListener {
