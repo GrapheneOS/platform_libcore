@@ -39,27 +39,66 @@ public final class MulticastUtil {
 
         Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
 
-        NetworkInterface ipv4NetworkInterface = null;
-        NetworkInterface ipv6NetworkInterface = null;
+        // Try to find the "best" interface for multicast. For both IPv4 and IPv6,
+        // a non-link-local interface is preferred over a link-local only interface.
+        NetworkInterface bestIPv6Interface = null;
+        boolean bestIPv6HasGlobal = false;
+        NetworkInterface bestIPv4Interface = null;
+        boolean bestIPv4HasGlobal = false;
 
-        while (interfaces.hasMoreElements()
-                && (ipv4NetworkInterface == null || ipv6NetworkInterface == null)) {
+        while (interfaces.hasMoreElements()) {
             NetworkInterface nextInterface = interfaces.nextElement();
             if (willWorkForMulticast(nextInterface)) {
+                boolean hasIPv4 = false;
+                boolean hasGlobalIPv4 = false;
+                boolean hasIPv6 = false;
+                boolean hasGlobalIPv6 = false;
+
                 Enumeration<InetAddress> addresses = nextInterface.getInetAddresses();
                 while (addresses.hasMoreElements()) {
-                    final InetAddress nextAddress = addresses.nextElement();
-                    if (nextAddress instanceof Inet6Address && ipv6NetworkInterface == null) {
-                        ipv6NetworkInterface = nextInterface;
-                    } else if (nextAddress instanceof Inet4Address
-                            && ipv4NetworkInterface == null) {
-                        ipv4NetworkInterface = nextInterface;
+                    InetAddress addr = addresses.nextElement();
+                    if (addr instanceof Inet4Address) {
+                        hasIPv4 = true;
+                        if (!addr.isLinkLocalAddress() && !addr.isLoopbackAddress()) {
+                            hasGlobalIPv4 = true;
+                        }
+                    } else if (addr instanceof Inet6Address) {
+                        hasIPv6 = true;
+                        if (!addr.isLinkLocalAddress() && !addr.isLoopbackAddress()) {
+                            hasGlobalIPv6 = true;
+                        }
+                    }
+                }
+
+                if (hasIPv6) {
+                    // If it hasn't found an IPv6 interface yet, or if the current best
+                    // interface is link-local only and the new interface is not, update
+                    // bestIPv6Interface. This prioritizes non-link-local interfaces.
+                    if (bestIPv6Interface == null) {
+                        bestIPv6Interface = nextInterface;
+                        bestIPv6HasGlobal = hasGlobalIPv6;
+                    } else if (!bestIPv6HasGlobal && hasGlobalIPv6) {
+                        bestIPv6Interface = nextInterface;
+                        bestIPv6HasGlobal = true;
+                    }
+                }
+
+                if (hasIPv4) {
+                    // If it hasn't found an IPv4 interface yet, or if the current best
+                    // interface is link-local only and the new interface is not, update
+                    // bestIPv4Interface. This prioritizes non-link-local interfaces.
+                    if (bestIPv4Interface == null) {
+                        bestIPv4Interface = nextInterface;
+                        bestIPv4HasGlobal = hasGlobalIPv4;
+                    } else if (!bestIPv4HasGlobal && hasGlobalIPv4) {
+                        bestIPv4Interface = nextInterface;
+                        bestIPv4HasGlobal = true;
                     }
                 }
             }
         }
 
-        return new Capabilities(true, ipv4NetworkInterface, ipv6NetworkInterface);
+        return new Capabilities(true, bestIPv4Interface, bestIPv6Interface);
   }
 
   private static boolean willWorkForMulticast(NetworkInterface iface) throws IOException {
