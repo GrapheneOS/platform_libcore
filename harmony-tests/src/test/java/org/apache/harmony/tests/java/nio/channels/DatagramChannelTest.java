@@ -35,6 +35,7 @@ import java.nio.channels.NotYetConnectedException;
 import java.nio.channels.UnresolvedAddressException;
 import java.nio.channels.UnsupportedAddressTypeException;
 import java.nio.channels.spi.SelectorProvider;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
 import junit.framework.TestCase;
 import libcore.io.IoUtils;
@@ -56,6 +57,8 @@ public class DatagramChannelTest extends TestCase {
     private static final int CAPACITY_ONE = 1;
 
     private static final int TIME_UNIT = 500;
+
+    private static final int SYNC_BUFFER_MS = 50;
 
     private InetSocketAddress datagramSocket1Address;
     private InetSocketAddress datagramSocket2Address;
@@ -1253,7 +1256,6 @@ public class DatagramChannelTest extends TestCase {
         }
         String str = str64k.toString();
         try {
-            Thread.sleep(TIME_UNIT);
             channel2.send(ByteBuffer.wrap(str.getBytes()), datagramSocket1Address);
             fail("Should throw SocketException!");
         } catch (SocketException expected) {
@@ -1765,10 +1767,13 @@ public class DatagramChannelTest extends TestCase {
         channel2.connect(channel1Address);
         channel1.connect(channel2Address);
 
+        final CountDownLatch latch = new CountDownLatch(1);
+
         new Thread() {
             public void run() {
                 try {
-                    Thread.sleep(TIME_UNIT);
+                    latch.await();
+                    Thread.sleep(SYNC_BUFFER_MS);
                     channel1.close();
                 } catch (Exception e) {
                     //ignore
@@ -1777,6 +1782,7 @@ public class DatagramChannelTest extends TestCase {
         }.start();
 
         try {
+            latch.countDown();
             this.channel1.read(targetBuf);
             fail("should throw AsynchronousCloseException");
         } catch (AsynchronousCloseException e) {
@@ -1848,13 +1854,17 @@ public class DatagramChannelTest extends TestCase {
 
         // read
         ByteBuffer targetBuf = ByteBuffer.wrap(targetArray);
+
+        final CountDownLatch latch = new CountDownLatch(1);
+
         // empty message let the reader blocked
         new Thread() {
             public void run() {
                 try {
-                    Thread.sleep(TIME_UNIT);
+                    latch.await();
+                    Thread.sleep(SYNC_BUFFER_MS);
                     channel2.configureBlocking(false);
-                    Thread.sleep(TIME_UNIT * 5);
+                    Thread.sleep(SYNC_BUFFER_MS);
                     channel2.close();
                 } catch (Exception e) {
                     // do nothing
@@ -1863,6 +1873,7 @@ public class DatagramChannelTest extends TestCase {
         }.start();
         try {
             assertTrue(this.channel2.isBlocking());
+            latch.countDown();
             this.channel2.read(targetBuf);
             fail("Should throw AsynchronousCloseException");
         } catch (AsynchronousCloseException e) {
@@ -1996,10 +2007,13 @@ public class DatagramChannelTest extends TestCase {
 
         // read
         ByteBuffer targetBuf = ByteBuffer.wrap(targetArray);
+        final CountDownLatch latch = new CountDownLatch(1);
+
         new Thread() {
             public void run() {
                 try {
-                    Thread.sleep(TIME_UNIT);
+                    latch.await();
+                    Thread.sleep(SYNC_BUFFER_MS);
                     // bind later
                     byte[] sourceArray = new byte[CAPACITY_NORMAL];
                     for (int i = 0; i < sourceArray.length; i++) {
@@ -2020,6 +2034,7 @@ public class DatagramChannelTest extends TestCase {
         int total = 0;
         long beginTime = System.currentTimeMillis();
 
+        latch.countDown();
         while (total < CAPACITY_NORMAL && (count = channel2.read(targetBuf)) != -1) {
             total = total + count;
             // 3s timeout to avoid dead loop
@@ -2067,11 +2082,13 @@ public class DatagramChannelTest extends TestCase {
     private void closeBlockedReaderChannel2(ByteBuffer targetBuf)
             throws IOException {
         assertTrue(this.channel2.isBlocking());
+        final CountDownLatch latch = new CountDownLatch(1);
 
         new Thread() {
             public void run() {
                 try {
-                    Thread.sleep(TIME_UNIT);
+                    latch.await();
+                    Thread.sleep(SYNC_BUFFER_MS);
                 } catch (InterruptedException ie) {
                     fail();
                 }
@@ -2080,6 +2097,7 @@ public class DatagramChannelTest extends TestCase {
         }.start();
 
         try {
+            latch.countDown();
             this.channel2.read(targetBuf);
             fail("Should throw AsynchronousCloseException");
         } catch (AsynchronousCloseException e) {
@@ -2531,11 +2549,13 @@ public class DatagramChannelTest extends TestCase {
         // Set 4s timeout
         dc.socket().setSoTimeout(4000);
 
+        final CountDownLatch latch = new CountDownLatch(1);
         final AtomicReference<Exception> killerThreadException = new AtomicReference<Exception>(null);
         final Thread killer = new Thread(new Runnable() {
             public void run() {
                 try {
-                    Thread.sleep(2000);
+                    latch.await();
+                    Thread.sleep(SYNC_BUFFER_MS);
                     try {
                         Libcore.os.shutdown(dc.socket().getFileDescriptor$(), OsConstants.SHUT_RDWR);
                     } catch (ErrnoException expected) {
@@ -2551,6 +2571,7 @@ public class DatagramChannelTest extends TestCase {
         killer.start();
 
         ByteBuffer dst = ByteBuffer.allocate(CAPACITY_NORMAL);
+        latch.countDown();
         assertEquals(null, dc.receive(dst));
         assertEquals(0, dst.position());
         dc.close();
