@@ -39,12 +39,13 @@ public final class MulticastUtil {
 
         Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
 
-        // Try to find the "best" interface for multicast. For both IPv4 and IPv6,
-        // a non-link-local interface is preferred over a link-local only interface.
+        // Try to find the "best" interface for multicast based on address properties.
+        // We use a priority level system to ensure stable interfaces are preferred.
         NetworkInterface bestIPv6Interface = null;
-        boolean bestIPv6HasGlobal = false;
+        int bestIPv6Level = 0; // NONE
+
         NetworkInterface bestIPv4Interface = null;
-        boolean bestIPv4HasGlobal = false;
+        int bestIPv4Level = 0; // NONE
 
         while (interfaces.hasMoreElements()) {
             NetworkInterface nextInterface = interfaces.nextElement();
@@ -70,35 +71,62 @@ public final class MulticastUtil {
                     }
                 }
 
-                if (hasIPv6) {
-                    // If it hasn't found an IPv6 interface yet, or if the current best
-                    // interface is link-local only and the new interface is not, update
-                    // bestIPv6Interface. This prioritizes non-link-local interfaces.
-                    if (bestIPv6Interface == null) {
-                        bestIPv6Interface = nextInterface;
-                        bestIPv6HasGlobal = hasGlobalIPv6;
-                    } else if (!bestIPv6HasGlobal && hasGlobalIPv6) {
-                        bestIPv6Interface = nextInterface;
-                        bestIPv6HasGlobal = true;
-                    }
+                boolean hasAnyGlobal = hasGlobalIPv4 || hasGlobalIPv6;
+
+                // Pick the best interface for IPv6
+                int currentIPv6Level = getInterfaceLevel(hasIPv6, hasGlobalIPv6, hasAnyGlobal);
+                if (bestIPv6Interface == null || currentIPv6Level > bestIPv6Level) {
+                    bestIPv6Interface = nextInterface;
+                    bestIPv6Level = currentIPv6Level;
                 }
 
-                if (hasIPv4) {
-                    // If it hasn't found an IPv4 interface yet, or if the current best
-                    // interface is link-local only and the new interface is not, update
-                    // bestIPv4Interface. This prioritizes non-link-local interfaces.
-                    if (bestIPv4Interface == null) {
-                        bestIPv4Interface = nextInterface;
-                        bestIPv4HasGlobal = hasGlobalIPv4;
-                    } else if (!bestIPv4HasGlobal && hasGlobalIPv4) {
-                        bestIPv4Interface = nextInterface;
-                        bestIPv4HasGlobal = true;
-                    }
+                // Pick the best interface for IPv4
+                int currentIPv4Level = getInterfaceLevel(hasIPv4, hasGlobalIPv4, hasAnyGlobal);
+                if (bestIPv4Interface == null || currentIPv4Level > bestIPv4Level) {
+                    bestIPv4Interface = nextInterface;
+                    bestIPv4Level = currentIPv4Level;
                 }
             }
         }
 
         return new Capabilities(true, bestIPv4Interface, bestIPv6Interface);
+  }
+
+  /**
+   * Calculates the priority level for a network interface under a specific IP family.
+   *
+   * The levels are:
+   * 0: NONE - No addresses of this IP family.
+   * 1: NO_GLOBAL - Has addresses of this IP family, but all are link-local or loopback.
+   * 2: ANY_GLOBAL - Has addresses of this IP family (only link-local/loopback), but has a
+   *    global address of the *other* IP family. This is used to prioritize stable interfaces
+   *    (like wlan0 with Global IPv4) over restricted virtual interfaces (like eth0 with
+   *    only IPv6 link-local).
+   *
+   * Example scenario from "adb shell ip address":
+   * 15: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> ...
+   *     inet6 fe80::fed2:b6ff:fead:cc6d/64 scope link
+   * 16: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> ...
+   *     inet 10.142.162.142/24 brd 10.142.162.255 scope global wlan0
+   *     inet6 fe80::8493:b5ff:fea3:5ebf/64 scope link
+   *
+   * In this case, for IPv6, eth0 is Level 1, but wlan0 is Level 2 because it has a
+   * global IPv4 address. This ensures we pick wlan0 and avoid EPERM errors on eth0.
+   *
+   * 3: IP_FAMILY_GLOBAL - Has at least one global address of this IP family.
+   */
+  private static int getInterfaceLevel(boolean hasIpFamily, boolean hasGlobalIpFamily,
+                                      boolean hasAnyGlobal) {
+      if (!hasIpFamily) {
+          return 0; // NONE
+      }
+      if (hasGlobalIpFamily) {
+          return 3; // IP_FAMILY_GLOBAL
+      }
+      if (hasAnyGlobal) {
+          return 2; // ANY_GLOBAL
+      }
+      return 1; // NO_GLOBAL
   }
 
   private static boolean willWorkForMulticast(NetworkInterface iface) throws IOException {
