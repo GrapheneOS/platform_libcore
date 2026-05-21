@@ -175,6 +175,15 @@ flag {
 
 flag {
     namespace: "network_security"
+    name: "encrypted_client_hello_modes"
+    is_exported: true
+    description: "Flag to gate the adjustments to the ECH modes in NetworkSecurityPolicy"
+    bug: "515015564"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "network_security"
     name: "network_security_policy_ech_api"
     is_exported: true
     description: "Flag to gate the new APIs in NetworkSecurityPolicy related to ECH"

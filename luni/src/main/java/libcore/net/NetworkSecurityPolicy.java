@@ -192,7 +192,8 @@ public abstract class NetworkSecurityPolicy {
         DOMAIN_ENCRYPTION_MODE_UNKNOWN,
         DOMAIN_ENCRYPTION_MODE_DISABLED,
         DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC,
-        DOMAIN_ENCRYPTION_MODE_ENABLED
+        DOMAIN_ENCRYPTION_MODE_ENABLED,
+        DOMAIN_ENCRYPTION_MODE_REQUIRED
     })
     public @interface DomainEncryptionMode {}
 
@@ -227,12 +228,14 @@ public abstract class NetworkSecurityPolicy {
     public static final int DOMAIN_ENCRYPTION_MODE_ENABLED = 3;
 
     /**
-     * Domain encryption is required for the app and should fail closed (i.e. if encryption cannot
-     * be enabled for any reason, the connection will fail).
+     * Domain encryption is required for the app and should fail closed (i.e. if ECH cannot be
+     * enabled for any reason, the connection will fail).
+     *
+     * <p>If a valid ECH configuration is not available (e.g. because the DNS server does not return
+     * ECHConfigList in a SVCB/HTTPS record), connections will fail.
      */
     @libcore.api.IntraCoreApi
-    // TODO(b/476104302): bump the visibility back to public API for 26Q4
-    static final int DOMAIN_ENCRYPTION_MODE_REQUIRED = 4;
+    public static final int DOMAIN_ENCRYPTION_MODE_REQUIRED = 4;
 
     /**
      * Returns the domain encryption mode (including ECH).
