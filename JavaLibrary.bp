@@ -707,6 +707,7 @@ java_library_static {
         "//art/build/sdk",
         "//libcore:__subpackages__",
         "//frameworks/base/tests/PlatformCompatGating/test-rules",
+        "//frameworks/base/packages/SystemUI",
         "//libcore:__subpackages__",
         // Linking platform-compat-test-rules to Bluetooth causes runtime test failures
         // (b/485180748).
