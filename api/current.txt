@@ -1,6 +1,5 @@
 // Signature format: 6.0
 // - style=java
-// - hidden-member-inheritance=consistent
 package android.crypto.hpke {
 
   @FlaggedApi("com.android.libcore.hpke_public_api") public class AeadParameterSpec extends java.security.spec.NamedParameterSpec {

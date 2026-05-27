@@ -1,6 +1,5 @@
 // Signature format: 6.0
 // - style=java
-// - hidden-member-inheritance=consistent
 package java.lang {
 
   public class Runtime {
