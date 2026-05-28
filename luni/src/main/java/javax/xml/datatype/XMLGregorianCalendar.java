@@ -877,7 +877,7 @@ public abstract class XMLGregorianCalendar
      * for <code>java.util.TimeZone.getDefault()</code> on how the default
      * is determined. To explicitly specify the <code>TimeZone</code>
      * instance, see
-     * {@link #toGregorianCalendar(TimeZone, Locale, XMLGregorianCalendar)}.</p>
+     * {@link #toGregorianCalendar(java.util.TimeZone, java.util.Locale, XMLGregorianCalendar)}.</p>
      *
      * <table border="2" rules="all" cellpadding="2">
      *   <thead>
