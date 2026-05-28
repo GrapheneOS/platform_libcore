@@ -4192,9 +4192,6 @@ public final class DateTimeFormatterBuilder {
                 String canonicalId = ZoneName.getSystemCanonicalID(id);
                 libcore.icu.TimeZoneNames.getDisplayNames(timeZoneNames, canonicalId, TYPES,
                         System.currentTimeMillis(), /* dest */ names, /* destoffset */ 1);
-                if (names == null) {
-                    return null;
-                }
                 if (names[1] == null || names[2] == null || names[3] == null || names[4] == null) {
                     // Use "GMT+XX:XX" analogous to java.util.TimeZone.getDisplayName()
                     TimeZone tz = TimeZone.getTimeZone(id);
