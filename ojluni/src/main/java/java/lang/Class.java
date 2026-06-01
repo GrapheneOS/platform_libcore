@@ -4351,9 +4351,9 @@ public final class Class<T> implements java.io.Serializable,
          * It's possible to have duplicates when annotations are inherited.
          * We use a Map to filter those out.
          *
-         * HashMap might be overkill here.
+         * LinkedHashMap is used to guarantee deterministic order.
          */
-        HashMap<Class<?>, Annotation> map = new HashMap<Class<?>, Annotation>();
+        LinkedHashMap<Class<?>, Annotation> map = new LinkedHashMap<Class<?>, Annotation>();
         for (Annotation declaredAnnotation : getDeclaredAnnotations()) {
             map.put(declaredAnnotation.annotationType(), declaredAnnotation);
         }
