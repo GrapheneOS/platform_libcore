@@ -18,9 +18,11 @@ package libcore.highmemorytest.java.util;
 
 import static org.junit.Assert.assertTrue;
 
+import androidx.test.filters.LargeTest;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.runners.JUnit4;
 
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -31,16 +33,9 @@ import java.util.Locale;
  * permanent heap growth in ICU4J and causes gcstress test failing in ART test environment.
  * See http://b/161420453.
  */
-@RunWith(Parameterized.class)
+@RunWith(JUnit4.class)
+@LargeTest
 public class CalendarTest {
-
-    @Parameterized.Parameters(name = "{0}")
-    public static Locale[] getAllLocales() {
-        return Locale.getAvailableLocales();
-    }
-
-    @Parameterized.Parameter(0)
-    public Locale locale;
 
     /**
      * Ensures that Gregorian is the default Calendar for all Locales in Android. This is the
@@ -49,8 +44,10 @@ public class CalendarTest {
      */
     @Test
     public void testAllDefaultCalendar_Gregorian() {
-        assertTrue("Default calendar should be Gregorian: " + locale,
-                Calendar.getInstance(locale) instanceof GregorianCalendar);
+        for (Locale locale : Locale.getAvailableLocales()) {
+            assertTrue("Default calendar should be Gregorian: " + locale,
+                    Calendar.getInstance(locale) instanceof GregorianCalendar);
+        }
     }
 
 }
