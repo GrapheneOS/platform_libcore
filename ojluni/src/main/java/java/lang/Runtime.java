@@ -922,7 +922,7 @@ public class Runtime {
     }
 
     // BEGIN Android-changed: Different implementation of load0(Class, String).
-    synchronized void load0(Class<?> fromClass, String filename) {
+    void load0(Class<?> fromClass, String filename) {
         /*
         SecurityManager security = System.getSecurityManager();
         if (security != null) {
@@ -956,10 +956,11 @@ public class Runtime {
                   "Attempt to load writable file: " + filename);
             }
         }
-
-        String error = nativeLoad(filename, fromClass.getClassLoader(), fromClass);
-        if (error != null) {
-            throw new UnsatisfiedLinkError(error);
+        synchronized(this) {
+            String error = nativeLoad(filename, fromClass.getClassLoader(), fromClass);
+            if (error != null) {
+                throw new UnsatisfiedLinkError(error);
+            }
         }
     }
     // END Android-changed: Different implementation of load0(Class, String).
