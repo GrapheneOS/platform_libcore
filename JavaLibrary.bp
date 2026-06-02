@@ -1124,6 +1124,9 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    // Temporarily work around a problem with the default "turbine" model provider.
+    source_model_provider: "psi",
 }
 
 // Separate @FlaggedApi annotations for luni/ to avoid a circular dependency between
