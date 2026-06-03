@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 import android.compat.annotation.ChangeId;
@@ -311,9 +312,8 @@ public final class DexFile {
      * See {@link #loadClass(String, ClassLoader)}.
      *
      * This takes a "binary" class name to better match ClassLoader semantics.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public Class loadClassBinaryName(String name, ClassLoader loader, List<Throwable> suppressed) {
         return defineClass(name, loader, mCookie, this, suppressed);
@@ -506,9 +506,8 @@ public final class DexFile {
      * dex2oat should be run to update the apk/jar from scratch.
      *
      * See {@link #getDexOptNeeded(String, String, String, boolean, boolean)}.
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static final int DEX2OAT_FROM_SCRATCH = 1;
 
@@ -517,9 +516,8 @@ public final class DexFile {
      * is out of date with respect to the boot image.
      *
      * See {@link #getDexOptNeeded(String, String, String, boolean, boolean)}.
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static final int DEX2OAT_FOR_BOOT_IMAGE = 2;
 
@@ -539,8 +537,8 @@ public final class DexFile {
      * with a null class loader context.
      *
      * TODO(ngeoffray, calin): deprecate / remove.
-     * @hide
      */
+    @Hide
     public static int getDexOptNeeded(String fileName,
         String instructionSet, String compilerFilter, boolean newProfile, boolean downgrade)
         throws FileNotFoundException, IOException {
@@ -671,9 +669,8 @@ public final class DexFile {
      *
      * The output is only meant for debugging and is not guaranteed to be stable across
      * releases and/or devices.
-     *
-     * @hide
      */
+    @Hide
     private static native String[] getDexFileOptimizationStatus(
             String fileName, String instructionSet) throws FileNotFoundException;
 
@@ -735,9 +732,8 @@ public final class DexFile {
      *
      * @param filter filter string
      * @return version of the compiler filter that is not based on profiles
-     *
-     * @hide
      */
+    @Hide
     public native static String getNonProfileGuidedCompilerFilter(String filter);
 
     /**
@@ -762,9 +758,8 @@ public final class DexFile {
      * <p>
      * In the case of multidex, returns the sum of the original uncompressed
      * multidex entry file sizes.
-     *
-     * @hide
      */
+    @Hide
     public long getStaticSizeOfDexFile() {
       return getStaticSizeOfDexFile(mCookie);
     }

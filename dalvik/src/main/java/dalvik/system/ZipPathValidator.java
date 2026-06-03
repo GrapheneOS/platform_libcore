@@ -16,6 +16,8 @@
 
 package dalvik.system;
 
+import android.annotation.Hide;
+
 import libcore.util.NonNull;
 
 import java.util.Objects;
@@ -37,9 +39,8 @@ public final class ZipPathValidator {
 
     /**
      * Default implementation of the {@link Callback} interface which accepts all paths.
-     *
-     * @hide
      */
+    @Hide
     public static final Callback DEFAULT = new Callback() {};
 
     private static volatile Callback sInstance = DEFAULT;
@@ -69,9 +70,8 @@ public final class ZipPathValidator {
      * Retrieves the current validator set by {@link #setCallback(Callback)}.
      *
      * @return Current callback.
-     *
-     * @hide
      */
+    @Hide
     public static @NonNull Callback getInstance() {
         return sInstance;
     }
@@ -79,9 +79,8 @@ public final class ZipPathValidator {
     /**
      * Returns true if the current validator is the default implementation {@link DEFAULT},
      * otherwise false.
-     *
-     * @hide
      */
+    @Hide
     public static boolean isClear() {
         return sInstance.equals(DEFAULT);
     }

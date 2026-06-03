@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -168,9 +169,8 @@ public final class CloseGuard {
 
     /**
      * True if CloseGuard stack capture and tracking are enabled.
-     *
-     * @hide
      */
+    @Hide
     public static boolean isEnabled() {
         return stackAndTrackingEnabled;
     }
@@ -207,9 +207,8 @@ public final class CloseGuard {
      *
      * <p>This is only intended for use by {@code dalvik.system.CloseGuardSupport} class and so
      * MUST NOT be used for any other purposes.
-     *
-     * @hide
      */
+    @Hide
     public static void setTracker(Tracker tracker) {
         currentTracker = tracker;
     }
@@ -220,9 +219,8 @@ public final class CloseGuard {
      *
      * <p>This is only intended for use by {@code dalvik.system.CloseGuardSupport} class and so
      * MUST NOT be used for any other purposes.
-     *
-     * @hide
      */
+    @Hide
     public static Tracker getTracker() {
         return currentTracker;
     }
@@ -344,9 +342,8 @@ public final class CloseGuard {
      *
      * <p>This is only intended for use by {@code dalvik.system.CloseGuardSupport} class and so
      * MUST NOT be used for any other purposes.
-     *
-     * @hide
      */
+    @Hide
     public interface Tracker {
         void open(Throwable allocationSite);
         void close(Throwable allocationSite);

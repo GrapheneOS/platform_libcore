@@ -12,6 +12,8 @@
 
 package org.w3c.dom.ls;
 
+import android.annotation.Hide;
+
 import org.w3c.dom.traversal.NodeFilter;
 
 import android.compat.annotation.UnsupportedAppUsage;
@@ -43,9 +45,8 @@ import android.compat.annotation.UnsupportedAppUsage;
  * document.
  * <p>See also the <a href='http://www.w3.org/TR/2004/REC-DOM-Level-3-LS-20040407'>Document Object Model (DOM) Level 3 Load
 and Save Specification</a>.
- *
- * @hide
  */
+@Hide
 public interface LSSerializerFilter extends NodeFilter {
     /**
      *  Tells the <code>LSSerializer</code> what types of nodes to show to the

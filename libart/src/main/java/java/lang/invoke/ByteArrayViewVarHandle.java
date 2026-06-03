@@ -16,12 +16,14 @@
 
 package java.lang.invoke;
 
+import android.annotation.Hide;
+
 import java.nio.ByteOrder;
 
 /**
  * A VarHandle to access byte array elements as an array of primitive types.
- * @hide
  */
+@Hide
 final class ByteArrayViewVarHandle extends VarHandle {
     private boolean nativeByteOrder;
 

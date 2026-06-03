@@ -18,6 +18,7 @@ package org.apache.harmony.dalvik.ddmc;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -45,18 +46,16 @@ public final class DdmVmInternal {
      *
      * Returns a byte array with the THST data, or null if something
      * went wrong.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     native public static byte[] getThreadStats();
 
     /**
      * Get a stack trace for the specified thread ID.  The ID can be found
      * in the data from getThreadStats.
-     * *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     native public static StackTraceElement[] getStackTraceById(int threadId);
 

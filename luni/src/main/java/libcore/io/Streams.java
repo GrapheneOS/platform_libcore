@@ -18,6 +18,7 @@ package libcore.io;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -95,9 +96,8 @@ public final class Streams {
      * EOFException if insufficient bytes are available.
      *
      * Used to implement {@link java.io.DataInputStream#readFully(byte[], int, int)}.
-     *
-     * @hide
      */
+    @Hide
     public static void readFully(InputStream in, byte[] dst, int offset, int byteCount) throws IOException {
         if (byteCount == 0) {
             return;
@@ -178,9 +178,7 @@ public final class Streams {
         }
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public static void skipAll(InputStream in) throws IOException {
         do {
@@ -260,9 +258,8 @@ public final class Streams {
      *
      * @throws java.io.EOFException if the stream is exhausted before the next newline
      *     character.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public static String readAsciiLine(InputStream in) throws IOException {
         // TODO: support UTF-8 here instead

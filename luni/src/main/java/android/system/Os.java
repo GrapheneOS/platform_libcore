@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -52,8 +53,8 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man2/accept.2.html">accept(2)</a>.
-     * @hide
      */
+    @Hide
     public static FileDescriptor accept(FileDescriptor fd, SocketAddress peerAddress) throws ErrnoException, SocketException { return Libcore.os.accept(fd, peerAddress); }
 
     /**
@@ -236,8 +237,8 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man3/getifaddrs.3.html">getifaddrs(3)</a>.
-     * @hide
      */
+    @Hide
     public static StructIfaddrs[] getifaddrs() throws ErrnoException { return Libcore.os.getifaddrs(); }
 
     /** @hide */
@@ -1033,10 +1034,10 @@ public final class Os {
     public static void unsetenv(String name) throws ErrnoException { Libcore.os.unsetenv(name); }
 
     /**
-     * @hide See <a href="http://man7.org/linux/man-pages/man2/waitpid.2.html">waitpid(2)</a>.
      *
      * @throws IllegalArgumentException if {@code status != null && status.length != 1}
      */
+    @Hide
     public static int waitpid(int pid, Int32Ref status, int options) throws ErrnoException {
         return Libcore.os.waitpid(pid, status, options);
     }

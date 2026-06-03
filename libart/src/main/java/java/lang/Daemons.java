@@ -16,6 +16,7 @@
 
 package java.lang;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.system.Os;
 import android.system.OsConstants;
@@ -41,9 +42,8 @@ import jdk.internal.ref.CleanerImpl;
  * Calls Object.finalize() on objects in the finalizer reference queue. The VM
  * will abort if any finalize() call takes more than the maximum finalize time
  * to complete.
- *
- * @hide
  */
+@Hide
 public final class Daemons {
     private static final int NANOS_PER_MILLI = 1000 * 1000;
 
@@ -210,13 +210,11 @@ public final class Daemons {
 
     // Allocate these strings on start-up.
     // Don't declare them private, to minimize chances that the compiler can defer allocation.
-    /**
-     * @hide
-     */
+
+    @Hide
     public static final String FD_OOM_MESSAGE = "Ignoring unexpected OOME in FinalizerDaemon";
-    /**
-     * @hide
-     */
+
+    @Hide
     public static final String RQD_OOM_MESSAGE = "Ignoring unexpected OOME in ReferenceQueueDaemon";
 
     /**

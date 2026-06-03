@@ -32,15 +32,16 @@
 
 package java.lang;
 
+import android.annotation.Hide;
+
 import java.util.Properties;
 
 /**
  * A class encoding all hardcoded system property values on Android. A compiler may
  * take advantage of these properties. Changing them at load-time (-D) or runtime
  * may not have any effect.
- *
- * @hide
  */
+@Hide
 public final class AndroidHardcodedSystemProperties {
 
     // This value is shared with sun.misc.Version. It is defined here so that the compiler

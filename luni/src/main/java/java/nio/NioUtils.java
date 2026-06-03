@@ -18,6 +18,7 @@ package java.nio;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -63,9 +64,8 @@ public final class NioUtils {
 
     /**
      * Returns the int file descriptor from within the given FileChannel 'fc'.
-     *
-     * @hide
      */
+    @Hide
     public static FileDescriptor getFD(FileChannel fc) {
         return ((FileChannelImpl) fc).fd;
     }
@@ -73,9 +73,8 @@ public final class NioUtils {
     /**
      * Helps bridge between io and nio. This method is kept only for the hidden API access.
      * art/build/boot/hiddenapi/hiddenapi-max-target-o-low-priority.txt
-     *
-     * @hide
      */
+    @Hide
     public static FileChannel newFileChannel(Closeable ioObject, FileDescriptor fd, int mode) {
         boolean readable = (mode & O_ACCMODE) != O_WRONLY;
         boolean writable = (mode & O_ACCMODE) != O_RDONLY;

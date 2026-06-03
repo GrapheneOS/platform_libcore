@@ -16,12 +16,14 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
+
 import dalvik.system.BlockGuard;
 
 /**
  * Used to detect unbuffered I/O.
- * @hide
  */
+@Hide
 public final class IoTracker {
     private int opCount;
     private int totalByteCount;

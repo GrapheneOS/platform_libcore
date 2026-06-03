@@ -16,6 +16,8 @@
 
 package dalvik.annotation;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -25,9 +27,8 @@ import java.lang.annotation.Target;
  * Marks a test case as a known failure. This means the underlying
  * implementation should be fixed. Seems to be similar to {@code @ToBeFixed}, so
  * maybe the two can be merged at some point.
- *
- * @hide
  */
+@Hide
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.METHOD })
 public @interface KnownFailure {

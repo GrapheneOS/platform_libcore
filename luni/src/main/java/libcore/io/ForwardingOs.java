@@ -18,6 +18,7 @@ package libcore.io;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int32Ref;
@@ -74,17 +75,15 @@ public class ForwardingOs implements Os {
 
     /**
      * @return the delegate object passed to the constructor.
-     *
-     * @hide
      */
+    @Hide
     protected final Os delegate() {
         return os;
     }
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public FileDescriptor accept(FileDescriptor fd, SocketAddress peerAddress) throws ErrnoException, SocketException { return os.accept(fd, peerAddress); }
 
     /**
@@ -117,418 +116,258 @@ public class ForwardingOs implements Os {
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
 
-    /**
-     * @hide
-     */
+    @Hide
     public boolean access(@Nullable String path, int mode) throws ErrnoException { return os.access(path, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress[] android_getaddrinfo(String node, StructAddrinfo hints, int netId) throws GaiException { return os.android_getaddrinfo(node, hints, netId); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void bind(FileDescriptor fd, InetAddress address, int port) throws ErrnoException, SocketException { os.bind(fd, address, port); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void bind(FileDescriptor fd, SocketAddress address) throws ErrnoException, SocketException { os.bind(fd, address); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override
     public StructCapUserData[] capget(StructCapUserHeader hdr) throws ErrnoException {
         return os.capget(hdr);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override
     public void capset(StructCapUserHeader hdr, StructCapUserData[] data) throws ErrnoException {
         os.capset(hdr, data);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void chmod(String path, int mode) throws ErrnoException { os.chmod(path, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void chown(String path, int uid, int gid) throws ErrnoException { os.chown(path, uid, gid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void close(FileDescriptor fd) throws ErrnoException { os.close(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void android_fdsan_exchange_owner_tag(FileDescriptor fd, long previousOwnerId, long newOwnerId) { os.android_fdsan_exchange_owner_tag(fd, previousOwnerId, newOwnerId); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long android_fdsan_get_owner_tag(FileDescriptor fd) { return os.android_fdsan_get_owner_tag(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String android_fdsan_get_tag_type(long tag) { return os.android_fdsan_get_tag_type(tag); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long android_fdsan_get_tag_value(long tag) { return os.android_fdsan_get_tag_value(tag); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void connect(FileDescriptor fd, InetAddress address, int port) throws ErrnoException, SocketException { os.connect(fd, address, port); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void connect(FileDescriptor fd, SocketAddress address) throws ErrnoException, SocketException { os.connect(fd, address); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructDlInfo dladdr(long addr) { return os.dladdr(addr); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor dup(FileDescriptor oldFd) throws ErrnoException { return os.dup(oldFd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor dup2(FileDescriptor oldFd, int newFd) throws ErrnoException { return os.dup2(oldFd, newFd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String[] environ() { return os.environ(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void execv(String filename, String[] argv) throws ErrnoException { os.execv(filename, argv); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void execve(String filename, String[] argv, String[] envp) throws ErrnoException { os.execve(filename, argv, envp); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fchmod(FileDescriptor fd, int mode) throws ErrnoException { os.fchmod(fd, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fchown(FileDescriptor fd, int uid, int gid) throws ErrnoException { os.fchown(fd, uid, gid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int fcntlInt(FileDescriptor fd, int cmd, int arg) throws ErrnoException { return os.fcntlInt(fd, cmd, arg); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int fcntlVoid(FileDescriptor fd, int cmd) throws ErrnoException { return os.fcntlVoid(fd, cmd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fdatasync(FileDescriptor fd) throws ErrnoException { os.fdatasync(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStat fstat(FileDescriptor fd) throws ErrnoException { return os.fstat(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStatVfs fstatvfs(FileDescriptor fd) throws ErrnoException { return os.fstatvfs(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fsync(FileDescriptor fd) throws ErrnoException { os.fsync(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void ftruncate(FileDescriptor fd, long length) throws ErrnoException { os.ftruncate(fd, length); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String gai_strerror(int error) { return os.gai_strerror(error); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getegid() { return os.getegid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int geteuid() { return os.geteuid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getgid() { return os.getgid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public String getenv(String name) { return os.getenv(name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String getnameinfo(InetAddress address, int flags) throws GaiException { return os.getnameinfo(address, flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public SocketAddress getpeername(FileDescriptor fd) throws ErrnoException { return os.getpeername(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getpgid(int pid) throws ErrnoException { return os.getpgid(pid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getpid() { return os.getpid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getppid() { return os.getppid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructPasswd getpwnam(String name) throws ErrnoException { return os.getpwnam(name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructPasswd getpwuid(int uid) throws ErrnoException { return os.getpwuid(uid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructRlimit getrlimit(int resource) throws ErrnoException { return os.getrlimit(resource); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public SocketAddress getsockname(FileDescriptor fd) throws ErrnoException { return os.getsockname(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getsockoptByte(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptByte(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress getsockoptInAddr(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptInAddr(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getsockoptInt(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptInt(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructLinger getsockoptLinger(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptLinger(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructTimeval getsockoptTimeval(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptTimeval(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructUcred getsockoptUcred(FileDescriptor fd, int level, int option) throws ErrnoException { return os.getsockoptUcred(fd, level, option); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int gettid() { return os.gettid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getuid() { return os.getuid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public byte[] getxattr(String path, String name) throws ErrnoException { return os.getxattr(path, name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructIfaddrs[] getifaddrs() throws ErrnoException { return os.getifaddrs(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String if_indextoname(int index) { return os.if_indextoname(index); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int if_nametoindex(String name) { return os.if_nametoindex(name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress inet_pton(int family, String address) { return os.inet_pton(family, address); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlFlags(FileDescriptor fd, String interfaceName) throws ErrnoException { return os.ioctlFlags(fd, interfaceName); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress ioctlInetAddress(FileDescriptor fd, int cmd, String interfaceName) throws ErrnoException { return os.ioctlInetAddress(fd, cmd, interfaceName); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlInt(FileDescriptor fd, int cmd) throws ErrnoException { return os.ioctlInt(fd, cmd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlRet(FileDescriptor fd, int cmd) throws ErrnoException { return os.ioctlRet(fd, cmd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlMTU(FileDescriptor fd, String interfaceName) throws ErrnoException { return os.ioctlMTU(fd, interfaceName); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public boolean isatty(FileDescriptor fd) { return os.isatty(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void kill(int pid, int signal) throws ErrnoException { os.kill(pid, signal); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void lchown(String path, int uid, int gid) throws ErrnoException { os.lchown(path, uid, gid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void link(String oldPath, String newPath) throws ErrnoException { os.link(oldPath, newPath); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void listen(FileDescriptor fd, int backlog) throws ErrnoException { os.listen(fd, backlog); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String[] listxattr(String path) throws ErrnoException { return os.listxattr(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long lseek(FileDescriptor fd, long offset, int whence) throws ErrnoException { return os.lseek(fd, offset, whence); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public StructStat lstat(String path) throws ErrnoException { return os.lstat(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void madvise(long address, long byteCount, int advice) throws ErrnoException { os.madvise(address, byteCount, advice); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor memfd_create(String name, int flags) throws ErrnoException { return os.memfd_create(name, flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mincore(long address, long byteCount, byte[] vector) throws ErrnoException { os.mincore(address, byteCount, vector); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void mkdir(String path, int mode) throws ErrnoException { os.mkdir(path, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void mkfifo(String path, int mode) throws ErrnoException { os.mkfifo(path, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mlock(long address, long byteCount) throws ErrnoException { os.mlock(address, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long mmap(long address, long byteCount, int prot, int flags, FileDescriptor fd, long offset) throws ErrnoException { return os.mmap(address, byteCount, prot, flags, fd, offset); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void msync(long address, long byteCount, int flags) throws ErrnoException { os.msync(address, byteCount, flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void munlock(long address, long byteCount) throws ErrnoException { os.munlock(address, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void munmap(long address, long byteCount) throws ErrnoException { os.munmap(address, byteCount); }
 
     /**
@@ -570,95 +409,59 @@ public class ForwardingOs implements Os {
     @SystemApi(client = MODULE_LIBRARIES)
     public FileDescriptor open(@Nullable String path, int flags, int mode) throws ErrnoException { return os.open(path, flags, mode); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor[] pipe2(int flags) throws ErrnoException { return os.pipe2(flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int poll(StructPollfd[] fds, int timeoutMs) throws ErrnoException { return os.poll(fds, timeoutMs); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void posix_fallocate(FileDescriptor fd, long offset, long length) throws ErrnoException { os.posix_fallocate(fd, offset, length); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int prctl(int option, long arg2, long arg3, long arg4, long arg5) throws ErrnoException { return os.prctl(option, arg2, arg3, arg4, arg5); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pread(FileDescriptor fd, ByteBuffer buffer, long offset) throws ErrnoException, InterruptedIOException { return os.pread(fd, buffer, offset); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pread(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, long offset) throws ErrnoException, InterruptedIOException { return os.pread(fd, bytes, byteOffset, byteCount, offset); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pwrite(FileDescriptor fd, ByteBuffer buffer, long offset) throws ErrnoException, InterruptedIOException { return os.pwrite(fd, buffer, offset); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pwrite(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, long offset) throws ErrnoException, InterruptedIOException { return os.pwrite(fd, bytes, byteOffset, byteCount, offset); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int read(FileDescriptor fd, ByteBuffer buffer) throws ErrnoException, InterruptedIOException { return os.read(fd, buffer); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int read(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) throws ErrnoException, InterruptedIOException { return os.read(fd, bytes, byteOffset, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int readNoThrow(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) { return os.readNoThrow(fd, bytes, byteOffset, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public String readlink(String path) throws ErrnoException { return os.readlink(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String realpath(String path) throws ErrnoException { return os.realpath(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int readv(FileDescriptor fd, Object[] buffers, int[] offsets, int[] byteCounts) throws ErrnoException, InterruptedIOException { return os.readv(fd, buffers, offsets, byteCounts); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvfrom(FileDescriptor fd, ByteBuffer buffer, int flags, InetSocketAddress srcAddress) throws ErrnoException, SocketException { return os.recvfrom(fd, buffer, flags, srcAddress); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvfrom(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetSocketAddress srcAddress) throws ErrnoException, SocketException { return os.recvfrom(fd, bytes, byteOffset, byteCount, flags, srcAddress); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvfromNoThrow(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetSocketAddress srcAddress) { return os.recvfromNoThrow(fd, bytes, byteOffset, byteCount, flags, srcAddress); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvmsg(FileDescriptor fd, StructMsghdr msg, int flags) throws ErrnoException, SocketException { return os.recvmsg(fd, msg, flags); }
     public int recvmsgNoThrow(FileDescriptor fd, StructMsghdr msg, int flags) { return os.recvmsgNoThrow(fd, msg, flags); }
 
@@ -689,9 +492,7 @@ public class ForwardingOs implements Os {
     @SystemApi(client = MODULE_LIBRARIES)
     public void remove(@Nullable String path) throws ErrnoException { os.remove(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void removexattr(String path, String name) throws ErrnoException { os.removexattr(path, name); }
 
@@ -712,137 +513,85 @@ public class ForwardingOs implements Os {
     @SystemApi(client = MODULE_LIBRARIES)
     public void rename(@Nullable String oldPath, @Nullable String newPath) throws ErrnoException { os.rename(oldPath, newPath); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long sendfile(FileDescriptor outFd, FileDescriptor inFd, Int64Ref offset, long byteCount) throws ErrnoException { return os.sendfile(outFd, inFd, offset, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendmsg(FileDescriptor fd, StructMsghdr msg, int flags) throws ErrnoException, SocketException { return os.sendmsg(fd, msg, flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, ByteBuffer buffer, int flags, InetAddress inetAddress, int port) throws ErrnoException, SocketException { return os.sendto(fd, buffer, flags, inetAddress, port); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetAddress inetAddress, int port) throws ErrnoException, SocketException { return os.sendto(fd, bytes, byteOffset, byteCount, flags, inetAddress, port); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, SocketAddress address) throws ErrnoException, SocketException { return os.sendto(fd, bytes, byteOffset, byteCount, flags, address); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setegid(int egid) throws ErrnoException { os.setegid(egid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void setenv(String name, String value, boolean overwrite) throws ErrnoException { os.setenv(name, value, overwrite); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void seteuid(int euid) throws ErrnoException { os.seteuid(euid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setgid(int gid) throws ErrnoException { os.setgid(gid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setpgid(int pid, int pgid) throws ErrnoException { os.setpgid(pid, pgid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setregid(int rgid, int egid) throws ErrnoException { os.setregid(rgid, egid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setreuid(int ruid, int euid) throws ErrnoException { os.setreuid(ruid, euid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int setsid() throws ErrnoException { return os.setsid(); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptByte(FileDescriptor fd, int level, int option, int value) throws ErrnoException { os.setsockoptByte(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptIfreq(FileDescriptor fd, int level, int option, String value) throws ErrnoException { os.setsockoptIfreq(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptInt(FileDescriptor fd, int level, int option, int value) throws ErrnoException { os.setsockoptInt(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptIpMreqn(FileDescriptor fd, int level, int option, int value) throws ErrnoException { os.setsockoptIpMreqn(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptGroupReq(FileDescriptor fd, int level, int option, StructGroupReq value) throws ErrnoException { os.setsockoptGroupReq(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptLinger(FileDescriptor fd, int level, int option, StructLinger value) throws ErrnoException { os.setsockoptLinger(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void setsockoptTimeval(FileDescriptor fd, int level, int option, StructTimeval value) throws ErrnoException { os.setsockoptTimeval(fd, level, option, value); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setuid(int uid) throws ErrnoException { os.setuid(uid); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void setxattr(String path, String name, byte[] value, int flags) throws ErrnoException { os.setxattr(path, name, value, flags); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void shutdown(FileDescriptor fd, int how) throws ErrnoException { os.shutdown(fd, how); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor socket(int domain, int type, int protocol) throws ErrnoException { return os.socket(domain, type, protocol); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void socketpair(int domain, int type, int protocol, FileDescriptor fd1, FileDescriptor fd2) throws ErrnoException { os.socketpair(domain, type, protocol, fd1, fd2); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public long splice(FileDescriptor fdIn, Int64Ref offIn, FileDescriptor fdOut, Int64Ref offOut, long len, int flags) throws ErrnoException { return os.splice(fdIn, offIn, fdOut, offOut, len, flags); }
 
     /**
@@ -858,52 +607,34 @@ public class ForwardingOs implements Os {
     @SystemApi(client = MODULE_LIBRARIES)
     public @Nullable StructStat stat(@Nullable String path) throws ErrnoException { return os.stat(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public StructStatVfs statvfs(String path) throws ErrnoException { return os.statvfs(path); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String strerror(int errno) { return os.strerror(errno); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public String strsignal(int signal) { return os.strsignal(signal); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void symlink(String oldPath, String newPath) throws ErrnoException { os.symlink(oldPath, newPath); }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public long sysconf(int name) { return os.sysconf(name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void tcdrain(FileDescriptor fd) throws ErrnoException { os.tcdrain(fd); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void tcsendbreak(FileDescriptor fd, int duration) throws ErrnoException { os.tcsendbreak(fd, duration); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int umask(int mask) { return os.umask(mask); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructUtsname uname() { return os.uname(); }
 
     /**
@@ -933,34 +664,22 @@ public class ForwardingOs implements Os {
     @SystemApi(client = MODULE_LIBRARIES)
     public void unlink(@Nullable String pathname) throws ErrnoException { os.unlink(pathname); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public void unsetenv(String name) throws ErrnoException { os.unsetenv(name); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int waitpid(int pid, Int32Ref status, int options) throws ErrnoException { return os.waitpid(pid, status, options); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int write(FileDescriptor fd, ByteBuffer buffer) throws ErrnoException, InterruptedIOException { return os.write(fd, buffer); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int write(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) throws ErrnoException, InterruptedIOException { return os.write(fd, bytes, byteOffset, byteCount); }
 
-    /**
-     * @hide
-     */
+    @Hide
     public int writev(FileDescriptor fd, Object[] buffers, int[] offsets, int[] byteCounts) throws ErrnoException, InterruptedIOException { return os.writev(fd, buffers, offsets, byteCounts); }
 
 
-    /**
-     * @hide
-     */
+    @Hide
     public String toString() { return "ForwardingOs{os=" + os + "}"; }
 }

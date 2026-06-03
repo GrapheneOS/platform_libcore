@@ -15,10 +15,12 @@
  */
 package libcore.util;
 
+import android.annotation.Hide;
+
 /**
  * Reflection wrapper around android.util.StatsEvent.
- * @hide
  */
+@Hide
 public class ReflexiveStatsEvent {
 
     private final Object statsEvent;

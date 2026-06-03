@@ -16,13 +16,14 @@
 
 package libcore.internal;
 
+import android.annotation.Hide;
+
 /**
  * A pool of string instances. Unlike the {@link String#intern() VM's
  * interned strings}, this pool provides no guarantee of reference equality.
  * It is intended only to save allocations. This class is not thread safe.
- *
- * @hide
  */
+@Hide
 public final class StringPool {
 
     private final String[] pool = new String[512];
