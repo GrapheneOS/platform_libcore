@@ -12,8 +12,6 @@
 
 package org.w3c.dom.traversal;
 
-import android.annotation.Hide;
-
 import org.w3c.dom.Node;
 
 import android.compat.annotation.UnsupportedAppUsage;
@@ -35,8 +33,9 @@ import android.compat.annotation.UnsupportedAppUsage;
  * encouraging code reuse.
  * <p>See also the <a href='http://www.w3.org/TR/2000/REC-DOM-Level-2-Traversal-Range-20001113'>Document Object Model (DOM) Level 2 Traversal and Range Specification</a>.
  * @since DOM Level 2
+ *
+ * @hide
  */
-@Hide
 public interface NodeFilter {
     // Constants returned by acceptNode
     /**

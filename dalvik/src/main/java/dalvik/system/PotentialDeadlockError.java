@@ -16,12 +16,11 @@
 
 package dalvik.system;
 
-import android.annotation.Hide;
-
 /**
  * Is thrown when the VM identifies a potential deadlock.
+ *
+ * @hide
  */
-@Hide
 public class PotentialDeadlockError extends VirtualMachineError {
     /**
      * Creates a new exception instance and initializes it with default values.

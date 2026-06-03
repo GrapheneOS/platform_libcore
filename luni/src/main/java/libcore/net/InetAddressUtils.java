@@ -17,7 +17,6 @@ package libcore.net;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import android.system.GaiException;
@@ -81,7 +80,9 @@ public class InetAddressUtils {
         return result;
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     public static InetAddress parseNumericAddressNoThrow(String address) {
         StructAddrinfo hints = new StructAddrinfo();
         hints.ai_flags = AI_NUMERICHOST;
@@ -99,8 +100,9 @@ public class InetAddressUtils {
     /**
      * Like {@link #parseNumericAddressNoThrow(String)}}, but strips optional []
      * around a numeric IPv6 address.
+     *
+     * @hide
      */
-    @Hide
     public static InetAddress parseNumericAddressNoThrowStripOptionalBrackets(String address) {
         // Accept IPv6 addresses (only) in square brackets for compatibility.
         if (address.startsWith("[") && address.endsWith("]") && address.indexOf(':') != -1) {

@@ -16,14 +16,13 @@
 
 package dalvik.system;
 
-import android.annotation.Hide;
-
 import java.io.File;
 
 /**
  * Obsolete, for binary compatibility only.
+ *
+ * @hide
  */
-@Hide
 public class TemporaryDirectory {
     /**
      * This method exists for binary compatibility only.

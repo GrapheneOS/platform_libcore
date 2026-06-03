@@ -16,7 +16,6 @@
 
 package libcore.util;
 
-import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,8 +23,8 @@ import java.util.Map;
 /**
  * A minimal least-recently-used cache for libcore. Prefer {@code
  * android.util.LruCache} where that is available.
+ * @hide
  */
-@Hide
 public class BasicLruCache<K, V> {
     @UnsupportedAppUsage
     private final LinkedHashMap<K, V> map;

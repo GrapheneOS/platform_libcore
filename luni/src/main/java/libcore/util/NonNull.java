@@ -21,8 +21,6 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
-import android.annotation.Hide;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -31,8 +29,8 @@ import java.lang.annotation.Target;
  * Denotes that a type use can never be null.
  * <p>
  * This is a marker annotation and it has no specific attributes.
+ * @hide
  */
-@Hide
 @Documented
 @Retention(SOURCE)
 @Target({FIELD, METHOD, PARAMETER, TYPE_USE})

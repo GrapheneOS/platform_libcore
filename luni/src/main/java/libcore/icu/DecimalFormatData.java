@@ -16,7 +16,6 @@
 
 package libcore.icu;
 
-import android.annotation.Hide;
 import android.icu.text.DecimalFormat;
 import android.icu.text.DecimalFormatSymbols;
 import android.icu.text.NumberFormat;
@@ -30,8 +29,9 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Data cache for classes, e.g. {@link java.text.DecimalFormat} and
  * {@link java.text.DecimalFormatSymbols}.
+ *
+ * @hide
  */
-@Hide
 public class DecimalFormatData {
 
     // TODO(http://b/217881004): Replace this with a LRU cache.

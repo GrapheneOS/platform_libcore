@@ -16,7 +16,6 @@
 
 package dalvik.system;
 
-import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.system.ErrnoException;
 import android.system.StructStat;
@@ -52,8 +51,9 @@ import static android.system.OsConstants.S_ISDIR;
  *
  * <p>This class also contains methods to use these lists to look up
  * classes and resources.</p>
+ *
+ * @hide
  */
-@Hide
 public final class DexPathList {
     private static final String DEX_SUFFIX = ".dex";
     private static final String zipSeparator = "!/";

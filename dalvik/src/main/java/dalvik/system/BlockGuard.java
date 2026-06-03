@@ -18,7 +18,6 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -64,8 +63,9 @@ public final class BlockGuard {
 
         /**
          * Called on network operations.
+         *
+         * @hide
          */
-        @Hide
         @UnsupportedAppUsage
         @libcore.api.IntraCoreApi
         void onNetwork();
@@ -78,8 +78,9 @@ public final class BlockGuard {
 
         /**
          * Called on explicit GC request, i.e. Runtime.gc().
+         *
+         * @hide
          */
-        @Hide
         void onExplicitGc();
 
         /**
@@ -124,8 +125,9 @@ public final class BlockGuard {
 
     /**
      * @deprecated no longer actively used, but kept intact for hidden API lists.
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static class BlockGuardPolicyException extends RuntimeException {
         // bitmask of DISALLOW_*, PENALTY_*, etc flags

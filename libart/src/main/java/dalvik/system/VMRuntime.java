@@ -18,7 +18,6 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.FlaggedApi;
 import android.compat.Compatibility;
@@ -237,26 +236,30 @@ public final class VMRuntime {
     /**
      * Returns a copy of the VM's command-line property settings.
      * These are in the form "name=value" rather than "-Dname=value".
+     *
+     * @hide
      */
-    @Hide
     public native String[] properties();
 
     /**
      * Returns the VM's boot class path.
+     *
+     * @hide
      */
-    @Hide
     public native String bootClassPath();
 
     /**
      * Returns the VM's class path.
+     *
+     * @hide
      */
-    @Hide
     public native String classPath();
 
     /**
      * Returns the VM's version.
+     *
+     * @hide
      */
-    @Hide
     public native String vmVersion();
 
     /**
@@ -304,16 +307,18 @@ public final class VMRuntime {
      * equal to this number.
      *
      * @return the current ideal heap utilization
+     *
+     * @hide
      */
-    @Hide
     public native float getTargetHeapUtilization();
 
     /**
      * Retrieves the finalizer timeout in milliseconds.
      * Finalizers that fail to terminate in this amount of time cause the
      * runtime to abort.
+     *
+     * @hide
      */
-    @Hide
     public native long getFinalizerTimeoutMs();
 
     /**
@@ -328,8 +333,9 @@ public final class VMRuntime {
      *                  This value may be adjusted internally.
      * @return the previous ideal heap utilization
      * @throws IllegalArgumentException if newTarget is &lt;= 0.0 or &gt;= 1.0
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     public float setTargetHeapUtilization(float newTarget) {
         if (newTarget <= 0.0f || newTarget >= 1.0f) {
@@ -404,8 +410,9 @@ public final class VMRuntime {
      * the usage is not in the ART module.
      *
      * @implNote This returns {@code "ro.build.version.sdk"} system property on Android
+     *
+     * @hide
      */
-    @Hide
     public static int getSdkVersion() {
         return SdkVersionContainer.sdkVersion;
     }
@@ -420,8 +427,9 @@ public final class VMRuntime {
      * the usage is not in the ART module.
      *
      * @implNote This returns {@code "build.version.extensions.s"} system property on Android
+     *
+     * @hide
      */
-    @Hide
     public static int getSdkExtensionSLevel() {
         return SdkVersionContainer.sdkExtensionS;
     }
@@ -446,8 +454,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of a
      * heap sizing API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long getMinimumHeapSize() {
@@ -457,8 +466,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of a
      * heap sizing API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long setMinimumHeapSize(long size) {
@@ -468,8 +478,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It used to
      * perform a garbage collection that cleared SoftReferences.
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void gcSoftReferences() {}
@@ -477,8 +488,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It is equivalent
      * to {@link System#runFinalization}.
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void runFinalizationSync() {
@@ -496,8 +508,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public boolean trackExternalAllocation(long size) {
@@ -507,8 +520,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void trackExternalFree(long size) {}
@@ -516,8 +530,9 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long getExternalBytesAllocated() {
@@ -613,8 +628,9 @@ public final class VMRuntime {
 
     /**
      * Returns true if Java debugging is enabled.
+     *
+     * @hide
      */
-    @Hide
     public native boolean isJavaDebuggable();
 
     /**
@@ -677,8 +693,9 @@ public final class VMRuntime {
 
     /**
      * Report a native malloc()-only allocation to the GC.
+     *
+     * @hide
      */
-    @Hide
     public void notifyNativeAllocation() {
         // Minimize JNI calls by notifying once every notifyNativeInterval allocations.
         // The native code cannot do anything without calling mallinfo(), which is too
@@ -701,8 +718,9 @@ public final class VMRuntime {
      * Report to the GC that roughly notifyNativeInterval native malloc()-based
      * allocations have occurred since the last call to notifyNativeAllocationsInternal().
      * Hints that we should check whether a GC is required.
+     *
+     * @hide
      */
-    @Hide
     public native void notifyNativeAllocationsInternal();
 
     /**
@@ -718,8 +736,9 @@ public final class VMRuntime {
      *
      * @see #Runtime.runFinalization()
      * @see #wait(long,int)
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     public static void runFinalization(long timeout) {
         try {
@@ -771,28 +790,33 @@ public final class VMRuntime {
     public native void requestConcurrentGC();
 
     /**
+     *
+     * @hide
      */
-    @Hide
     public native void requestHeapTrim();
 
     /**
+     *
+     * @hide
      */
-    @Hide
     public native void trimHeap();
 
     /**
+     *
+     * @hide
      */
-    @Hide
     public native void startHeapTaskProcessor();
 
     /**
+     *
+     * @hide
      */
-    @Hide
     public native void stopHeapTaskProcessor();
 
     /**
+     *
+     * @hide
      */
-    @Hide
     public native void runHeapTasks();
 
     /**
@@ -914,8 +938,9 @@ public final class VMRuntime {
      * Return false if the boot class path for the given instruction
      * set mapped from disk storage, versus being interpretted from
      * dirty pages in memory.
+     *
+     * @hide
      */
-    @Hide
     public static native boolean isBootClassPathOnDisk(String instructionSet);
 
     /**
@@ -950,8 +975,9 @@ public final class VMRuntime {
 
     /**
      * Sets up the priority of the system daemon thread (caller).
+     *
+     * @hide
      */
-    @Hide
     @CriticalNative
     public static native int getSystemDaemonNiceness();
 
@@ -987,7 +1013,9 @@ public final class VMRuntime {
         }
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     public static void onPostCleanup() {
         synchronized(postCleanupCallbacks) {
             for (Runnable runnable : postCleanupCallbacks) {
@@ -1037,45 +1065,48 @@ public final class VMRuntime {
     /**
      * Returns the optimization status of the base APK loaded in this process. If called in a
      * process without an APK, returns
+     *
+     * @hide
      */
-    @Hide
     public static native DexFile.OptimizationInfo getBaseApkOptimizationInfo();
 
     /**
-     * for internal testing.
+     * @hide for internal testing.
      */
-    @Hide
     public static boolean isVTrunkStableFlagEnabled() {
         return Flags.vApis();
     }
 
     /**
-     * for internal testing.
+     * @hide for internal testing.
      */
-    @Hide
     public static boolean isArtTestFlagEnabled() {
         return com.android.art.flags.Flags.test();
     }
-
     /**
-     * for internal testing.
+     * @hide for internal testing.
      */
-    @Hide
     public static native boolean isArtTestRwFlagEnabled();
 
     /**
      * Returns the full GC count - how many times did full GC happen
+     * @hide
      */
-    @Hide
     public static native long getFullGcCount();
 
-    @Hide
+    /**
+     * @hide
+     */
     public static native boolean isReadOnlyDynamicCodeLoadThrowExceptionEnabled();
 
-    @Hide
+    /**
+     * @hide
+     */
     public static native boolean isReadOnlyDynamicCodeLoadWwLogEnabled();
 
-    @Hide
+    /**
+     * @hide
+     */
     public static boolean isThrowErrorForWritableDclEnabled() {
         return Compatibility.isChangeEnabled(THROW_ERROR_FOR_WRITABLE_DCL);
     }

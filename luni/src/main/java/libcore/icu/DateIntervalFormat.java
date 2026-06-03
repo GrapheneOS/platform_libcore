@@ -16,7 +16,6 @@
 
 package libcore.icu;
 
-import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 
 import dalvik.annotation.compat.VersionCodes;
@@ -28,8 +27,9 @@ import java.util.Formatter;
 
 /**
  * This class is only kept for @UnsupportedAppUsage, and should not be used by libcore / frameworks.
+ *
+ * @hide
  */
-@Hide
 public final class DateIntervalFormat {
 
     private static final int FORMAT_SHOW_TIME = 0x00001;

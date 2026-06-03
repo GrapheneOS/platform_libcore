@@ -15,14 +15,11 @@
  */
 package dalvik.system;
 
-import android.annotation.Hide;
-
 // TODO(b/346542404): Avoid using a java object to pop the interpreter's frames.
-
 /**
  * Used by ART to pop the interpreter's frames.
+ * @hide
  */
-@Hide
 public class VirtualThreadParkingError extends VirtualMachineError {
     @SuppressWarnings("StaticAssignmentOfThrowable")
     public final static VirtualThreadParkingError INSTANCE = new VirtualThreadParkingError();

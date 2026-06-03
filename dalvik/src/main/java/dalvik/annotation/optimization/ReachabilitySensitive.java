@@ -16,8 +16,6 @@
 
 package dalvik.annotation.optimization;
 
-import android.annotation.Hide;
-
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -78,8 +76,9 @@ import java.lang.annotation.Target;
  * example, native pointers should normally be declared private, and thus will only be accessed
  * by methods of the same class. If an access from a subclass is unavoidable, again the
  * annotation may allow tools to check for the required reachabilityFences.
+ *
+ * @hide
  */
-@Hide
 @libcore.api.IntraCoreApi
 @Retention(RetentionPolicy.RUNTIME)  // Let the GC or interpreter ask, if they need to.
                                      // TODO(b/72332040): Reconsider retention later.

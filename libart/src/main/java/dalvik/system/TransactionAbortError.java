@@ -16,12 +16,11 @@
 
 package dalvik.system;
 
-import android.annotation.Hide;
-
 /**
  * An exception only used by the compiler to abort a transaction.
+ *
+ * @hide
  */
-@Hide
 final class TransactionAbortError extends InternalError {
   /**
    * Constructs a new {@code TransactionAbortError} with its stack trace filled in.

@@ -16,8 +16,6 @@
 
 package android.crypto.hpke;
 
-import android.annotation.Hide;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.security.GeneralSecurityException;
@@ -35,8 +33,9 @@ import libcore.util.Nullable;
  * <p>
  * Will wrap any Object which implements all of the methods in HpkeSpi and delegate to them
  * by reflection.
+ *
+ * @hide
  */
-@Hide
 class DuckTypedHpkeSpi implements HpkeSpi {
     private final Object delegate;
     private final Map<String, Method> methods = new HashMap<>();

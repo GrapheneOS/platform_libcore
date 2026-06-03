@@ -18,7 +18,6 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.UserIdInt;
 import android.compat.annotation.UnsupportedAppUsage;
@@ -428,8 +427,9 @@ public final class VMDebug {
     /**
      * This method exists for binary compatibility.  It was part of
      * the allocation limits API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static int setAllocationLimit(int limit) {
         return -1;
@@ -438,8 +438,9 @@ public final class VMDebug {
     /**
      * This method exists for binary compatibility.  It was part of
      * the allocation limits API which was removed in Android 3.0 (Honeycomb).
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static int setGlobalAllocationLimit(int limit) {
         return -1;
@@ -447,26 +448,30 @@ public final class VMDebug {
 
     /**
      * Count the number of instructions executed between two points.
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static void startInstructionCounting() {}
 
     /**
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static void stopInstructionCounting() {}
 
     /**
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static void getInstructionCount(int[] counts) {}
 
     /**
+     *
+     * @hide
      */
-    @Hide
     @Deprecated
     public static void resetInstructionCount() {}
 
@@ -657,8 +662,9 @@ public final class VMDebug {
      * inherited from a superclass or an implemented interface.
      *
      * @param klass The class whose methods should be exempted.
+     *
+     * @hide
      */
-    @Hide
     @UnsupportedAppUsage
     public static native void allowHiddenApiReflectionFrom(Class<?> klass);
 
