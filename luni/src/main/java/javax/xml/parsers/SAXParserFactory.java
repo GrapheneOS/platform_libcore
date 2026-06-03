@@ -191,7 +191,7 @@ public abstract class SAXParserFactory {
      *     <code>true</code>: the implementation will limit XML processing to conform to implementation limits.
      *     Examples include entity expansion limits and XML Schema constructs that would consume large amounts of resources.
      *     If XML processing is limited for security reasons, it will be reported via a call to the registered
-     *     {@link org.xml.sax.ErrorHandler#fatalError(SAXParseException exception)}.
+     *     {@link org.xml.sax.ErrorHandler#fatalError(org.xml.sax.SAXParseException exception)}.
      *     See {@link SAXParser} <code>parse</code> methods for handler specification.
      *   </li>
      *   <li>
