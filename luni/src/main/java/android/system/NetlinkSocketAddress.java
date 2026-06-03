@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -51,30 +52,26 @@ import libcore.util.Objects;
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetlinkSocketAddress extends SocketAddress {
+
     /**
      * port ID
-     *
-     * @hide
      */
+    @Hide
     private final int nlPortId;
 
     /**
      * multicast groups mask
-     *
-     * @hide
      */
+    @Hide
     private final int nlGroupsMask;
 
-    /**
-     * @hide
-     */
+    @Hide
     // VisibleForTesting
     public NetlinkSocketAddress() {
         this(0, 0);
     }
-    /**
-     * @hide
-     */
+
+    @Hide
     // VisibleForTesting
     public NetlinkSocketAddress(int nlPortId) {
         this(nlPortId, 0);
@@ -113,9 +110,7 @@ public final class NetlinkSocketAddress extends SocketAddress {
         return nlGroupsMask;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override public String toString() {
       return Objects.toString(this);
     }

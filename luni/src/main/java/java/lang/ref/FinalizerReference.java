@@ -16,12 +16,11 @@
 
 package java.lang.ref;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import dalvik.annotation.optimization.FastNative;
 
-/**
- * @hide
- */
+@Hide
 public final class FinalizerReference<T> extends Reference<T> {
     // This queue contains those objects eligible for finalization.
     @UnsupportedAppUsage

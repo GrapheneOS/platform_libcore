@@ -17,6 +17,8 @@
 
 package java.lang;
 
+import android.annotation.Hide;
+
 import dalvik.annotation.optimization.FastNative;
 import java.io.Serializable;
 import java.io.UnsupportedEncodingException;
@@ -31,9 +33,8 @@ import libcore.util.EmptyArray;
 
 /**
  * Class used to generate strings instead of calling String.&lt;init&gt;.
- *
- * @hide
  */
+@Hide
 public final class StringFactory {
 
     public static String newEmptyString() {

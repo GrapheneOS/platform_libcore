@@ -16,6 +16,7 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.system.ErrnoException;
@@ -155,9 +156,8 @@ public final class IoBridge {
     /**
      * Connects socket 'fd' to 'inetAddress' on 'port', with no timeout. The lack of a timeout
      * means this method won't throw SocketTimeoutException.
-     *
-     * @hide
      */
+    @Hide
     public static void connect(FileDescriptor fd, InetAddress inetAddress, int port) throws SocketException {
         try {
             IoBridge.connect(fd, inetAddress, port, 0);
@@ -169,9 +169,8 @@ public final class IoBridge {
     /**
      * Connects socket 'fd' to 'inetAddress' on 'port', with a the given 'timeoutMs'.
      * Use timeoutMs == 0 for a blocking connect with no timeout.
-     *
-     * @hide
      */
+    @Hide
     public static void connect(FileDescriptor fd, InetAddress inetAddress, int port, int timeoutMs) throws SocketException, SocketTimeoutException {
         try {
             connectErrno(fd, inetAddress, port, timeoutMs);
@@ -238,9 +237,8 @@ public final class IoBridge {
 
     /**
      * Constructs the message for an exception that the caller is about to throw.
-     *
-     * @hide
      */
+    @Hide
     private static String createMessageForException(FileDescriptor fd, InetAddress inetAddress,
             int port, int timeoutMs, Exception causeOrNull) {
         // Figure out source address from fd.
@@ -356,8 +354,8 @@ public final class IoBridge {
     /**
      * java.net has its own socket options similar to the underlying Unix ones. We paper over the
      * differences here.
-     * @hide
      */
+    @Hide
     public static Object getSocketOption(FileDescriptor fd, int option) throws SocketException {
         try {
             return getSocketOptionErrno(fd, option);
@@ -430,9 +428,8 @@ public final class IoBridge {
     /**
      * java.net has its own socket options similar to the underlying Unix ones. We paper over the
      * differences here.
-     *
-     * @hide
      */
+    @Hide
     public static void setSocketOption(FileDescriptor fd, int option, Object value) throws SocketException {
         try {
             setSocketOptionErrno(fd, option, value);
@@ -663,9 +660,8 @@ public final class IoBridge {
      * @param port        destination port
      * @return            number of bytes sent on success
      * @throws IOException if underlying system call returned error
-     *
-     * @hide
      */
+    @Hide
     public static int sendto(@NonNull FileDescriptor fd, @NonNull byte[] bytes, int byteOffset, int byteCount, int flags, @Nullable InetAddress inetAddress, int port) throws IOException {
         boolean isDatagram = (inetAddress != null);
         if (!isDatagram && byteCount <= 0) {
@@ -733,9 +729,8 @@ public final class IoBridge {
      * @param isConnected {@code true} if socket {@code fd} is connected
      * @return            number of bytes read, if read operation was successful
      * @throws IOException if underlying system call returned error
-     *
-     * @hide
      */
+    @Hide
     public static int recvfrom(boolean isRead, @NonNull FileDescriptor fd, @NonNull byte[] bytes, int byteOffset, int byteCount, int flags, @Nullable DatagramPacket packet, boolean isConnected) throws IOException {
         int result;
         try {
@@ -821,9 +816,8 @@ public final class IoBridge {
      * @param protocol socket protocol
      * @return {@link FileDescriptor} of an opened socket
      * @throws SocketException if underlying system call returned error
-     *
-     * @hide
      */
+    @Hide
     public static @NonNull FileDescriptor socket(int domain, int type, int protocol) throws SocketException {
         FileDescriptor fd;
         try {
@@ -841,9 +835,8 @@ public final class IoBridge {
      *
      * @throws SocketException if poll(2) fails.
      * @throws SocketTimeoutException if the event has not happened before timeout period has passed.
-     *
-     * @hide
      */
+    @Hide
     public static void poll(FileDescriptor fd, int events, int timeout)
             throws SocketException, SocketTimeoutException {
         StructPollfd[] pollFds = new StructPollfd[]{ new StructPollfd() };
@@ -868,9 +861,8 @@ public final class IoBridge {
      * @param fd socket to get the bounded address of
      * @return current address to which the socket {@code fd} is bound
      * @throws SocketException if {@code fd} is not currently bound to an {@link InetSocketAddress}
-     *
-     * @hide
      */
+    @Hide
     public static @NonNull InetSocketAddress getLocalInetSocketAddress(@NonNull FileDescriptor fd)
             throws SocketException {
         try {

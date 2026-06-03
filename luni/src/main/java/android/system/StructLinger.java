@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import libcore.util.Objects;
@@ -40,11 +41,11 @@ import libcore.util.Objects;
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructLinger {
+
     /**
      * Whether or not linger is enabled. Non-zero is on.
-     *
-     * @hide
      */
+    @Hide
     public final int l_onoff;
 
     /**
@@ -77,9 +78,7 @@ public final class StructLinger {
         return l_onoff != 0;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override
     public String toString() {
         return Objects.toString(this);

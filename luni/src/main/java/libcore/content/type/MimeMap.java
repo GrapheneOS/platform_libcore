@@ -18,6 +18,7 @@ package libcore.content.type;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import java.util.Arrays;
@@ -216,9 +217,8 @@ public final class MimeMap {
     private volatile int hashCode = 0;
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Override
     public int hashCode() {
         if (hashCode == 0) { // potentially uninitialized
@@ -228,9 +228,8 @@ public final class MimeMap {
     }
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Override
     public boolean equals(Object obj) {
         if (!(obj instanceof MimeMap)) {
@@ -244,9 +243,8 @@ public final class MimeMap {
     }
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Override
     public String toString() {
         return "MimeMap[" + mimeToExt + ", " + extToMime + "]";
@@ -378,9 +376,8 @@ public final class MimeMap {
 
         /**
          * Convenience method.
-         *
-         * @hide
          */
+        @Hide
         public @NonNull Builder addMimeMapping(@NonNull String mimeSpec, @NonNull String extensionSpec) {
             return addMimeMapping(mimeSpec, Collections.singletonList(extensionSpec));
         }
@@ -396,9 +393,8 @@ public final class MimeMap {
         }
 
         /**
-         *
-         * @hide
          */
+        @Hide
         @Override
         public String toString() {
             return "MimeMap.Builder[" + mimeToExt + ", " + extToMime + "]";

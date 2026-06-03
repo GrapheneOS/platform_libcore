@@ -16,6 +16,8 @@
 
 package libcore.icu;
 
+import android.annotation.Hide;
+
 import com.android.icu.util.ExtendedCalendar;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -27,9 +29,8 @@ import sun.util.locale.LanguageTag;
 
 /**
  * Pattern cache for {@link SimpleDateFormat}
- *
- * @hide
  */
+@Hide
 public class SimpleDateFormatData {
 
     // TODO(http://b/217881004): Replace this with a LRU cache.

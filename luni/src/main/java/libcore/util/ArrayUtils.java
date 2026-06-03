@@ -15,9 +15,9 @@
  */
 package libcore.util;
 
-/**
- * @hide
- */
+import android.annotation.Hide;
+
+@Hide
 public final class ArrayUtils {
     private ArrayUtils() {}
 

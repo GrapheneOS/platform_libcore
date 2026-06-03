@@ -16,6 +16,8 @@
 
 package dalvik.system;
 
+import android.annotation.Hide;
+
 import sun.invoke.util.Wrapper;
 
 import java.lang.invoke.MethodType;
@@ -26,9 +28,8 @@ import java.nio.ByteOrder;
  * Provides typed (read-only) access to method arguments and a slot to store a return value.
  *
  * Used to implement method handle transforms. See {@link java.lang.invoke.Transformers}.
- *
- * @hide
  */
+@Hide
 public class EmulatedStackFrame {
     /**
      * The type of this stack frame, i.e, the types of its arguments and the type of its
@@ -89,9 +90,8 @@ public class EmulatedStackFrame {
 
     /**
      * Represents a range of arguments on an {@code EmulatedStackFrame}.
-     *
-     * @hide
      */
+    @Hide
     public static final class Range {
         public final int referencesStart;
         public final int numReferences;
@@ -299,9 +299,8 @@ public class EmulatedStackFrame {
 
     /**
      * Base class for readers and writers to stack frames.
-     *
-     * @hide
      */
+    @Hide
     public static class StackFrameAccessor {
         /**
          * The current offset into the references array.

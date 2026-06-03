@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.io.File;
@@ -67,9 +68,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * up classes and resources.
      *
      * <p>{@code null} if the class loader has no shared library.
-     *
-     * @hide
      */
+    @Hide
     protected final ClassLoader[] sharedLibraryLoaders;
 
     /**
@@ -80,9 +80,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * an App.
      *
      * <p>{@code null} if the class loader has no shared library.
-     *
-     * @hide
      */
+    @Hide
     protected final ClassLoader[] sharedLibraryLoadersAfter;
 
     /**
@@ -105,26 +104,20 @@ public class BaseDexClassLoader extends ClassLoader {
         this(dexPath, librarySearchPath, parent, null, null, false);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public BaseDexClassLoader(String dexPath, File optimizedDirectory,
             String librarySearchPath, ClassLoader parent, boolean isTrusted) {
         this(dexPath, librarySearchPath, parent, null, null, isTrusted);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public BaseDexClassLoader(String dexPath,
             String librarySearchPath, ClassLoader parent, ClassLoader[] libraries) {
         this(dexPath, librarySearchPath, parent, libraries, null, false);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public BaseDexClassLoader(String dexPath, String librarySearchPath,
             ClassLoader parent, ClassLoader[] libraries, ClassLoader[] librariesAfter) {
         this(dexPath, librarySearchPath, parent, libraries, librariesAfter, false);
@@ -144,9 +137,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * <p>
      * The shared library loaders defined in sharedLibraryLoadersAfter are always checked
      * <b>after</b> the {@code pathList}
-     *
-     * @hide
      */
+    @Hide
     public BaseDexClassLoader(String dexPath,
             String librarySearchPath, ClassLoader parent, ClassLoader[] sharedLibraryLoaders,
             ClassLoader[] sharedLibraryLoadersAfter,
@@ -213,9 +205,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * @param librarySearchPath the list of directories containing native
      *   libraries, delimited by {@code File.pathSeparator}; may be {@code null}
      * @param parent the parent class loader
-     *
-     * @hide
      */
+    @Hide
     public BaseDexClassLoader(ByteBuffer[] dexFiles, String librarySearchPath, ClassLoader parent) {
         super(parent);
         this.sharedLibraryLoaders = null;
@@ -275,9 +266,7 @@ public class BaseDexClassLoader extends ClassLoader {
         addDexPath(dexPath, false /*isTrusted*/);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void addDexPath(String dexPath, boolean isTrusted) {
         pathList.addDexPath(dexPath, null /*optimizedDirectory*/, isTrusted);
@@ -446,9 +435,7 @@ public class BaseDexClassLoader extends ClassLoader {
         reporter = newReporter;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public static Reporter getReporter() {
         return reporter;
     }

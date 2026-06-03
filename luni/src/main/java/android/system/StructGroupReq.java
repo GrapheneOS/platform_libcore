@@ -16,14 +16,15 @@
 
 package android.system;
 
+import android.annotation.Hide;
+
 import java.net.InetAddress;
 import libcore.util.Objects;
 
 /**
  * Corresponds to C's {@code struct group_req}.
- *
- * @hide
  */
+@Hide
 public final class StructGroupReq {
     public final int gr_interface;
     public final InetAddress gr_group;

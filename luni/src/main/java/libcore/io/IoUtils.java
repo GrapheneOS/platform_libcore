@@ -18,6 +18,7 @@ package libcore.io;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.system.ErrnoException;
@@ -280,9 +281,8 @@ public final class IoUtils {
      * supposed to be best-effort.
      *
      * @deprecated Use {@link TestIoUtils#createTemporaryDirectory} instead.
-     *
-     * @hide
      */
+    @Hide
     public static void deleteContents(@NonNull File dir) throws IOException {
         File[] files = dir.listFiles();
         if (files != null) {
@@ -303,9 +303,8 @@ public final class IoUtils {
      * remove read permission from more directories. Everyone else should just open(2) and then
      * use the fd, but the loadLibrary API is broken by its need to ask ClassLoaders where to
      * find a .so rather than just calling dlopen(3).
-     *
-     * @hide
      */
+    @Hide
     public static boolean canOpenReadOnly(String path) {
         try {
             // Use open(2) rather than stat(2) so we require fewer permissions. http://b/6485312.
@@ -317,9 +316,7 @@ public final class IoUtils {
         }
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public static void throwInterruptedIoException() throws InterruptedIOException {
         // This is typically thrown in response to an
         // InterruptedException which does not leave the thread in an
