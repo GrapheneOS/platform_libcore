@@ -16,7 +16,6 @@
 
 package libcore.icu;
 
-import android.annotation.Hide;
 import android.compat.annotation.ChangeId;
 import android.compat.annotation.EnabledAfter;
 import android.compat.annotation.UnsupportedAppUsage;
@@ -37,8 +36,8 @@ import libcore.util.Objects;
  * Note that you share these; you must not alter any of the fields, nor their array elements
  * in the case of arrays. If you ever expose any of these things to user code, you must give
  * them a clone rather than the original.
+ * @hide
  */
-@Hide
 public final class LocaleData {
 
     /**

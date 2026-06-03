@@ -16,8 +16,6 @@
 
 package libcore.icu;
 
-import android.annotation.Hide;
-
 import com.android.icu.text.TimeZoneNamesNative;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -29,8 +27,8 @@ import libcore.util.BasicLruCache;
 
 /**
  * Provides access to ICU's time zone name data.
+ * @hide
  */
-@Hide
 public final class TimeZoneNames {
     private static final String[] availableTimeZoneIds = TimeZone.getAvailableIDs();
 

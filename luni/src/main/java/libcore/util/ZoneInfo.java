@@ -22,7 +22,6 @@
  */
 package libcore.util;
 
-import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 
 import com.android.i18n.timezone.ZoneInfoData;
@@ -46,8 +45,9 @@ import java.util.TimeZone;
  * app compatibility reasons. The knowledge of the underlying file format has been split out into
  * {@link ZoneInfoData} which is intended to be updated independently of the classes in
  * libcore.util.
+ *
+ * @hide - used to implement TimeZone
  */
-@Hide
 public final class ZoneInfo extends TimeZone {
     private static final long MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
     private static final long MILLISECONDS_PER_400_YEARS =

@@ -16,8 +16,6 @@
 
 package android.system;
 
-import android.annotation.Hide;
-
 import java.net.InetAddress;
 import libcore.util.Objects;
 
@@ -26,8 +24,9 @@ import libcore.util.Objects;
  * <a href="http://pubs.opengroup.org/onlinepubs/009695399/basedefs/netdb.h.html">&lt;netdb.h&gt;</a>
  *
  * TODO: we currently only _take_ a StructAddrinfo; getaddrinfo returns an InetAddress[].
+ *
+ * @hide
  */
-@Hide
 public final class StructAddrinfo {
     /** Flags describing the kind of lookup to be done. (Such as AI_ADDRCONFIG.) */
     public int ai_flags;

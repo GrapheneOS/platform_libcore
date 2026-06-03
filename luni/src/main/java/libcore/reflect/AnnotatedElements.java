@@ -16,8 +16,6 @@
 
 package libcore.reflect;
 
-import android.annotation.Hide;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.IncompleteAnnotationException;
 import java.lang.annotation.Repeatable;
@@ -29,8 +27,9 @@ import java.util.ArrayList;
  *
  * <p>This implementation is shared between all the classes implementing {@link AnnotatedElement},
  * avoiding code duplication.</p>
+ *
+ * @hide
  */
-@Hide
 public final class AnnotatedElements {
   /**
    * Default implementation of {@link AnnotatedElement#getDeclaredAnnotationsByType}, and

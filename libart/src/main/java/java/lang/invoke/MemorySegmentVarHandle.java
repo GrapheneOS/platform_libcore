@@ -16,16 +16,14 @@
 
 package java.lang.invoke;
 
-import android.annotation.Hide;
-
 import java.lang.foreign.MemorySegment;
 import jdk.internal.foreign.layout.ValueLayouts.AbstractValueLayout;
 import java.nio.ByteOrder;
 
 /**
  * A VarHandle to access the region of memory referenced by MemorySegment
+ * @hide
  */
-@Hide
 public final class MemorySegmentVarHandle extends VarHandle {
     private final long byteAlignment;
     private final boolean nativeByteOrder;

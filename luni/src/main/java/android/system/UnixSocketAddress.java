@@ -18,7 +18,6 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import java.net.SocketAddress;
@@ -67,8 +66,9 @@ public final class UnixSocketAddress extends SocketAddress {
      *
      * @throws NullPointerException if {@code name} is null
      * @throws IllegalArgumentException if {@code name} is invalid, e.g. too long
+     *
+     * @hide
      */
-    @Hide
     public static UnixSocketAddress createAbstract(String name) {
         byte[] nameBytes = name.getBytes(StandardCharsets.UTF_8);
         // Abstract sockets have a path that starts with (byte) 0.
@@ -97,16 +97,18 @@ public final class UnixSocketAddress extends SocketAddress {
 
     /**
      * Creates an unnamed, filesystem AF_UNIX socket address.
+     *
+     * @hide
      */
-    @Hide
     public static UnixSocketAddress createUnnamed() {
         return new UnixSocketAddress(UNNAMED_PATH);
     }
 
     /**
      * Used for testing.
+     *
+     * @hide
      */
-    @Hide
     public byte[] getSunPath() {
         if (sun_path.length == 0) {
             return sun_path;
@@ -116,7 +118,9 @@ public final class UnixSocketAddress extends SocketAddress {
         return sunPathCopy;
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -130,13 +134,17 @@ public final class UnixSocketAddress extends SocketAddress {
         return Arrays.equals(sun_path, that.sun_path);
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     @Override
     public int hashCode() {
         return Arrays.hashCode(sun_path);
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     @Override
     public String toString() {
         return "UnixSocketAddress[" +

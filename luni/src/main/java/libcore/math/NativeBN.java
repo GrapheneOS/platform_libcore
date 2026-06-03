@@ -16,9 +16,9 @@
 
 package libcore.math;
 
-import android.annotation.Hide;
-
-@Hide
+/**
+ * @hide
+ */
 public final class NativeBN {
 
     public static native long BN_new();

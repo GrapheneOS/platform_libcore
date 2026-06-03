@@ -16,14 +16,13 @@
 
 package libcore.util;
 
-import android.annotation.Hide;
-
 import dalvik.annotation.optimization.FastNative;
 
 /**
  * Various special-case charset conversions (for performance).
+ *
+ * @hide internal use only
  */
-@Hide
 public final class CharsetUtils {
     /**
      * Returns a new byte array containing the bytes corresponding to the characters in the given

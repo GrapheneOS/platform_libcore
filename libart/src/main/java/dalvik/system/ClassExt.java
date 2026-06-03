@@ -16,16 +16,15 @@
 
 package dalvik.system;
 
-import android.annotation.Hide;
-
 /**
  * Holder class for extraneous Class data.
  *
  * This class holds data for Class objects that is either rarely useful, only necessary for
  * debugging purposes or both. This allows us to extend the Class class without impacting memory
  * use.
+ *
+ * @hide For internal runtime use only.
  */
-@Hide
 public final class ClassExt {
     /**
      * If the class is in an erroneous state, we must return the same error on subsequent tries.

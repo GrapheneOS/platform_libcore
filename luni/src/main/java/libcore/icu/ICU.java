@@ -16,7 +16,6 @@
 
 package libcore.icu;
 
-import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.icu.lang.UCharacter;
 import android.icu.text.DateTimePatternGenerator;
@@ -44,8 +43,8 @@ import libcore.util.BasicLruCache;
 
 /**
  * Makes ICU data accessible to Java.
+ * @hide
  */
-@Hide
 public final class ICU {
 
   @UnsupportedAppUsage

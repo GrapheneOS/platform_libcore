@@ -16,8 +16,6 @@
 
 package dalvik.annotation.optimization;
 
-import android.annotation.Hide;
-
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -71,8 +69,9 @@ import java.lang.annotation.Target;
  * to eventually become the default. This annotation allows us to selectively enable dead
  * reference elimination during the transition, and while the details of {@code
  * @ReachabilitySensitive} (like its name) are in flux.
+ *
+ * @hide
  */
-@Hide
 @Retention(RetentionPolicy.RUNTIME)  // Let the GC or interpreter ask, if they need to.
 @Target({ElementType.TYPE})
 public @interface DeadReferenceSafe {}

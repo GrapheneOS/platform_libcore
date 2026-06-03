@@ -16,13 +16,12 @@
 
 package android.system;
 
-import android.annotation.Hide;
-
 /**
  * To see why this class exists read the comment near {@link OsConstants#AF_INET}
  * (the first field of that class).
+ *
+ * @hide
  */
-@Hide
 final class OsConstantsHolder {
 
     static int AI_ADDRCONFIG;

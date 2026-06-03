@@ -18,7 +18,6 @@ package org.apache.harmony.dalvik.ddmc;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.nio.ByteBuffer;
@@ -38,20 +37,25 @@ public class Chunk {
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int type;                // chunk type
-
-    @Hide
+    /**
+     * @hide
+     */
     public byte[] data;             // chunk data
-
-    @Hide
+    /**
+     * @hide
+     */
     public int offset;              // position within "dataf"
 
-    @Hide
+    /**
+     * @hide
+     */
     public int length;
 
     /**
      * Blank constructor.  Fill in your own fields.
+     *
+     * @hide
      */
-    @Hide
     public Chunk() {}
 
     /**

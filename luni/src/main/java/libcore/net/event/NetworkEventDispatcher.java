@@ -18,7 +18,6 @@ package libcore.net.event;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.util.List;
@@ -53,8 +52,9 @@ public final class NetworkEventDispatcher {
   /**
    * Registers a listener to be notified when network events occur.
    * It can be deregistered using {@link #removeListener(NetworkEventListener)}
+   *
+   * @hide
    */
-  @Hide
   @UnsupportedAppUsage
   public void addListener(NetworkEventListener toAdd) {
     if (toAdd == null) {
@@ -66,8 +66,9 @@ public final class NetworkEventDispatcher {
   /**
    * De-registers a listener previously added with {@link #addListener(NetworkEventListener)}. If
    * the listener was not previously registered this is a no-op.
+   *
+   * @hide
    */
-  @Hide
   public void removeListener(NetworkEventListener toRemove) {
     for (NetworkEventListener listener : listeners) {
       if (listener == toRemove) {

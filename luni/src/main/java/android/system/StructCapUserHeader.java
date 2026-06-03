@@ -18,7 +18,6 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import libcore.util.Objects;
@@ -32,7 +31,6 @@ import libcore.util.Objects;
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructCapUserHeader {
-
     /**
      * Version of the header. Note this is not final as capget() may mutate the field when an
      * invalid version is provided.
@@ -40,14 +38,16 @@ public final class StructCapUserHeader {
      * See <a href="http://man7.org/linux/man-pages/man2/capget.2.html">capget(2)</a>.
      *
      * @see {@link OsConstants._LINUX_CAPABILITY_VERSION_3}.
+     *
+     * @hide
      */
-    @Hide
     public int version; /* __u32 */
 
     /**
      * Pid of the header. The pid a call applies to.
+     *
+     * @hide
      */
-    @Hide
     public final int pid;
 
     /**
@@ -62,7 +62,9 @@ public final class StructCapUserHeader {
         this.pid = pid;
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     @Override public String toString() {
         return Objects.toString(this);
     }

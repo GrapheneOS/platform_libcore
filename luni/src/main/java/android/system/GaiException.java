@@ -16,8 +16,6 @@
 
 package android.system;
 
-import android.annotation.Hide;
-
 import java.net.UnknownHostException;
 import libcore.io.Libcore;
 
@@ -25,8 +23,9 @@ import libcore.io.Libcore;
  * An unchecked exception thrown when {@code getaddrinfo} or {@code getnameinfo} fails.
  * This exception contains the native {@link #error} value, should sophisticated
  * callers need to adjust their behavior based on the exact failure.
+ *
+ * @hide
  */
-@Hide
 public final class GaiException extends RuntimeException {
     private final String functionName;
 
@@ -67,9 +66,8 @@ public final class GaiException extends RuntimeException {
     }
 
     /**
-     * - internal use only.
+     * @hide - internal use only.
      */
-    @Hide
     public UnknownHostException rethrowAsUnknownHostException(String detailMessage) throws UnknownHostException {
         UnknownHostException newException = new UnknownHostException(detailMessage);
         newException.initCause(this);
@@ -77,9 +75,8 @@ public final class GaiException extends RuntimeException {
     }
 
     /**
-     * - internal use only.
+     * @hide - internal use only.
      */
-    @Hide
     public UnknownHostException rethrowAsUnknownHostException() throws UnknownHostException {
         throw rethrowAsUnknownHostException(getMessage());
     }

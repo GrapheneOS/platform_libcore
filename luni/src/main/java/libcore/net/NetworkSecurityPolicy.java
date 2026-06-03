@@ -18,8 +18,6 @@ package libcore.net;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
-
 import libcore.util.NonNull;
 
 import android.annotation.IntDef;
@@ -132,7 +130,9 @@ public abstract class NetworkSecurityPolicy {
     @libcore.api.IntraCoreApi
     public abstract boolean isCertificateTransparencyVerificationRequired(String hostname);
 
-    @Hide
+    /**
+     * @hide
+     */
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(prefix = {"CERTIFICATE_TRANSPARENCY_REASON_"}, value = {
         CERTIFICATE_TRANSPARENCY_REASON_UNKNOWN,
@@ -184,7 +184,9 @@ public abstract class NetworkSecurityPolicy {
         return CERTIFICATE_TRANSPARENCY_REASON_UNKNOWN;
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(prefix = {"DOMAIN_ENCRYPTION_"}, value = {
         DOMAIN_ENCRYPTION_MODE_UNKNOWN,
@@ -250,8 +252,9 @@ public abstract class NetworkSecurityPolicy {
     /**
      * Default network security policy that allows cleartext traffic and does not require
      * certificate transparency verification.
+     *
+     * @hide
      */
-    @Hide
     public static final class DefaultNetworkSecurityPolicy extends NetworkSecurityPolicy {
         @Override
         public boolean isCleartextTrafficPermitted() {

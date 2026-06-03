@@ -16,8 +16,6 @@
 
 package android.system;
 
-import android.annotation.Hide;
-
 import libcore.util.Objects;
 
 import java.net.InetAddress;
@@ -25,8 +23,9 @@ import java.net.InetAddress;
 /**
  * Information returned by {@link Os#getifaddrs}. Loosely corresponds to C's
  * {@code struct ifaddrs} from {@code <ifaddrs.h>}.
+ *
+ * @hide
  */
-@Hide
 public final class StructIfaddrs {
     public final String ifa_name;
     public final int ifa_flags;

@@ -18,7 +18,6 @@ package java.nio;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import android.compat.annotation.UnsupportedAppUsage;
@@ -37,8 +36,8 @@ public final class NIOAccess {
      * Returns the underlying native pointer to the data of the given
      * Buffer starting at the Buffer's current position, or 0 if the
      * Buffer is not backed by native heap storage.
+     * @hide
      */
-    @Hide
     // @VisibleForTesting : was default
     @UnsupportedAppUsage
     public static long getBasePointer(Buffer b) {

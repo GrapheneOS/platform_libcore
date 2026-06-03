@@ -16,15 +16,13 @@
 
 package java.lang.invoke;
 
-import android.annotation.Hide;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
 /**
  * A VarHandle that's associated with a static field.
+ * @hide
  */
-@Hide
 final class StaticFieldVarHandle extends FieldVarHandle {
     private final Class declaringClass;
 

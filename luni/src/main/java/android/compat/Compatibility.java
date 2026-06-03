@@ -18,7 +18,6 @@ package android.compat;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.ChangeId;
 
@@ -102,8 +101,9 @@ public final class Compatibility {
 
     /**
      * Return the behavior change delegate
+     *
+     * @hide
      */
-    @Hide
     // VisibleForTesting
     @NonNull
     public static BehaviorChangeDelegate getBehaviorChangeDelegate() {
@@ -250,7 +250,9 @@ public final class Compatibility {
         }
 
 
-        @Hide
+        /**
+         * @hide
+         */
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -262,14 +264,18 @@ public final class Compatibility {
                     disabled.equals(that.disabled);
         }
 
-        @Hide
+        /**
+         * @hide
+         */
         @Override
         public int hashCode() {
             return Objects.hash(enabled, disabled);
         }
 
 
-        @Hide
+        /**
+         * @hide
+         */
         @Override
         public String toString() {
             return "ChangeConfig{enabled=" + enabled + ", disabled=" + disabled + '}';

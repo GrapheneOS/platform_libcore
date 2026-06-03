@@ -18,7 +18,6 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
-import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import java.util.Objects;
@@ -65,7 +64,9 @@ public final class RuntimeHooks {
         TimeZone.setDefault(null);
     }
 
-    @Hide
+    /**
+     * @hide
+     */
     // VisibleForTesting
     public static void clearTimeZoneIdSupplier() {
         RuntimeHooks.zoneIdSupplier = null;
@@ -73,8 +74,9 @@ public final class RuntimeHooks {
 
     /**
      * Returns the {@link Supplier} that should be used to discover the time zone.
+     *
+     * @hide
      */
-    @Hide
     public static Supplier<String> getTimeZoneIdSupplier() {
         return RuntimeHooks.zoneIdSupplier;
     }
