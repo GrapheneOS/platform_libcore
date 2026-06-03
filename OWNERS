@@ -9,10 +9,7 @@ libcore-bugs-triage@google.com #{LAST_RESORT_SUGGESTION}
 
 # People who can approve changes for submission; don't send review emails to them
 # unless you know what you're doing.
-miguelaranda@google.com
-mingaleev@google.com
-sorinbasca@google.com
-vichang@google.com
+include OWNERS_primary
 
 # Emeritus libcore team members; don't send review emails to them
 # unless you are in the libcore team.
