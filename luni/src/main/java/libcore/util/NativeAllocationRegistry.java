@@ -18,6 +18,7 @@ package libcore.util;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.FlaggedApi;
 import android.system.Os;
@@ -542,8 +543,8 @@ public class NativeAllocationRegistry {
 
     /**
      * ReferenceQueueDaemon timeout code needs to identify these for better diagnostics.
-     * @hide
      */
+    @Hide
     public static boolean isCleanerThunk(Object obj) {
         return obj instanceof CleanerThunk;
     }

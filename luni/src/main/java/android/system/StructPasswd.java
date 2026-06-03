@@ -16,14 +16,15 @@
 
 package android.system;
 
+import android.annotation.Hide;
+
 import libcore.util.Objects;
 
 /**
  * Information returned by {@link Os#getpwnam} and {@link Os#getpwuid}. Corresponds to C's
  * {@code struct passwd} from {@code <pwd.h>}.
- *
- * @hide
  */
+@Hide
 public final class StructPasswd {
     public final String pw_name;
     public final int pw_uid;

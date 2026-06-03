@@ -16,10 +16,11 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.util.Objects;
 
-/** @hide */
+@Hide
 public final class Libcore {
     private Libcore() { }
 

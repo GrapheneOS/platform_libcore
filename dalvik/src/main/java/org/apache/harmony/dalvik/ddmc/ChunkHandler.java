@@ -18,6 +18,7 @@ package org.apache.harmony.dalvik.ddmc;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.nio.ByteBuffer;
@@ -39,9 +40,7 @@ public abstract class ChunkHandler {
     @SystemApi(client = MODULE_LIBRARIES)
     public static final ByteOrder CHUNK_ORDER = ByteOrder.BIG_ENDIAN;
 
-    /**
-     * @hide
-     */
+    @Hide
     public static final int CHUNK_FAIL = type("FAIL");
 
     /**

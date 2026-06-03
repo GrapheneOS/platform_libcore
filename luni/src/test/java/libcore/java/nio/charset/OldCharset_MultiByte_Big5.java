@@ -15,9 +15,12 @@
  */
 package libcore.java.nio.charset;
 
-/** @hide
+import android.annotation.Hide;
+
+/**
  * SEE correspondig_Android test class:
  */
+@Hide
 
 public class OldCharset_MultiByte_Big5 extends OldCharset_AbstractTest {
 

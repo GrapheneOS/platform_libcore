@@ -19,6 +19,8 @@ package android.system;
 import static android.system.OsConstants.ICMP6_ECHO_REQUEST;
 import static android.system.OsConstants.ICMP_ECHO;
 
+import android.annotation.Hide;
+
 import java.io.FileDescriptor;
 import java.net.SocketAddress;
 
@@ -26,9 +28,8 @@ import java.net.SocketAddress;
  * A utility class that can create ICMP header bytes corresponding to C's {@code struct icmphdr}
  * from linux/icmp.h and {@code struct icmp6hdr} from linux/icmpv6.h. The bytes can be passed to
  * methods like {@link Os#sendto(FileDescriptor, byte[], int, int, int, SocketAddress)}.
- *
- * @hide
  */
+@Hide
 public final class IcmpHeaders {
 
     private IcmpHeaders() {}

@@ -16,6 +16,8 @@
 
 package dalvik.bytecode;
 
+import android.annotation.Hide;
+
 /**
  * Information about Dalvik opcodes.
  */
@@ -59,8 +61,8 @@ public final class OpcodeInfo {
 
     /**
      * Backwards compatibility stub for obsolete interpreter functionality.
-     * @hide
      */
+    @Hide
     public static boolean isInvoke(int packedOpcode) {
         return false;
     }

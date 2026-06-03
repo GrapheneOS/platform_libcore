@@ -16,13 +16,13 @@
 
 package android.compat.testing;
 
+import android.annotation.Hide;
 import android.compat.Compatibility;
 
 /**
  * This is a fake API to test gating
- *
- * @hide
  */
+@Hide
 public class FakeApi {
 
     public static final long CHANGE_ID = 666013;

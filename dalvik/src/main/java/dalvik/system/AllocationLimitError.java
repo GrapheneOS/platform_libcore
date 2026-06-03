@@ -16,11 +16,12 @@
 
 package dalvik.system;
 
+import android.annotation.Hide;
+
 /**
  * Is thrown when an allocation limit is exceeded.
- *
- * @hide
  */
+@Hide
 public class AllocationLimitError extends VirtualMachineError {
     /**
      * Creates a new exception instance and initializes it with default values.

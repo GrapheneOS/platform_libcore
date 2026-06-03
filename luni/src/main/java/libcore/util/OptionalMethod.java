@@ -15,15 +15,16 @@
  */
 package libcore.util;
 
+import android.annotation.Hide;
+
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 
 /**
  * Helper class to handle reflexive loading and invocation of methods which may be absent.
- *
- * @hide This class is not part of the Android public SDK API
  */
+@Hide
 
 public final class OptionalMethod {
     private final Method cachedMethod;

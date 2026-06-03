@@ -15,12 +15,13 @@
  */
 package dalvik.system;
 
+import android.annotation.Hide;
+
 /**
  * Any values kept for a parked virtual thread should be stored in the VirtualThreadParkedStates.
  * When a virtual thread is fully un-parked, this object should not be referenced and can be GC-ed.
- *
- * @hide
  */
+@Hide
 public class VirtualThreadParkedStates {
 
     public VirtualThreadFrame[] frames;

@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -43,9 +44,8 @@ public final class VMStack {
      * @deprecated Use {@code ClassLoader.getClassLoader(sun.reflect.Reflection.getCallerClass())}.
      *         Note that that can return {@link BootClassLoader} on Android where the RI
      *         would have returned null.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @FastNative
     @Deprecated
@@ -56,9 +56,8 @@ public final class VMStack {
      *
      * @return the requested class, or {@code null}.
      * @deprecated Use {@link sun.reflect.Reflection#getCallerClass()}.
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static Class<?> getStackClass1() {
         return getStackClass2();
@@ -68,9 +67,8 @@ public final class VMStack {
      * Returns the class of the caller's caller's caller.
      *
      * @return the requested class, or {@code null}.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @FastNative
     native public static Class<?> getStackClass2();
@@ -78,9 +76,8 @@ public final class VMStack {
     /**
      * Returns the first ClassLoader on the call stack that isn't the
      * bootstrap class loader.
-     *
-     * @hide
      */
+    @Hide
     @FastNative
     public native static ClassLoader getClosestUserClassLoader();
 
@@ -91,9 +88,8 @@ public final class VMStack {
      *      thread of interest
      * @return an array of stack trace elements, or null if the thread
      *      doesn't have a stack trace (e.g. because it exited)
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @FastNative
     native public static StackTraceElement[] getThreadStackTrace(Thread t);
@@ -121,9 +117,8 @@ public final class VMStack {
      *      preallocated array for use when only the top of stack is
      *      desired. Unused elements will be filled with null values.
      * @return the number of elements filled
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @FastNative
     native public static int fillStackTraceElements(Thread t,

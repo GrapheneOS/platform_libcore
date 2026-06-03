@@ -22,6 +22,8 @@ import static java.lang.annotation.ElementType.LOCAL_VARIABLE;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE;
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import static java.lang.annotation.RetentionPolicy.CLASS;
 import java.lang.annotation.Target;
@@ -30,9 +32,8 @@ import java.lang.annotation.Target;
  * Suppress FindBugs warnings on the annotated element. FindBugs will recognize
  * any annotation that has class retention and whose name ends with
  * "SuppressWarnings".
- *
- * @hide
  */
+@Hide
 @Target({TYPE, FIELD, METHOD, PARAMETER, CONSTRUCTOR, LOCAL_VARIABLE})
 @Retention(CLASS)
 public @interface FindBugsSuppressWarnings {

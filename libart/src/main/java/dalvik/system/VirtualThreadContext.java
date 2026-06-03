@@ -15,6 +15,7 @@
  */
 package dalvik.system;
 
+import android.annotation.Hide;
 import android.system.SystemCleaner;
 
 import java.lang.ref.Cleaner;
@@ -27,9 +28,8 @@ import jdk.internal.misc.Unsafe;
 /**
  * {@link Thread} holds this object to indicate that the thread is running a virtual
  * thread.
- *
- * @hide
  */
+@Hide
 public final class VirtualThreadContext implements Runnable {
 
     private final static Unsafe UNSAFE = Unsafe.getUnsafe();

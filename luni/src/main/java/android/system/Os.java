@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -52,8 +53,8 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man2/accept.2.html">accept(2)</a>.
-     * @hide
      */
+    @Hide
     public static FileDescriptor accept(FileDescriptor fd, SocketAddress peerAddress) throws ErrnoException, SocketException { return Libcore.os.accept(fd, peerAddress); }
 
     /**
@@ -61,7 +62,7 @@ public final class Os {
      */
     public static boolean access(String path, int mode) throws ErrnoException { return Libcore.os.access(path, mode); }
 
-    /** @hide */
+    @Hide
     public static InetAddress[] android_getaddrinfo(String node, StructAddrinfo hints, int netId) throws GaiException { return Libcore.os.android_getaddrinfo(node, hints, netId); }
 
     /**
@@ -181,7 +182,7 @@ public final class Os {
      */
     public static int fcntlInt(@NonNull FileDescriptor fd, int cmd, int arg) throws ErrnoException { return Libcore.os.fcntlInt(fd, cmd, arg); }
 
-    /** @hide */
+    @Hide
     public static int fcntlVoid(FileDescriptor fd, int cmd) throws ErrnoException { return Libcore.os.fcntlVoid(fd, cmd); }
 
     /**
@@ -236,11 +237,11 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man3/getifaddrs.3.html">getifaddrs(3)</a>.
-     * @hide
      */
+    @Hide
     public static StructIfaddrs[] getifaddrs() throws ErrnoException { return Libcore.os.getifaddrs(); }
 
-    /** @hide */
+    @Hide
     public static String getnameinfo(InetAddress address, int flags) throws GaiException { return Libcore.os.getnameinfo(address, flags); }
 
     /**
@@ -270,10 +271,10 @@ public final class Os {
      */
     public static int getppid() { return Libcore.os.getppid(); }
 
-    /** @hide */
+    @Hide
     public static StructPasswd getpwnam(String name) throws ErrnoException { return Libcore.os.getpwnam(name); }
 
-    /** @hide */
+    @Hide
     public static StructPasswd getpwuid(int uid) throws ErrnoException { return Libcore.os.getpwuid(uid); }
 
     /**
@@ -293,10 +294,10 @@ public final class Os {
      */
     public static SocketAddress getsockname(FileDescriptor fd) throws ErrnoException { return Libcore.os.getsockname(fd); }
 
-    /** @hide */
+    @Hide
     public static int getsockoptByte(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptByte(fd, level, option); }
 
-    /** @hide */
+    @Hide
     public static InetAddress getsockoptInAddr(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptInAddr(fd, level, option); }
 
     /**
@@ -344,7 +345,7 @@ public final class Os {
      */
     public static @NonNull StructTimeval getsockoptTimeval(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptTimeval(fd, level, option); }
 
-    /** @hide */
+    @Hide
     public static StructUcred getsockoptUcred(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptUcred(fd, level, option); }
 
     /**
@@ -377,7 +378,7 @@ public final class Os {
      */
     public static InetAddress inet_pton(int family, String address) { return Libcore.os.inet_pton(family, address); }
 
-    /** @hide */
+    @Hide
     public static InetAddress ioctlInetAddress(FileDescriptor fd, int cmd, String interfaceName) throws ErrnoException { return Libcore.os.ioctlInetAddress(fd, cmd, interfaceName); }
 
     /**
@@ -817,7 +818,7 @@ public final class Os {
      */
     public static int setsid() throws ErrnoException { return Libcore.os.setsid(); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptByte(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptByte(fd, level, option, value); }
 
     /**
@@ -846,10 +847,10 @@ public final class Os {
      */
     public static void setsockoptInt(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptInt(fd, level, option, value); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptIpMreqn(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptIpMreqn(fd, level, option, value); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptGroupReq(FileDescriptor fd, int level, int option, StructGroupReq value) throws ErrnoException { Libcore.os.setsockoptGroupReq(fd, level, option, value); }
 
     /**
@@ -1033,10 +1034,10 @@ public final class Os {
     public static void unsetenv(String name) throws ErrnoException { Libcore.os.unsetenv(name); }
 
     /**
-     * @hide See <a href="http://man7.org/linux/man-pages/man2/waitpid.2.html">waitpid(2)</a>.
      *
      * @throws IllegalArgumentException if {@code status != null && status.length != 1}
      */
+    @Hide
     public static int waitpid(int pid, Int32Ref status, int options) throws ErrnoException {
         return Libcore.os.waitpid(pid, status, options);
     }

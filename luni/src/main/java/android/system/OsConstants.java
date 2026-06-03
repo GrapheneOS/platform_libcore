@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -447,13 +448,15 @@ public final class OsConstants {
     public static final int IPV6_TCLASS;
     public static final int IPV6_UNICAST_HOPS;
     public static final int IPV6_V6ONLY;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int IP_MULTICAST_ALL;
     public static final int IP_MULTICAST_IF;
     public static final int IP_MULTICAST_LOOP;
     public static final int IP_MULTICAST_TTL;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int IP_RECVTOS;
     public static final int IP_TOS;
@@ -666,38 +669,49 @@ public final class OsConstants {
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RTMGRP_IPV4_IFADDR;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_MROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_ROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_RULE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_IFADDR;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_IFINFO;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_MROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_PREFIX;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_ROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_LINK;
     public static final int RTMGRP_NEIGH;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_NOTIFY;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_TC;
     public static final int SEEK_CUR;
@@ -778,7 +792,8 @@ public final class OsConstants {
     public static final int SO_BINDTODEVICE;
     public static final int SO_BROADCAST;
     public static final int SO_DEBUG;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SO_DOMAIN;
     public static final int SO_DONTROUTE;
@@ -788,7 +803,8 @@ public final class OsConstants {
     public static final int SO_OOBINLINE;
     public static final int SO_PASSCRED;
     public static final int SO_PEERCRED;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SO_PROTOCOL;
     public static final int SO_RCVBUF;
@@ -814,7 +830,8 @@ public final class OsConstants {
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int SPLICE_F_MOVE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SPLICE_F_NONBLOCK;
     /**
@@ -882,13 +899,15 @@ public final class OsConstants {
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int UDP_ENCAP;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int UDP_ENCAP_ESPINUDP_NON_IKE;
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int UDP_ENCAP_ESPINUDP;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int UNIX_PATH_MAX;
     public static final int WCONTINUED;

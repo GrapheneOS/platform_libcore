@@ -18,6 +18,7 @@ package libcore.util;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import dalvik.annotation.compat.VersionCodes;
@@ -39,10 +40,10 @@ public final class EmptyArray {
     @SystemApi(client = MODULE_LIBRARIES)
     public static final @NonNull byte[] BYTE = new byte[0];
 
-    /** @hide */
+    @Hide
     public static final char[] CHAR = new char[0];
 
-    /** @hide */
+    @Hide
     public static final double[] DOUBLE = new double[0];
 
     @SystemApi(client = MODULE_LIBRARIES)
@@ -58,7 +59,7 @@ public final class EmptyArray {
     @SystemApi(client = MODULE_LIBRARIES)
     public static final @NonNull long[] LONG = new long[0];
 
-    /** @hide */
+    @Hide
     public static final Class<?>[] CLASS = new Class[0];
 
     @UnsupportedAppUsage(maxTargetSdk=VersionCodes.Q,
@@ -69,18 +70,19 @@ public final class EmptyArray {
     @SystemApi(client = MODULE_LIBRARIES)
     public static final @NonNull String[] STRING = new String[0];
 
-    /** @hide */
+    @Hide
     public static final Throwable[] THROWABLE = new Throwable[0];
 
-    /** @hide */
+    @Hide
     public static final StackTraceElement[] STACK_TRACE_ELEMENT = new StackTraceElement[0];
 
-    /** @hide */
+    @Hide
     public static final java.lang.reflect.Type[] TYPE = new java.lang.reflect.Type[0];
 
-    /** @hide */
+    @Hide
     public static final java.lang.reflect.TypeVariable[] TYPE_VARIABLE =
         new java.lang.reflect.TypeVariable[0];
-    /** @hide */
+
+    @Hide
     public static final Annotation[] ANNOTATION = new Annotation[0];
 }

@@ -16,14 +16,16 @@
 
 package android.system;
 
+import android.annotation.Hide;
+
 import libcore.util.Objects;
 
 import android.compat.annotation.UnsupportedAppUsage;
 
 /**
- * @hide
  * A signed 32bit integer reference suitable for passing to lower-level system calls.
  */
+@Hide
 public class Int32Ref {
     @UnsupportedAppUsage
     public int value;

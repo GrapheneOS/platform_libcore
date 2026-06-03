@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import libcore.util.Objects;
@@ -63,9 +64,7 @@ public final class StructCapUserData {
         this.inheritable = inheritable;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override public String toString() {
         return Objects.toString(this);
     }

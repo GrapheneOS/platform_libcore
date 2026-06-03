@@ -15,11 +15,12 @@
  */
 package libcore.util;
 
+import android.annotation.Hide;
+
 /**
  * A wrapper around StatsLog for Libcore.
- *
- * @hide
  */
+@Hide
 public final class LibcoreStatsLog {
     // The atom ID comes from frameworks/proto_logging/stats/atoms.proto
     public static final int RUNTIME_UNSAFE_DCL_REPORTED = 1179;

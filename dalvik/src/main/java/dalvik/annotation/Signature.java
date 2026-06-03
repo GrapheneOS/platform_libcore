@@ -16,6 +16,8 @@
 
 package dalvik.annotation;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -23,8 +25,8 @@ import java.lang.annotation.Target;
 
 /**
  * A system annotation used to provide the {@code Signature} attribute.
- * @hide
  */
+@Hide
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.ANNOTATION_TYPE})
 public @interface Signature {

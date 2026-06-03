@@ -16,14 +16,14 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 
 /**
  * Iterates over big- or little-endian bytes. See {@link MemoryMappedFile#bigEndianIterator} and
  * {@link MemoryMappedFile#littleEndianIterator}.
- *
- * @hide
  */
+@Hide
 public abstract class BufferIterator {
     /**
      * Seeks to the absolute position {@code offset}, measured in bytes from the start of the

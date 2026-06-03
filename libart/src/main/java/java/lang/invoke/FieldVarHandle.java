@@ -16,13 +16,15 @@
 
 package java.lang.invoke;
 
+import android.annotation.Hide;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
 /**
  * A VarHandle that's associated with an instance field.
- * @hide
  */
+@Hide
 class FieldVarHandle extends VarHandle {
     private final long artField;
 
