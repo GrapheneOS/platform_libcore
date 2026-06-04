@@ -26,6 +26,8 @@
 
 package sun.security.jca;
 
+import android.annotation.Hide;
+
 import dalvik.system.VMRuntime;
 import java.security.NoSuchAlgorithmException;
 import java.security.Provider;
@@ -294,9 +296,8 @@ public class Providers {
      * Maximum target API level for which we will provide the deprecated Bouncy Castle algorithms.
      *
      * Only exists for testing and shouldn't be changed.
-     *
-     * @hide
      */
+    @Hide
     public static final int DEFAULT_MAXIMUM_ALLOWABLE_TARGET_API_LEVEL_FOR_BC_DEPRECATION = 27;
 
     private static int maximumAllowableApiLevelForBcDeprecation =
@@ -304,18 +305,16 @@ public class Providers {
 
     /**
      * Sets the target API level for BC deprecation, only for use in tests.
-     *
-     * @hide
      */
+    @Hide
     public static void setMaximumAllowableApiLevelForBcDeprecation(int targetApiLevel) {
         maximumAllowableApiLevelForBcDeprecation = targetApiLevel;
     }
 
     /**
      * Returns the target API level for BC deprecation, only for use in tests.
-     *
-     * @hide
      */
+    @Hide
     public static int getMaximumAllowableApiLevelForBcDeprecation() {
         return maximumAllowableApiLevelForBcDeprecation;
     }
@@ -324,9 +323,8 @@ public class Providers {
      * Checks if the installed provider with the given name is the system-installed Bouncy
      * Castle provider.  If so, throws {@code NoSuchAlgorithmException} if the algorithm
      * being requested is deprecated and the application targets a late-enough API level.
-     *
-     * @hide
      */
+    @Hide
     public static synchronized void checkBouncyCastleDeprecation(String provider,
             String service, String algorithm) throws NoSuchAlgorithmException {
         // Applications may install their own BC provider, only the algorithms from the system
@@ -341,9 +339,8 @@ public class Providers {
      * Checks if the given provider is the system-installed Bouncy Castle provider.  If so,
      * throws {@code NoSuchAlgorithmException} if the algorithm being requested is deprecated
      * and the application targets a late-enough API level.
-     *
-     * @hide
      */
+    @Hide
     public static synchronized void checkBouncyCastleDeprecation(Provider provider,
             String service, String algorithm) throws NoSuchAlgorithmException {
         // Applications may install their own BC provider, only the algorithms from the system
