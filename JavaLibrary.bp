@@ -1426,6 +1426,10 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    // Needed for android.annotation.Hide to work correctly.
+    api_surface: "public",
+    libs: ["framework-api-annotations-lib"],
 }
 
 // A special set of system modules for building the following library for use
