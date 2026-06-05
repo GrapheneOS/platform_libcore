@@ -2097,7 +2097,10 @@ filegroup {
 // libcore/ojluni/annotations/sdk. See libcore/ojluni/annotations/README.
 droidstubs {
     name: "openjdk-sdk-stubs-no-javadoc",
-    srcs: [":openjdk_javadoc_files"],
+    srcs: [
+        ":openjdk_javadoc_files",
+        ":framework-api-annotations",
+    ],
     installable: false,
     sdk_version: "none",
     system_modules: "none",
@@ -2113,6 +2116,8 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    api_surface: "public",
 }
 
 // Generates stub files for the classes exposed in the intra-core or
@@ -2124,11 +2129,11 @@ droidstubs {
     srcs: [
         ":openjdk_javadoc_files",
         ":openjdk_mmodule_extra_files",
+        ":framework-api-annotations",
     ],
     installable: false,
     sdk_version: "none",
     system_modules: "none",
-    args: "--hide-annotation libcore.api.Hide ",
     merge_inclusion_annotations_dirs: ["ojluni-annotated-mmodule-stubs"],
 
     // Use the compatibility check properties to supply the previously released API to which
@@ -2142,4 +2147,6 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    api_surface: "public",
 }
