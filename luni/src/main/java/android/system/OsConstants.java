@@ -818,7 +818,7 @@ public final class OsConstants {
     public static final int PACKET_IGNORE_OUTGOING;
     /**
      * Bitmask for flags argument of
-     * {@link splice(java.io.FileDescriptor, Int64Ref, FileDescriptor, Int64Ref, long, int)}.
+     * {@link Os#splice(java.io.FileDescriptor, Int64Ref, java.io.FileDescriptor, Int64Ref, long, int)}.
      *
      * Attempt to move pages instead of copying.  This is only a
      * hint to the kernel: pages may still be copied if the
@@ -836,7 +836,7 @@ public final class OsConstants {
     public static final int SPLICE_F_NONBLOCK;
     /**
      * Bitmask for flags argument of
-     * {@link splice(java.io.FileDescriptor, Int64Ref, FileDescriptor, Int64Ref, long, int)}.
+     * {@link Os#splice(java.io.FileDescriptor, Int64Ref, java.io.FileDescriptor, Int64Ref, long, int)}.
      *
      * <p>Indicates that more data will be coming in a subsequent splice. This is
      * a helpful hint when the {@code fdOut} refers to a socket.

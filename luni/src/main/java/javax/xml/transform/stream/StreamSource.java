@@ -52,7 +52,7 @@ public class StreamSource implements Source {
      * create an empty source {@link java.io.InputStream} using
      * {@link java.io.InputStream#InputStream() new InputStream()}.</p>
      *
-     * @see javax.xml.transform.Transformer#transform(Source xmlSource, Result outputTarget)
+     * @see javax.xml.transform.Transformer#transform(javax.xml.transform.Source, javax.xml.transform.Result)
      */
     public StreamSource() { }
 

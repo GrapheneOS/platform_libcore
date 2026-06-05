@@ -54,7 +54,7 @@ public class SAXSource implements Source {
      * create an empty source {@link org.xml.sax.InputSource} using
      * {@link org.xml.sax.InputSource#InputSource() new InputSource()}.</p>
      *
-     * @see javax.xml.transform.Transformer#transform(Source xmlSource, Result outputTarget)
+     * @see javax.xml.transform.Transformer#transform(javax.xml.transform.Source, javax.xml.transform.Result)
      */
     public SAXSource() { }
 

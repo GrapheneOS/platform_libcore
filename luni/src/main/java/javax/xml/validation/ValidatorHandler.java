@@ -60,7 +60,7 @@ import org.xml.sax.SAXNotSupportedException;
  *      additional startPrefixMapping/endPrefixMapping events.
  *
  *  <li>{@link org.xml.sax.Attributes} for the
- *      {@link ContentHandler#startElement(String,String,String,Attributes)} method
+ *      {@link ContentHandler#startElement(String,String,String,org.xml.sax.Attributes)} method
  *      may or may not include xmlns* attributes.
  * </ol>
  *
@@ -82,7 +82,7 @@ import org.xml.sax.SAXNotSupportedException;
  * sure that the user's {@link ContentHandler} will see
  * the corresponding <code>xmlns*</code> attribute in
  * the {@link org.xml.sax.Attributes} object of the
- * {@link ContentHandler#startElement(String,String,String,Attributes)}
+ * {@link ContentHandler#startElement(String,String,String,org.xml.sax.Attributes)}
  * callback. Otherwise, <code>xmlns*</code> attributes must not be
  * added to {@link org.xml.sax.Attributes} that's passed to the
  * user-specified {@link ContentHandler}.
@@ -141,7 +141,7 @@ public abstract class ValidatorHandler implements ContentHandler {
      *
      * <ol>
      *  <li>When
-     *      {@link ContentHandler#startElement(String, String, String, Attributes)},
+     *      {@link ContentHandler#startElement(String, String, String, org.xml.sax.Attributes)},
      *      {@link ContentHandler#endElement(String, String, String)},
      *      {@link ContentHandler#startDocument()}, or
      *      {@link ContentHandler#endDocument()}

@@ -62,7 +62,7 @@ public class DOMSource implements Source {
      * create an empty source {@link org.w3c.dom.Document} using
      * {@link javax.xml.parsers.DocumentBuilder#newDocument()}.</p>
      *
-     * @see javax.xml.transform.Transformer#transform(Source xmlSource, Result outputTarget)
+     * @see javax.xml.transform.Transformer#transform(javax.xml.transform.Source, javax.xml.transform.Result)
      */
     public DOMSource() { }
 
