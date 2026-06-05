@@ -1287,7 +1287,7 @@ public abstract class Provider extends Properties {
 
         UString(String s) {
             this.string = s;
-            this.lowerString = s.toLowerCase(ENGLISH);
+            this.lowerString = s.toLowerCase(ENGLISH).intern();
         }
 
         public int hashCode() {
