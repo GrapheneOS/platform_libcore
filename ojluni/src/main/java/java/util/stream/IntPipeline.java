@@ -49,8 +49,8 @@ import java.util.function.Supplier;
  *
  * @param <E_IN> type of elements in the upstream source
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public abstract class IntPipeline<E_IN>
         extends AbstractPipeline<E_IN, Integer, IntStream>
@@ -591,8 +591,8 @@ public abstract class IntPipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public static class Head<E_IN> extends IntPipeline<E_IN> {
         /**
@@ -664,8 +664,8 @@ public abstract class IntPipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatelessOp<E_IN> extends IntPipeline<E_IN> {
         /**
@@ -695,8 +695,8 @@ public abstract class IntPipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatefulOp<E_IN> extends IntPipeline<E_IN> {
         /**

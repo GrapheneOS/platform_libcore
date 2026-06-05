@@ -200,7 +200,8 @@ public final class String
     static final boolean COMPACT_STRINGS = true;
 
     // Android-added: Add a canonical empty string used by ART.
-    /** @hide */
+
+    @android.annotation.Hide
     public static final String EMPTY = "";
 
     // BEGIN Android-changed: Rename the constants which has different definitions on Android.
@@ -5226,8 +5227,8 @@ public final class String
      *
      * @return an {@link Optional} describing the {@linkplain String} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<String> describeConstable() {
         return Optional.of(this);
@@ -5240,8 +5241,8 @@ public final class String
      * @param lookup ignored
      * @return the {@linkplain String} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public String resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

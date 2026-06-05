@@ -52,8 +52,8 @@ import java.util.function.LongConsumer;
  *
  * @param <E> the type of elements in this list
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public class SpinedBuffer<E>
         extends AbstractSpinedBuffer
@@ -722,8 +722,8 @@ public class SpinedBuffer<E>
 
     /**
      * An ordered collection of {@code int} values.
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     @SuppressWarnings("overloads")
     // Android-changed: Made public for CTS tests only.
     public static class OfInt extends SpinedBuffer.OfPrimitive<Integer, int[], IntConsumer>
@@ -841,8 +841,8 @@ public class SpinedBuffer<E>
 
     /**
      * An ordered collection of {@code long} values.
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     @SuppressWarnings("overloads")
     // Android-changed: Made public for CTS tests only.
     public static class OfLong extends SpinedBuffer.OfPrimitive<Long, long[], LongConsumer>
@@ -961,8 +961,8 @@ public class SpinedBuffer<E>
 
     /**
      * An ordered collection of {@code double} values.
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     @SuppressWarnings("overloads")
     // Android-changed: Made public for CTS tests only.
     public static class OfDouble

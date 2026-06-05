@@ -1690,10 +1690,11 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
     }
 
     // BEGIN Android-added: add getJapaneseImperialInstance().
+
     /**
      * Create a Japanese Imperial Calendar.
-     * @hide
      */
+    @android.annotation.Hide
     public static Calendar getJapaneseImperialInstance(TimeZone zone, Locale aLocale) {
         return new JapaneseImperialCalendar(zone, aLocale);
     }
@@ -2649,9 +2650,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
     }
 
     // BEGIN Android-changed: Make toStandaloneStyle() public to use in java.text.SimpleDateFormat.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static int toStandaloneStyle(int style) {
     // END Android-changed: Make toStandaloneStyle() public to use in java.text.SimpleDateFormat.
         return style | STANDALONE_MASK;

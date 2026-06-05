@@ -1275,8 +1275,8 @@ public final class Unsafe {
      * However, for consistency with other methods in this class,
      * this method reports its result as a long value.
      * @see #getInt(Object, long)
-     * @hide
      */
+    @android.annotation.Hide
     public long staticFieldOffset(Field f) {
         // BEGIN Android-changed: Implemented differently on Android.
         if (!Modifier.isStatic(f.getModifiers())) {
@@ -1302,9 +1302,8 @@ public final class Unsafe {
      * which is a "cookie", not guaranteed to be a real Object, and it should
      * not be used in any way except as argument to the get and put routines in
      * this class.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public Object staticFieldBase(Field f) {
         // BEGIN Android-changed: Implemented differently on Android.
         if (!Modifier.isStatic(f.getModifiers())) {
@@ -2265,9 +2264,7 @@ public final class Unsafe {
                                                   long expected,
                                                   long x);
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     // Android-added: FastNative annotation.
     @FastNative
     @IntrinsicCandidate

@@ -52,7 +52,8 @@ public class PortUnreachableException extends SocketException {
     public PortUnreachableException() {}
 
     // Android-added: PortUnreachableException ctor used by IoBridge.
-    /** @hide */
+
+    @android.annotation.Hide
     public PortUnreachableException(String msg, Throwable cause) {
         super(msg, cause);
     }

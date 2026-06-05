@@ -256,7 +256,8 @@ public class ZipFile implements ZipConstants, Closeable {
     }
 
     // Android-added: New hidden constructor with an argument for zip path validation.
-    /** @hide */
+
+    @android.annotation.Hide
     public ZipFile(File file, int mode, boolean enableZipPathValidator) throws IOException {
         this(file, mode, StandardCharsets.UTF_8, enableZipPathValidator);
     }
@@ -264,7 +265,8 @@ public class ZipFile implements ZipConstants, Closeable {
     // Android-changed: Change existing constructor ZipFile(File file, int mode, Charset charset)
     // to have a new argument enableZipPathValidator in order to set the isZipPathValidatorEnabled
     // variable before calling the native method open().
-    /** @hide */
+
+    @android.annotation.Hide
     public ZipFile(File file, int mode, Charset charset, boolean enableZipPathValidator)
             throws IOException {
         if (((mode & OPEN_READ) == 0) ||
@@ -1107,8 +1109,8 @@ public class ZipFile implements ZipConstants, Closeable {
     /**
      * Returns {@code true} if, and only if, the zip file begins with {@code
      * LOCSIG}.
-     * @hide
      */
+    @android.annotation.Hide
     // Android-added: Access startsWithLocHeader() directly.
     // Make hidden public for use by sun.misc.URLClassPath
     public boolean startsWithLocHeader() {
@@ -1116,12 +1118,13 @@ public class ZipFile implements ZipConstants, Closeable {
     }
 
     // Android-changed: marked as protected so JarFile can access it.
+
     /**
      * Returns the names of the META-INF/MANIFEST.MF entry - if exists -
      * and any signature-related files under META-INF. This method is used in
      * JarFile, via SharedSecrets, as an optimization.
-     * @hide
      */
+    @android.annotation.Hide
     protected List<String> getManifestAndSignatureRelatedFiles() {
         synchronized (this) {
             ensureOpen();
@@ -1157,14 +1160,15 @@ public class ZipFile implements ZipConstants, Closeable {
     }
 
     // Android-changed: marked public and @hide as alternative to JavaUtilZipFileAccess.getManifestName.
+
     /**
      * Returns the name of the META-INF/MANIFEST.MF entry, ignoring
      * case. If {@code onlyIfSignatureRelatedFiles} is true, we only return the
      * manifest if there is also at least one signature-related file.
      * This method is used in JarFile, via SharedSecrets, as an optimization
      * when looking up the manifest file.
-     * @hide
      */
+    @android.annotation.Hide
     protected String getManifestName(boolean onlyIfSignatureRelatedFiles) {
         synchronized (this) {
             ensureOpen();

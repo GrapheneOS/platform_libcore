@@ -102,8 +102,8 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
      *
      * @return an {@link Optional} describing the {@linkplain Byte} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Byte>> describeConstable() {
         return Optional.of(DynamicConstantDesc.ofNamed(BSM_EXPLICIT_CAST, DEFAULT_NAME, CD_byte, intValue()));
@@ -600,9 +600,8 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
     private static final long serialVersionUID = -7183698231559129828L;
 
     // BEGIN Android-added: toHexString() for internal use.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static String toHexString(byte b, boolean upperCase) {
         // This method currently retained because it is marked @UnsupportedAppUsage.
         return HexEncoding.encodeToString(b, upperCase);

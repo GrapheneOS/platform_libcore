@@ -1041,9 +1041,8 @@ public class Runtime {
      * **** THIS METHOD WILL BE REMOVED IN A FUTURE ANDROID VERSION ****
      *
      * http://b/26217329
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public void loadLibrary(String libname, ClassLoader classLoader) {
         checkTargetSdkVersionForLoad("java.lang.Runtime#loadLibrary(String, ClassLoader)");
         java.lang.System.logE("java.lang.Runtime#loadLibrary(String, ClassLoader)" +

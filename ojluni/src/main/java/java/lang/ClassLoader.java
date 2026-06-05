@@ -220,15 +220,15 @@ public abstract class ClassLoader {
     }
 
     // Android-removed: Removed the unused field.
+
     /**
      * To avoid unloading individual classes, {@link java.lang.reflect.Proxy}
      * only generates one class for each set of interfaces. This maps sets of
      * interfaces to the proxy class that implements all of them. It is declared
      * here so that these generated classes can be unloaded with their class
      * loader.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public final Map<List<Class<?>>, Class<?>> proxyCache =
             new HashMap<List<Class<?>>, Class<?>>();
 
@@ -483,8 +483,8 @@ public abstract class ClassLoader {
      *         method doesn't allow creation of a new class loader.
      *
      * @since  9
-     * @hide
      */
+    @android.annotation.Hide
     protected ClassLoader(String name, ClassLoader parent) {
         this(checkCreateClassLoader(name), name, parent);
     }
@@ -546,8 +546,8 @@ public abstract class ClassLoader {
      * this class loader is not named.
      *
      * @since 9
-     * @hide
      */
+    @android.annotation.Hide
     public String getName() {
         return name;
     }
@@ -1460,6 +1460,7 @@ public abstract class ClassLoader {
     }
 
     // Android-changed: Remove javadoc related to the module system.
+
     /**
      * Returns a stream whose elements are the URLs of all the resources with
      * the given name. A resource is some data (images, audio, text, etc) that
@@ -1495,8 +1496,8 @@ public abstract class ClassLoader {
      * @throws  NullPointerException If {@code name} is {@code null}
      *
      * @since  9
-     * @hide
      */
+    @android.annotation.Hide
     public Stream<URL> resources(String name) {
         Objects.requireNonNull(name);
         int characteristics = Spliterator.NONNULL | Spliterator.IMMUTABLE;
@@ -1595,8 +1596,8 @@ public abstract class ClassLoader {
      *          otherwise {@code false}.
      *
      * @since   9
-     * @hide
      */
+    @android.annotation.Hide
     public final boolean isRegisteredAsParallelCapable() {
         // Android-changed: It's always true on Android.
         // return ParallelLoaders.isRegistered(this.getClass());
@@ -1809,8 +1810,8 @@ public abstract class ClassLoader {
      *          {@link RuntimePermission}{@code ("getClassLoader")}
      *
      * @since 9
-     * @hide
      */
+    @android.annotation.Hide
     @CallerSensitive
     public static ClassLoader getPlatformClassLoader() {
         // Android-changed: Android has a different platform classloader.
@@ -2207,8 +2208,8 @@ public abstract class ClassLoader {
      * @jvms 5.3 Creation and Loading
      *
      * @since  9
-     * @hide
      */
+    @android.annotation.Hide
     public final Package getDefinedPackage(String name) {
         Objects.requireNonNull(name, "name cannot be null");
 
@@ -2236,8 +2237,8 @@ public abstract class ClassLoader {
      * @jvms 5.3 Creation and Loading
      *
      * @since  9
-     * @hide
      */
+    @android.annotation.Hide
     public final Package[] getDefinedPackages() {
         // Android-changed: Avoid ConcurrentHashNap type of packages.
         // return packages().toArray(Package[]::new);

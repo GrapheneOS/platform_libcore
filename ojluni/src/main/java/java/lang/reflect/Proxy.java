@@ -571,11 +571,11 @@ public class Proxy implements java.io.Serializable {
     }
 
     // BEGIN Android-changed: How proxies are generated.
+
     /**
      * Orders methods by their name, parameters, return type and inheritance relationship.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     private static final Comparator<Method> ORDER_BY_SIGNATURE_AND_SUBTYPE = new Comparator<Method>() {
         @Override public int compare(Method a, Method b) {
             int comparison = Method.ORDER_BY_SIGNATURE.compare(a, b);

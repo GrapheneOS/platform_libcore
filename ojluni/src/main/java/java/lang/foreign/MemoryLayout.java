@@ -25,6 +25,7 @@
 package java.lang.foreign;
 import java.lang.invoke.VarHandle;
 import java.util.Optional;
+
 /**
  * A memory layout describes the contents of a memory segment.
  * <p>
@@ -433,8 +434,8 @@ import java.util.Optional;
  *
  * @sealedGraph
  * @since 22
- * @hide
  */
+@android.annotation.Hide
 public /*sealed*/ interface MemoryLayout
         /*permits SequenceLayout, GroupLayout, PaddingLayout, ValueLayout*/ {
 

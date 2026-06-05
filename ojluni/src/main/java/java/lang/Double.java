@@ -1190,8 +1190,8 @@ public final class Double extends Number
      *
      * @return an {@link Optional} describing the {@linkplain Double} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<Double> describeConstable() {
         return Optional.of(this);
@@ -1204,8 +1204,8 @@ public final class Double extends Number
      * @param lookup ignored
      * @return the {@linkplain Double} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Double resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

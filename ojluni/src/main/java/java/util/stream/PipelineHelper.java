@@ -51,8 +51,8 @@ import java.util.function.IntFunction;
  *
  * @param <P_OUT> type of output elements from the pipeline
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public abstract class PipelineHelper<P_OUT> {
 

@@ -1019,28 +1019,32 @@ public final class Math {
 
     // Android-added: setRandomSeedInternal(long), called after zygote forks.
     // This allows different processes to have different random seeds.
+
     /**
      * Set the seed for the pseudo random generator used by {@link #random()}
      * and {@link #randomIntInternal()}.
-     *
-     * @hide for internal use only.
      */
+    @android.annotation.Hide
     public static void setRandomSeedInternal(long seed) {
         RandomNumberGeneratorHolder.randomNumberGenerator.setSeed(seed);
     }
 
     // Android-added: randomIntInternal() method: like random() but for int.
+
     /**
-     * @hide for internal use only.
+     * for internal use only.
      */
+    @android.annotation.Hide
     public static int randomIntInternal() {
         return RandomNumberGeneratorHolder.randomNumberGenerator.nextInt();
     }
 
     // Android-added: randomLongInternal() method: like random() but for long.
+
     /**
-     * @hide for internal use only.
+     * for internal use only.
      */
+    @android.annotation.Hide
     public static long randomLongInternal() {
         return RandomNumberGeneratorHolder.randomNumberGenerator.nextLong();
     }

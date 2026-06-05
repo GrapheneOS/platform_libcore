@@ -2252,8 +2252,8 @@ public final class Long extends Number
      *
      * @return an {@link Optional} describing the {@linkplain Long} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<Long> describeConstable() {
         return Optional.of(this);
@@ -2266,8 +2266,8 @@ public final class Long extends Number
      * @param lookup ignored
      * @return the {@linkplain Long} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Long resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

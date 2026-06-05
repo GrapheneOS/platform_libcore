@@ -1923,23 +1923,18 @@ public abstract class Provider extends Properties {
     }
 
     // BEGIN Android-added: Provider registration.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public void setRegistered() {
         registered = true;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public void setUnregistered() {
         registered = false;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public boolean isRegistered() {
         return registered;
     }

@@ -1063,9 +1063,11 @@ class ServerSocket implements java.io.Closeable {
     */
 
     // Android-added: getFileDescriptor$(), for testing / internal use.
+
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public FileDescriptor getFileDescriptor$() {
         return impl.getFileDescriptor();
     }

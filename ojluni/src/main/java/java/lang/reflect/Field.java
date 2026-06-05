@@ -941,12 +941,12 @@ class Field extends AccessibleObject implements Member {
     public native Annotation[] getDeclaredAnnotations();
 
     // BEGIN Android-added: Methods for use by Android-specific code.
+
     /**
      * Returns true if value of the field can be set only once. Write-protected fields are assumed
      * to be unmodifiable here.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public boolean isUnmodifiable() {
         if (declaringClass == System.class) {
             String name = getName();
@@ -960,16 +960,16 @@ class Field extends AccessibleObject implements Member {
 
     /**
      * Returns the offset of the field within an instance, or for static fields, the class.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public int getOffset() {
         return offset;
     }
 
     /**
-     * @hide - export for use by {@code java.lang.invoke.*}
+     * - export for use by {@code java.lang.invoke.*}
      */
+    @android.annotation.Hide
     @FastNative
     public native long getArtField();
     // END Android-added: Methods for use by Android-specific code.

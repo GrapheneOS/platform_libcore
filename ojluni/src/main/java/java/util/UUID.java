@@ -229,9 +229,8 @@ public final class UUID implements java.io.Serializable, Comparable<UUID> {
      * validation.
      *
      * This flag is enabled for apps targeting Android 14+.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.UPSIDE_DOWN_CAKE)
     public static final long ENABLE_STRICT_VALIDATION = 263076149L;
@@ -266,8 +265,8 @@ public final class UUID implements java.io.Serializable, Comparable<UUID> {
 
     /**
      * Extracted for testing purposes only.
-     * @hide
      */
+    @android.annotation.Hide
     public static UUID fromStringCurrentJava(String name) {
         if (name.length() == 36) {
             char ch1 = name.charAt(8);
@@ -329,8 +328,8 @@ public final class UUID implements java.io.Serializable, Comparable<UUID> {
 
     /**
      * Extracted for testing purposes only.
-     * @hide
      */
+    @android.annotation.Hide
     public static UUID fromStringJava8(String name) {
         String[] components = name.split("-");
         if (components.length != 5)

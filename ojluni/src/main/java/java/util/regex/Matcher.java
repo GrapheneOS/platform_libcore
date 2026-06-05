@@ -870,14 +870,14 @@ public final class Matcher implements MatchResult {
     }
 
     // BEGIN Android-added: Backward-compatible codes for appendReplacement().
+
     /**
      * Since Android 14, {@link Matcher} becomes stricter for the replacement syntax and
      * group references used by its methods, e.g. {@link #appendReplacement(StringBuffer, String)}.
      *
      * This flag is enabled for apps targeting Android 14+.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.UPSIDE_DOWN_CAKE)
     public static final long DISALLOW_INVALID_GROUP_REFERENCE = 247079863L;
@@ -898,9 +898,8 @@ public final class Matcher implements MatchResult {
      *
      * @param buffer the string builder.
      * @param s the string to append.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public void appendEvaluated(StringBuilder buffer, String s) {
         boolean escape = false;
         boolean dollar = false;
@@ -1052,12 +1051,12 @@ public final class Matcher implements MatchResult {
     }
 
     // Android-changed: Make public for testing.
+
     /**
      * Processes replacement string to replace group references with
      * groups.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public StringBuilder appendExpandedReplacement(
             String replacement, StringBuilder result) {
         int cursor = 0;

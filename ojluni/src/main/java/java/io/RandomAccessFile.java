@@ -242,8 +242,8 @@ public class RandomAccessFile implements DataOutput, DataInput, Closeable {
      * O_CLOEXEC flag of file descriptor.
      *
      * @param setCloExecFlag if true file descriptor will be opened with O_CLOEXE flag set
-     * @hide
      */
+    @android.annotation.Hide
     // Android-changed: added an extra argument to set O_CLOEXEC.
     public RandomAccessFile(File file, String mode, boolean setCloExecFlag)
             throws FileNotFoundException {

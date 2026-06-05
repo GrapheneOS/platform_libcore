@@ -95,9 +95,7 @@ public final class CleanerImpl implements Runnable {
         // softCleanableList = new SoftCleanableRef();
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public CleanerImpl(ReferenceQueue<Object> queue) {
         this.queue = queue;
         this.phantomCleanableList = new PhantomCleanableRef();
@@ -131,12 +129,13 @@ public final class CleanerImpl implements Runnable {
     }
 
     // Android-added: start system cleaner which does not need a thread factory.
+
     /**
      * Starts the Cleaner implementation. Does not need a thread factory as it
      * should be used in the system cleaner only.
      * @param cleaner the cleaner
-     * @hide
      */
+    @android.annotation.Hide
     public void start(Cleaner cleaner) {
         if (getCleanerImpl(cleaner) != this) {
             throw new AssertionError("wrong cleaner");

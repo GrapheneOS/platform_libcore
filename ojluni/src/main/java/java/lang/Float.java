@@ -1310,8 +1310,8 @@ public final class Float extends Number
      *
      * @return an {@link Optional} describing the {@linkplain Float} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<Float> describeConstable() {
         return Optional.of(this);
@@ -1324,8 +1324,8 @@ public final class Float extends Number
      * @param lookup ignored
      * @return the {@linkplain Float} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Float resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

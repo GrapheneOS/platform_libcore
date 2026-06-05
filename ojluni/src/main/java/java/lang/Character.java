@@ -652,8 +652,8 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
      *
      * @return an {@link Optional} describing the {@linkplain Character} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Character>> describeConstable() {
         return Optional.of(DynamicConstantDesc.ofNamed(BSM_EXPLICIT_CAST, DEFAULT_NAME, CD_char, (int) value));

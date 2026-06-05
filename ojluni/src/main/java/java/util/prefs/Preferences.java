@@ -330,7 +330,11 @@ public abstract class Preferences {
     // END Android-changed: Logic for constructing the default Preferences factory.
 
     // BEGIN Android-added: Allow Preferences.factory to be set by tests.
-    /** @hide for testing only. */
+
+    /**
+     * for testing only.
+     */
+    @android.annotation.Hide
     public static PreferencesFactory setPreferencesFactory(PreferencesFactory pf) {
         PreferencesFactory previous = factory;
         factory = pf;

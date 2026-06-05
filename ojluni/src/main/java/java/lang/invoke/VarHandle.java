@@ -2177,13 +2177,14 @@ public abstract class VarHandle {
     }
 
     // BEGIN Android-added: package private constructors.
+
     /**
      * Constructor for VarHandle with no coordinates.
      *
      * @param varType the variable type of variables to be referenced
      * @param isFinal whether the target variables are final (non-modifiable)
-     * @hide
      */
+    @android.annotation.Hide
     VarHandle(Class<?> varType, boolean isFinal) {
         this.varType = Objects.requireNonNull(varType);
         this.coordinateType0 = null;
@@ -2197,8 +2198,8 @@ public abstract class VarHandle {
      * @param varType the variable type of variables to be referenced
      * @param isFinal  whether the target variables are final (non-modifiable)
      * @param coordinateType the coordinate
-     * @hide
      */
+    @android.annotation.Hide
     VarHandle(Class<?> varType, boolean isFinal, Class<?> coordinateType) {
         this.varType = Objects.requireNonNull(varType);
         this.coordinateType0 = Objects.requireNonNull(coordinateType);
@@ -2214,8 +2215,8 @@ public abstract class VarHandle {
      * @param isFinal whether the target variables are final (non-modifiable)
      * @param coordinateType0 the first coordinate
      * @param coordinateType1 the second coordinate
-     * @hide
      */
+    @android.annotation.Hide
     VarHandle(Class<?> varType, Class<?> backingArrayType,  boolean isFinal,
               Class<?> coordinateType0, Class<?> coordinateType1) {
         this.varType = Objects.requireNonNull(varType);
@@ -2240,8 +2241,8 @@ public abstract class VarHandle {
      * @param varType the variable type of variables to be referenced
      * @param coordinateType0 the first coordinate
      * @param coordinateType1 the second coordinate
-     * @hide
      */
+    @android.annotation.Hide
     VarHandle(Class<?> varType,
               Class<?> coordinateType0, Class<?> coordinateType1, boolean isAccessAligned) {
         if (coordinateType0 != MemorySegment.class) {
@@ -2394,13 +2395,14 @@ public abstract class VarHandle {
     // END Android-added: helper state for VarHandle properties.
 
     // BEGIN Android-added: Add VarHandleDesc from OpenJDK 17. http://b/270028670
+
     /**
      * A <a href="{@docRoot}/java.base/java/lang/constant/package-summary.html#nominal">nominal descriptor</a> for a
      * {@link VarHandle} constant.
      *
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     public static final class VarHandleDesc extends DynamicConstantDesc<VarHandle> {
 
         /**

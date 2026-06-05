@@ -2464,9 +2464,8 @@ public abstract class ByteBuffer
     abstract void _put(int i, byte b);                  // package-private
 
     // BEGIN Android-added: isAccessible(), setAccessible(), for use by frameworks (MediaCodec).
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public boolean isAccessible() {
         return true;
     }

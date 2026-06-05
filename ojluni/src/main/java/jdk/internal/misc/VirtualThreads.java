@@ -32,9 +32,8 @@ import jdk.internal.access.SharedSecrets;
 
 /**
  * Defines static methods to support execution in the context of a virtual thread.
- *
- * @hide
  */
+@android.annotation.Hide
 public final class VirtualThreads {
     private static final JavaLangAccess JLA;
     static {

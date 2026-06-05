@@ -69,13 +69,13 @@ import static android.system.OsConstants.*;
  */
 public final class NetworkInterface {
     // Android-added: Anonymized address for apps targeting old API versions. http://b/170188668
+
     /**
      * If this change is enabled, {@link #getHardwareAddress()} returns null when the hardware
      * address is <a href="#access-restrictions">inaccessible</a>. If the change is disabled, the
      * default MAC address (02:00:00:00:00:00) is returned instead.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion=VersionCodes.R)
     public static final long RETURN_NULL_HARDWARE_ADDRESS = 170188668L;

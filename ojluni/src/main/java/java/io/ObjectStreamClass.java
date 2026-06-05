@@ -1976,11 +1976,11 @@ public class ObjectStreamClass implements Serializable {
     }
 
     // BEGIN Android-changed: Fix/log clinit serialization workaround. b/29064453
+
     /**
      * Created for testing as there is no nice way to detect when a message is logged.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public interface DefaultSUIDCompatibilityListener {
         /**
          * Called when a class being serialized/deserialized relies on the default SUID computation
@@ -1995,9 +1995,8 @@ public class ObjectStreamClass implements Serializable {
 
     /**
      * Public and mutable for testing purposes.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static DefaultSUIDCompatibilityListener suidCompatibilityListener =
         (clazz, hash) -> {
             System.logW("Class " + clazz.getCanonicalName() + " relies on its default SUID which"

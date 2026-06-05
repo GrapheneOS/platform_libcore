@@ -94,14 +94,15 @@ public class ZipEntry implements ZipConstants, Cloneable {
      * times theoretically go to 2107 - with compatibility not guaranteed
      * after 2099 - setting this to a time that is before but near 2099
      * should be sufficient.
-     * @hide
      */
+    @android.annotation.Hide
     // Android-changed: Make UPPER_DOSTIME_BOUND public hidden for testing purposes.
     public static final long UPPER_DOSTIME_BOUND =
             128L * 365 * 24 * 60 * 60 * 1000;
 
     // Android-added: New constructor for use by StrictJarFile native code.
-    /** @hide */
+
+    @android.annotation.Hide
     public ZipEntry(String name, String comment, long crc, long compressedSize,
             long size, int compressionMethod, int xdostime, byte[] extra,
             long dataOffset) {

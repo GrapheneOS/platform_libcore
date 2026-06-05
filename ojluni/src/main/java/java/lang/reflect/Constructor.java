@@ -74,9 +74,7 @@ public final class Constructor<T> extends Executable {
         this.serializationClass = serializationClass;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public Constructor<T> serializationCopy(Class<?> ctor, Class<?> cl) {
         return new Constructor<T>(ctor, cl);
     }

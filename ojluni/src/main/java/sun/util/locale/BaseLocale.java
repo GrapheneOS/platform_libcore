@@ -106,12 +106,12 @@ public final class BaseLocale {
     private volatile int hash;
 
     // BEGIN Android-added: flag to control Locale behaviour with legacy locales.
+
     /**
      * On Android V+ when this flag is enabled language codes are no longer
      * converted to their obsolete forms: iw maps to he, ji maps to yi, and in maps to id.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.VANILLA_ICE_CREAM)
     public static final long USE_NEW_ISO_LOCALE_CODES = 291868760L;
@@ -278,20 +278,20 @@ public final class BaseLocale {
     }
 
     // BEGIN Android-added: Add a static method to clear the stale entries in Zygote
+
     /**
      * This method cleans the stale entries in BaseLocale.CACHE.  This would
      * be called in Zygote after GC but before fork, and so to avoid the
      * cleaning of the cache to happen in child processes.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static void cleanCache() {
         Cache.CACHE.cleanStaleEntries();
     }
     // END Android-added: Add a static method to clear the stale entries in Zygote
 
 
-    /** @hide */
+    @android.annotation.Hide
     // VisibleForTesting
     public static final class Key {
         /**
@@ -310,7 +310,7 @@ public final class BaseLocale {
         private final boolean normalized;
         private final int hash;
 
-        /** @hide */
+        @android.annotation.Hide
         // VisibleForTesting
         public Key(String language, String script, String region,
                     String variant, boolean normalize) {
@@ -407,7 +407,7 @@ public final class BaseLocale {
         }
     }
 
-    /** @hide */
+    @android.annotation.Hide
     // VisibleForTesting
     public static class Cache extends LocaleObjectCache<Key, BaseLocale> {
 

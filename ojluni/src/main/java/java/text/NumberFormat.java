@@ -1369,21 +1369,23 @@ public abstract class NumberFormat extends Format  {
         public static final Field EXPONENT_SIGN = new Field("exponent sign");
 
         // Android-changed: Hide PREFIX field not supported by ICU.
+
         /**
          * Constant identifying the prefix field.
          *
          * @since 12
-         * @hide
          */
+        @android.annotation.Hide
         public static final Field PREFIX = new Field("prefix");
 
         // Android-changed: Hide SUFFIX field not supported by ICU.
+
         /**
          * Constant identifying the suffix field.
          *
          * @since 12
-         * @hide
          */
+        @android.annotation.Hide
         public static final Field SUFFIX = new Field("suffix");
     }
 

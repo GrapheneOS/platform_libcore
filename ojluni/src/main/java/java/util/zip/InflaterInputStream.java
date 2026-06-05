@@ -85,6 +85,7 @@ public class InflaterInputStream extends FilterInputStream {
     }
 
     // Android-added: constructor which explicitly sets whether Inflater is owned by this stream.
+
     /**
      * Creates a new input stream with the specified decompressor and
      * buffer size.
@@ -94,8 +95,8 @@ public class InflaterInputStream extends FilterInputStream {
      * @param ownsInflater whether this {@code InflaterInputStream} controls its inflater
      *                     lifetime and should call {@link Inflater#end} when it is closed.
      * @throws    IllegalArgumentException if {@code size <= 0}
-     * @hide
      */
+    @android.annotation.Hide
     InflaterInputStream(InputStream in, Inflater inf, int size, boolean ownsInflater) {
         super(in);
         if (in == null || inf == null) {

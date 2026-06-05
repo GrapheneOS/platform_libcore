@@ -49,8 +49,8 @@ import java.nio.file.Path;
  * @see java.nio.channels.SocketChannel
  * @see java.nio.channels.ServerSocketChannel
  * @since 16
- * @hide
  */
+@android.annotation.Hide
 public final class UnixDomainSocketAddress extends SocketAddress {
     @java.io.Serial
     static final long serialVersionUID = 92902496589351288L;

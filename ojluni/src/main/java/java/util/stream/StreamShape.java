@@ -45,8 +45,8 @@ package java.util.stream;
  * primitive type.
  *
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public enum StreamShape {
     /**

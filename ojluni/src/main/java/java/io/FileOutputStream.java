@@ -313,12 +313,12 @@ public class FileOutputStream extends OutputStream
 
     // Android-added: Internal/hidden constructor for specifying FileDescriptor ownership.
     // Android-removed: SecurityManager calls.
+
     /**
      * Internal constructor for {@code FileOutputStream} objects where the file descriptor
      * is owned by this tream.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public FileOutputStream(FileDescriptor fdObj, boolean isFdOwner) {
         if (fdObj == null) {
             // Android-changed: Improved NullPointerException message.

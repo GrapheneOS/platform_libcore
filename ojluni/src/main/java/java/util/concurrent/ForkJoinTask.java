@@ -1309,8 +1309,8 @@ public abstract class ForkJoinTask<V> implements Future<V>, Serializable {
      *
      * @return a task, or {@code null} if none are available
      * @since 9
-     * @hide API from OpenJDK 9, not yet exposed on Android.
      */
+    @android.annotation.Hide
     protected static ForkJoinTask<?> pollSubmission() {
         Thread t;
         return (((t = Thread.currentThread()) instanceof ForkJoinWorkerThread) ?

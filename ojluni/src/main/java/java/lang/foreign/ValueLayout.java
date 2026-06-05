@@ -54,8 +54,8 @@ import java.nio.ByteOrder;
  *
  * @sealedGraph
  * @since 22
- * @hide
  */
+@android.annotation.Hide
 // Android-changed : Resolving Metalava error which does not support nested sealed interfaces
 public /*sealed*/ interface ValueLayout extends MemoryLayout
         /*permits ValueLayout.OfBoolean, ValueLayout.OfByte, ValueLayout.OfChar,

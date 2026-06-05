@@ -369,8 +369,8 @@ public final class Boolean implements java.io.Serializable,
      *
      * @return an {@link Optional} describing the {@linkplain Boolean} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Boolean>> describeConstable() {
         return Optional.of(value ? ConstantDescs.TRUE : ConstantDescs.FALSE);

@@ -105,7 +105,11 @@ public abstract class SocketFactory
     }
 
     // Android-added: Added method for testing default socket factory.
-    /** @hide Visible for testing only */
+
+    /**
+     * Visible for testing only
+     */
+    @android.annotation.Hide
     public static void setDefault(SocketFactory factory) {
         synchronized (SocketFactory.class) {
             theFactory = factory;

@@ -300,10 +300,11 @@ class DatagramPacket {
     }
 
     // BEGIN Android-changed
+
     /**
      * Sets 'length' without changing 'userSuppliedLength', after receiving a packet.
-     * @hide for IoBridge
      */
+    @android.annotation.Hide
     public void setReceivedLength(int length) {
         this.length = length;
     }

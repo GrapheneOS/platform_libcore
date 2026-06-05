@@ -54,7 +54,8 @@ public class ConnectException extends SocketException {
     public ConnectException() {}
 
     // Android-added: Constructor called by IoBridge
-    /** @hide */
+
+    @android.annotation.Hide
     public ConnectException(String msg, Throwable cause) {
         super(msg, cause);
     }

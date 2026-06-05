@@ -1766,12 +1766,13 @@ public final class ServiceLoader<S>
 
     // BEGIN Android-added: loadFromSystemProperty(), for internal use.
     // Instantiates a class from a system property (used elsewhere in libcore).
+
     /**
      * Internal API to support built-in SPIs that check a system property first.
      * Returns an instance specified by a property with the class' binary name, or null if
      * no such property is set.
-     * @hide
      */
+    @android.annotation.Hide
     public static <S> S loadFromSystemProperty(final Class<S> service) {
         try {
             final String className = System.getProperty(service.getName());

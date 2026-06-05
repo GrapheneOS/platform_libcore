@@ -474,6 +474,7 @@ public abstract class TimeZone implements Serializable, Cloneable {
     }
 
     // BEGIN Android-added: utility method to format an offset as a GMT offset string.
+
     /**
      * Returns a string representation of an offset from UTC.
      *
@@ -483,9 +484,8 @@ public abstract class TimeZone implements Serializable, Cloneable {
      * @param includeMinuteSeparator true to include the separator between hours and minutes, false
      *     to exclude.
      * @param offsetMillis the offset from UTC
-     *
-     * @hide used internally by SimpleDateFormat
      */
+    @android.annotation.Hide
     public static String createGmtOffsetString(boolean includeGmt,
             boolean includeMinuteSeparator, int offsetMillis) {
         int offsetMinutes = offsetMillis / 60000;
@@ -778,12 +778,12 @@ public abstract class TimeZone implements Serializable, Cloneable {
     }
 
     // Made public and hidden to be accessible from java.time package.
+
     /**
      * Returns the reference to the default TimeZone object. This
      * method doesn't create a clone.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static synchronized TimeZone getDefaultRef() {
         if (defaultTimeZone == null) {
             Supplier<String> tzGetter = RuntimeHooks.getTimeZoneIdSupplier();

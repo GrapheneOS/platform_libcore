@@ -427,9 +427,8 @@ public abstract class MethodHandle {
     /**
      * Internal marker interface which distinguishes (to the Java compiler)
      * those methods which are <a href="MethodHandle.html#sigpoly">signature polymorphic</a>.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @java.lang.annotation.Target({java.lang.annotation.ElementType.METHOD})
     @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
     // Android-changed: Made public @hide as otherwise it breaks the stubs generation.
@@ -473,27 +472,40 @@ public abstract class MethodHandle {
      * before (optionally) delegating to another method handle.
      */
 
-    /** @hide */ public static final int INVOKE_VIRTUAL = 0;
-    /** @hide */ public static final int INVOKE_SUPER = 1;
-    /** @hide */ public static final int INVOKE_DIRECT = 2;
-    /** @hide */ public static final int INVOKE_STATIC = 3;
-    /** @hide */ public static final int INVOKE_INTERFACE = 4;
-    /** @hide */ public static final int INVOKE_TRANSFORM = 5;
-    /** @hide */ public static final int INVOKE_VAR_HANDLE = 6;
-    /** @hide */ public static final int INVOKE_VAR_HANDLE_EXACT = 7;
-    /** @hide */ public static final int IGET = 8;
-    /** @hide */ public static final int IPUT = 9;
-    /** @hide */ public static final int SGET = 10;
-    /** @hide */ public static final int SPUT = 11;
+    @android.annotation.Hide public static final int INVOKE_VIRTUAL = 0;
+
+    @android.annotation.Hide public static final int INVOKE_SUPER = 1;
+
+    @android.annotation.Hide public static final int INVOKE_DIRECT = 2;
+
+    @android.annotation.Hide public static final int INVOKE_STATIC = 3;
+
+    @android.annotation.Hide public static final int INVOKE_INTERFACE = 4;
+
+    @android.annotation.Hide public static final int INVOKE_TRANSFORM = 5;
+
+    @android.annotation.Hide public static final int INVOKE_VAR_HANDLE = 6;
+
+    @android.annotation.Hide public static final int INVOKE_VAR_HANDLE_EXACT = 7;
+
+    @android.annotation.Hide public static final int IGET = 8;
+
+    @android.annotation.Hide public static final int IPUT = 9;
+
+    @android.annotation.Hide public static final int SGET = 10;
+
+    @android.annotation.Hide public static final int SPUT = 11;
 
     // The kind of this method handle (used by the runtime). This is one of the INVOKE_*
     // constants or SGET/SPUT, IGET/IPUT.
-    /** @hide */ protected final int handleKind;
+
+    @android.annotation.Hide protected final int handleKind;
 
     // The ArtMethod* or ArtField* associated with this method handle (used by the runtime).
-    /** @hide */ protected final long artFieldOrMethod;
 
-    /** @hide */
+    @android.annotation.Hide protected final long artFieldOrMethod;
+
+    @android.annotation.Hide
     protected MethodHandle(long artFieldOrMethod, int handleKind, MethodType type) {
         this.artFieldOrMethod = artFieldOrMethod;
         this.handleKind = handleKind;
@@ -1564,7 +1576,8 @@ assertEquals("[three, thee, tee]", asListFix.invoke((Object)argv).toString());
     // END Android-removed: Debugging support unused on Android.
 
     // BEGIN Android-added: Android specific implementation.
-    /** @hide */
+
+    @android.annotation.Hide
     public int getHandleKind() {
         if (handleKind == INVOKE_VAR_HANDLE_EXACT || handleKind == INVOKE_VAR_HANDLE) {
             // No need to expose Android implementation detail, avoids larger
@@ -1574,7 +1587,7 @@ assertEquals("[three, thee, tee]", asListFix.invoke((Object)argv).toString());
         return handleKind;
     }
 
-    /** @hide */
+    @android.annotation.Hide
     protected void transform(EmulatedStackFrame arguments) throws Throwable {
         throw new AssertionError("MethodHandle.transform should never be called.");
     }
@@ -1583,16 +1596,15 @@ assertEquals("[three, thee, tee]", asListFix.invoke((Object)argv).toString());
      * Entry back into the runtime to dispatch a MethodHandle with a specific EmulatedStackFrame
      * containing the arguments to provide.
      * @param arguments the stack frame holding arguments for the invocation.
-     * @hide
      */
+    @android.annotation.Hide
     /* package-private */ native void invokeExactWithFrame(EmulatedStackFrame arguments)
             throws Throwable;
 
     /**
      * Creates a copy of this method handle, copying all relevant data.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     protected MethodHandle duplicate() {
         try {
             return (MethodHandle) this.clone();

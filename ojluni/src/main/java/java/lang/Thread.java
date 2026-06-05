@@ -352,9 +352,8 @@ public class Thread implements Runnable {
      * Starts a virtual thread. Compared to {@linkplain #startVirtualThread(Runnable)}, it returns
      * the carrier thread. This is useful for internal testing and verifying the states of a
      * carrier thread.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static Thread startVirtual(Runnable task) {
         Objects.requireNonNull(task);
         VirtualThreadContext vContext = new VirtualThreadContext(task, nextThreadID());
@@ -366,8 +365,8 @@ public class Thread implements Runnable {
      * Start a new carrier thread if the virtual thread is pinned.
      *
      * @throws IllegalStateException if the virtual thread isn't parked.
-     * @hide
      */
+    @android.annotation.Hide
     public static Thread unparkVirtual(VirtualThreadContext context) {
         if (!context.isParked()) {
             throw new IllegalStateException("This virtual thread isn't parked.");
@@ -388,9 +387,7 @@ public class Thread implements Runnable {
         return carrier;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public static void parkVirtual() {
         // The bytecode generated for this method may keep a reference to the carrier
         // java.lang.Thread object for the lifetime of this method. To avoid this, we invoke
@@ -412,25 +409,23 @@ public class Thread implements Runnable {
     /**
      *
      * Annotated with @NeverInline to avoid the reference to carrier java.lang.thread object.
-     * @hide
      */
+    @android.annotation.Hide
     @NeverInline
     public static VirtualThreadContext getCurrentVirtualThreadContext() {
         Thread t = Thread.currentThread();
         return t.getVirtualThreadContext();
     }
 
-    /** @hide */
+    @android.annotation.Hide
     @FastNative
     public static native int acquireThinLockId();
 
-    /** @hide */
+    @android.annotation.Hide
     @FastNative
     public static native void releaseThinLockId(int id);
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public VirtualThreadContext getVirtualThreadContext() {
         if (!(target instanceof VirtualThreadContext context)) {
             throw new IllegalThreadStateException(
@@ -444,7 +439,8 @@ public class Thread implements Runnable {
     /* Set the blocker field; invoked via jdk.internal.access.SharedSecrets
      * from java.nio code
      */
-    /** @hide */
+
+    @android.annotation.Hide
     public void blockedOn(Interruptible b) {
         synchronized (blockerLock) {
             blocker = b;
@@ -473,16 +469,16 @@ public class Thread implements Runnable {
 
     /**
      * Returns the current continuation.
-     * @hide
      */
+    @android.annotation.Hide
     public Continuation getContinuation() {
         return cont;
     }
 
     /**
      * Sets the current continuation.
-     * @hide
      */
+    @android.annotation.Hide
     public void setContinuation(Continuation cont) {
         this.cont = cont;
     }
@@ -490,8 +486,8 @@ public class Thread implements Runnable {
     /**
      * Returns the Thread object for the current platform thread. If the
      * current thread is a virtual thread then this method returns the carrier.
-     * @hide
      */
+    @android.annotation.Hide
     @IntrinsicCandidate
     @FastNative
     static native Thread currentCarrierThread();
@@ -1113,7 +1109,8 @@ public class Thread implements Runnable {
     }
 
     // BEGIN Android-added: Private constructor - used by the runtime.
-    /** @hide */
+
+    @android.annotation.Hide
     Thread(ThreadGroup group, String name, int priority, boolean daemon) {
         this.group = group;
         this.group.addUnstarted();
@@ -1445,6 +1442,7 @@ public class Thread implements Runnable {
     }
 
     // Android-added: Thread.start() is overridden in ThreadPoolExecutor. http://b/418924588
+
     /**
      * {@link Thread#start()} is no longer invoked for threads used by
      * {@link java.util.concurrent.ThreadPoolExecutor} and
@@ -1453,9 +1451,8 @@ public class Thread implements Runnable {
      * Don't override {@link Thread#start()} in this case when the app targets SDK level
      * corresponding to 26Q2, or the overridden method won't be invoked by the
      * runtime.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.CINNAMON_BUN)
     public static final long OVERRIDDEN_THREAD_START_METHOD = 418924588L;
@@ -1989,9 +1986,8 @@ public class Thread implements Runnable {
      * value is outside that range. Such a value may be outside the ThreadGroup limit.
      *
      * @return  Linux errno, 0 on success or if thread has not yet been started.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public final int setPosixNicenessInternal(int newNiceness) {
         synchronized(this) {
             this.niceness = newNiceness;
@@ -2038,9 +2034,8 @@ public class Thread implements Runnable {
     /**
      * Android-added: Access to cached niceness value.
      * Returns this thread's cached niceness value.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public final int getPosixNicenessInternal() {
       return niceness;
     }
@@ -3365,9 +3360,8 @@ public class Thread implements Runnable {
     /**
      * Dispatch an uncaught exception to the handler. This method is
      * intended to be called only by the runtime and by tests.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     // Android-changed: Make dispatchUncaughtException() public, for use by tests.
     public final void dispatchUncaughtException(Throwable e) {
         // BEGIN Android-added: uncaughtExceptionPreHandler for use by platform.
@@ -3385,6 +3379,7 @@ public class Thread implements Runnable {
     }
 
     // BEGIN Android-added: The concept of "system-daemon" threads. See java.lang.Daemons.
+
     /**
      * Marks this thread as either a special runtime-managed ("system daemon")
      * thread or a normal (i.e. app code created) daemon thread.)
@@ -3409,9 +3404,8 @@ public class Thread implements Runnable {
      * @throws  SecurityException
      *          if {@link #checkAccess} determines that the current
      *          thread cannot modify this thread
-     *
-     * @hide For use by Daemons.java only.
      */
+    @android.annotation.Hide
     final void setSystemDaemon(boolean on) {
         checkAccess();
         if (isAlive() || !isDaemon()) {
@@ -3530,16 +3524,16 @@ public class Thread implements Runnable {
 
     /**
      * A somewhat inefficient way to map Linux niceness to Java priority. We cache the results here.
-     * @hide
      */
+    @android.annotation.Hide
     // VisibleForTesting
     @CriticalNative
     public static native int priorityForNiceness(int niceness);
 
     /**
      * A more efficient way to map Java priority to Posix niceness.
-     * @hide
      */
+    @android.annotation.Hide
     // VisibleForTesting
     @CriticalNative
     public static native int nicenessForPriority(int priority);

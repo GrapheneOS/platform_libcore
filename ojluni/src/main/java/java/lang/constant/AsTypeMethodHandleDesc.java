@@ -36,8 +36,8 @@ import static java.util.Objects.requireNonNull;
  * A <a href="package-summary.html#nominal">nominal descriptor</a> for a
  * {@link MethodHandle} constant that performs a {@link MethodHandle#asType(MethodType)}
  * adaptation on another {@link MethodHandle}.
- * @hide
  */
+@android.annotation.Hide
 final class AsTypeMethodHandleDesc extends DynamicConstantDesc<MethodHandle>
         implements MethodHandleDesc {
 

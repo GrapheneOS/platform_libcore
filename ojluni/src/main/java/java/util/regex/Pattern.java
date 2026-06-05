@@ -1315,8 +1315,8 @@ public final class Pattern
      *      RegEx's meta characters ".$|()[{^?*+\\", or
      *   (2)two-char String and the first char is the backslash and
      *      the second is one of regEx's meta characters ".$|()[{^?*+\\".
-     * @hide
      */
+    @android.annotation.Hide
     public static String[] fastSplit(String re, String input, int limit) {
         // Can we do it cheaply?
         int len = re.length();
@@ -5918,15 +5918,15 @@ NEXT:       while (i <= last) {
     }
 
     //  Android-added: Backward-compatible flag for splitAsStream() API.
+
     /**
      * Since Android 14, {@link Pattern#splitAsStream(CharSequence)} return a stream of a single
      * empty String as described in the API documentation. Previously, given an empty string input,
      * the method returns an empty stream.
      *
      * This flag is enabled for apps targeting Android 14+.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.UPSIDE_DOWN_CAKE)
     public static final long SPLIT_AS_STREAM_RETURNS_SINGLE_EMPTY_STRING = 288845345L;

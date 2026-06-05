@@ -66,9 +66,8 @@ import dalvik.system.VirtualThreadContext;
 /**
  * A thread that is scheduled by the Java virtual machine rather than the operating
  * system.
- *
- * @hide
  */
+@android.annotation.Hide
 public final class VirtualThread extends BaseVirtualThread {
     private static final Unsafe U = Unsafe.getUnsafe();
     private static final ContinuationScope VTHREAD_SCOPE = new ContinuationScope("VirtualThreads");

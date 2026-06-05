@@ -526,9 +526,11 @@ class InetAddress implements java.io.Serializable {
     }
 
     // BEGIN Android-added: isReachableByICMP(timeout).
+
     /**
-     * @hide For testing only
+     * For testing only
      */
+    @android.annotation.Hide
     public boolean isReachableByICMP(int timeout) throws IOException {
         return ((Inet6AddressImpl) impl).icmpEcho(this, timeout, null, 0);
     }

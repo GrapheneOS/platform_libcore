@@ -142,10 +142,11 @@ public class Modifier {
     }
 
     // Android-added: isConstructor(int) to support DEX-defined modifier flag.
+
     /**
      * Returns true if the given modifiers contain {@link Modifier#CONSTRUCTOR}.
-     * @hide
      */
+    @android.annotation.Hide
     public static boolean isConstructor(int modifiers) {
         return ((modifiers & Modifier.CONSTRUCTOR) != 0);
     }
@@ -346,9 +347,8 @@ public class Modifier {
     static final int BRIDGE    = 0x00000040;
     static final int VARARGS   = 0x00000080;
     // Android-changed: SYNTHETIC made public for use in tests.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static final int SYNTHETIC = 0x00001000;
     static final int ANNOTATION  = 0x00002000;
     static final int ENUM      = 0x00004000;
@@ -372,30 +372,31 @@ public class Modifier {
     // value that can potentially change over time.
 
     // Android-added: CONSTRUCTOR to support DEX-defined modifier flag.
+
     /**
      * Dex addition to mark instance constructors and static class
      * initializer methods.
-     * @hide
      */
+    @android.annotation.Hide
     public static final int CONSTRUCTOR = 0x10000;
 
     // Android-added: DEFAULT to support DEX-defined modifier flag.
+
     /**
      * Default methods are marked with a synthetic access flag
      * to speed up class loading and invocation target lookup.
      * Implies INTERFACE, not-ABSTRACT, and not-STATIC.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static final int DEFAULT = 0x00400000;
 
     // Android-added: INTRINSIC to support DEX-defined modifier flag.
+
     /**
      * Intrinsic methods are marked with a synthetic access flag
      * to mark that they are an intrinsic.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static final int INTRINSIC = 0x80000000;
 
     /**

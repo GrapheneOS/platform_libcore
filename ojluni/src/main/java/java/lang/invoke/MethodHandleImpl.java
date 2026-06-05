@@ -33,12 +33,12 @@ import java.util.List;
 // The whole class was implemented from scratch for the Android runtime based
 // on the specification of the MethodHandle class.
 // The code does not originate from upstream OpenJDK.
+
 /**
  * A method handle that's directly associated with an ArtField or an ArtMethod and
  * specifies no additional transformations.
- *
- * @hide
  */
+@android.annotation.Hide
 public class MethodHandleImpl extends MethodHandle implements Cloneable {
     // TODO(b/297147201): create separate AccessorMethodHandle class and move target and field
     // into it.

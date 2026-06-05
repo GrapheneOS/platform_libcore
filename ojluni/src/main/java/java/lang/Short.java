@@ -226,8 +226,8 @@ public final class Short extends Number implements Comparable<Short>, Constable 
      *
      * @return an {@link Optional} describing the {@linkplain Short} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Short>> describeConstable() {
         return Optional.of(DynamicConstantDesc.ofNamed(BSM_EXPLICIT_CAST, DEFAULT_NAME, CD_short, intValue()));

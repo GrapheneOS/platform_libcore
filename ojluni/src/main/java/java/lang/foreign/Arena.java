@@ -211,8 +211,8 @@ import java.util.function.Consumer;
  * @see MemorySegment
  *
  * @since 22
- * @hide
  */
+@android.annotation.Hide
 // Android-changed : SegmentAllocator not implemented yet
 public interface Arena extends /*SegmentAllocator,*/ AutoCloseable {
 

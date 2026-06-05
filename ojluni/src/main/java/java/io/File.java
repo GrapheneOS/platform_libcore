@@ -617,12 +617,12 @@ public class File
     }
 
     // Android-added: Remove parent directory /.. at the rootfs. http://b/312399441
+
     /**
      * Canonicalize the parent directory of the root directory when app targets SDK level 35
      * (Android 15) or higher. "/.." can be canonicalized into "/" according to POSIX.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.VANILLA_ICE_CREAM)
     public static final long CANONICALIZE_PARENT_OF_ROOT_DIR = 312399441L;

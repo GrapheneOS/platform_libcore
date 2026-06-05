@@ -55,9 +55,8 @@ public final class ValueLayouts {
 
     // Android-added : changed to public so we can pass it to MemorySegmentVarHandle
     // but not exposed as an API
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public abstract static sealed class AbstractValueLayout<V extends AbstractValueLayout<V> & ValueLayout> extends AbstractLayout<V> {
 
         static final int ADDRESS_SIZE_BYTES = Unsafe.ADDRESS_SIZE;

@@ -779,9 +779,8 @@ public final class Arrays {
      * algorithm will not further partition the sorting task. Using
      * smaller sizes typically results in memory contention across
      * tasks that makes parallel speedups unlikely.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     // Android-changed: Make MIN_ARRAY_SORT_GRAN public and @hide (used by harmony
     // ArraysTest).
     public static final int MIN_ARRAY_SORT_GRAN = 1 << 13;
@@ -4976,8 +4975,8 @@ public final class Arrays {
      * <pre>{@code
      * String[] elements = Arrays.asList("two", "one").toArray(new String[0]);
      * }</pre>
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.VANILLA_ICE_CREAM)
     public static final long DO_NOT_CLONE_IN_ARRAYS_AS_LIST = 202956589L;

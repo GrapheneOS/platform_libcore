@@ -807,11 +807,11 @@ public abstract class Buffer {
 
 
     // Android-added: getElementSizeShift() method for testing.
+
     /**
      * For testing only. This field is accessed directly via JNI from frameworks code.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public int getElementSizeShift() {
         return _elementSizeShift;
     }

@@ -61,9 +61,8 @@ public final class Method extends Executable  {
 
     /**
      * Orders methods by their name, parameters and return type.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static final Comparator<Method> ORDER_BY_SIGNATURE = new Comparator<Method>() {
         @Override public int compare(Method a, Method b) {
             if (a == b) {
@@ -513,13 +512,13 @@ public final class Method extends Executable  {
     }
 
     // Android-added: equalNameAndParameters(Method) for Proxy support.
+
     /**
      * Returns true if this and {@code method} have the same name and the same
      * parameters in the same order. Such methods can share implementation if
      * one method's return types is assignable to the other.
-     *
-     * @hide needed by Proxy
      */
+    @android.annotation.Hide
     boolean equalNameAndParameters(Method m) {
         return equalNameAndParametersInternal(m);
     }

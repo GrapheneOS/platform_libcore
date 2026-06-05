@@ -958,9 +958,8 @@ public final class Class<T> implements java.io.Serializable,
      *
      * @return {@code true} if and if this class or its parents override
      *         finalize;
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public boolean isFinalizable() {
         return (getModifiers() & FINALIZABLE) != 0;
     }
@@ -2661,8 +2660,8 @@ public final class Class<T> implements java.io.Serializable,
      * resolution checks first. If no fields exist, the list is not modified.
      *
      * @param publicOnly Whether to return only public fields.
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native Field[] getDeclaredFieldsUnchecked(boolean publicOnly);
 
@@ -2740,8 +2739,8 @@ public final class Class<T> implements java.io.Serializable,
      * resolution checks first. If no methods exist, the list is not modified.
      *
      * @param publicOnly Whether to return only public methods.
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native Method[] getDeclaredMethodsUnchecked(boolean publicOnly);
 
@@ -2962,9 +2961,8 @@ public final class Class<T> implements java.io.Serializable,
      * This function does not perform access checks and its semantics don't match any dex byte code
      * instruction or public reflection API. This is used by {@code MethodHandles.findVirtual}
      * which will perform access checks on the returned method.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public Method getInstanceMethod(String name, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException {
         for (Class<?> c = this; c != null; c = c.getSuperclass()) {
@@ -3938,9 +3936,8 @@ public final class Class<T> implements java.io.Serializable,
 
     /**
      * Used by {@link libcore.reflect.RecordComponents}
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native <T2> T2[] getRecordAnnotationElement(String elementName, Class<T2[]> arrayClass);
     // END Android-changed: Re-implement getRecordComponents0() on ART.
@@ -4099,13 +4096,14 @@ public final class Class<T> implements java.io.Serializable,
     }
 
     // Android-changed: Made public/hidden instead of using sun.misc.SharedSecrets.
+
     /**
      * Returns the elements of this enum class or null if this
      * Class object does not represent an enum class;
      * identical to getEnumConstants except that the result is
      * uncloned, cached, and shared by all callers.
-     * @hide
      */
+    @android.annotation.Hide
     public T[] getEnumConstantsShared() {
         if (!isEnum()) return null;
         return (T[]) Enum.getSharedConstants((Class) this);
@@ -4541,16 +4539,13 @@ public final class Class<T> implements java.io.Serializable,
 
     /**
      * Is this a runtime created proxy class?
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public boolean isProxy() {
         return (accessFlags & 0x00040000) != 0;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public int getAccessFlags() {
         return accessFlags;
     }
@@ -4896,8 +4891,8 @@ public final class Class<T> implements java.io.Serializable,
      * @return An {@link Optional} containing the resulting nominal descriptor,
      * or an empty {@link Optional} if one cannot be constructed.
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<ClassDesc> describeConstable() {
         Class<?> c = isArray() ? elementType() : this;
@@ -4912,8 +4907,8 @@ public final class Class<T> implements java.io.Serializable,
      *
      * @since 15
      * @see MethodHandles.Lookup#defineHiddenClass
-     * @hide
      */
+    @android.annotation.Hide
     @IntrinsicCandidate
     // Android-changed: Android doesn't support hidden classes yet.
     // public native boolean isHidden();

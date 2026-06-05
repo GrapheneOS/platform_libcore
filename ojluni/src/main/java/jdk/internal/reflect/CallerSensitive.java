@@ -29,15 +29,15 @@ import java.lang.annotation.*;
 import static java.lang.annotation.ElementType.*;
 
 // Android-added: @hide; CallerSensitive is used in source but not part of the public API
+
 /**
  * A method annotated @CallerSensitive is sensitive to its calling class,
  * via {@link jdk.internal.reflect.Reflection#getCallerClass Reflection.getCallerClass},
  * or via some equivalent.
  *
  * @author John R. Rose
- *
- * @hide
  */
+@android.annotation.Hide
 @Retention(RetentionPolicy.RUNTIME)
 @Target({METHOD})
 public @interface CallerSensitive {

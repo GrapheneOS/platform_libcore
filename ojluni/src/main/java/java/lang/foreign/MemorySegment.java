@@ -495,8 +495,8 @@ import jdk.internal.foreign.SegmentFactories;
  * <a href="{@docRoot}/java.base/java/lang/doc-files/ValueBased.html">value-based</a>.
  *
  * @since 22
- * @hide
  */
+@android.annotation.Hide
 public sealed interface MemorySegment permits AbstractMemorySegmentImpl {
 
     /**

@@ -35,6 +35,7 @@ import java.security.PrivilegedActionException;
 import sun.util.logging.PlatformLogger;
 
 // Android-changed: @hide.
+
 /**
  * Preferences implementation for Unix.  Preferences are stored in the file
  * system, with one directory per preferences node.  All of the preferences
@@ -48,9 +49,8 @@ import sun.util.logging.PlatformLogger;
  * @author  Josh Bloch
  * @see     Preferences
  * @since   1.4
- *
- * @hide
  */
+@android.annotation.Hide
 public class FileSystemPreferences extends AbstractPreferences {
     /**
      * Returns logger for error messages. Backing store exceptions are logged at
@@ -468,7 +468,10 @@ public class FileSystemPreferences extends AbstractPreferences {
         tmpFile   = new File(dir, "prefs.tmp");
     }
 
-    /** @hide for unit testing only */
+    /**
+     * for unit testing only
+     */
+    @android.annotation.Hide
     // Android-added constructor for testing.
     public FileSystemPreferences(String path, File lockFile, boolean isUserNode) {
         super(null, "");

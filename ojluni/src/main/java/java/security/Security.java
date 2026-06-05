@@ -1065,15 +1065,13 @@ public final class Security {
     }
 
     // BEGIN Android-added: Methods for version handling.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static void increaseVersion() {
         version.incrementAndGet();
     }
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static int getVersion() {
         return version.get();
     }

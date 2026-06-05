@@ -66,9 +66,8 @@ public final class RecordComponent implements AnnotatedElement {
     // private RecordComponent() {}
 
     // Android-added: Constructor used by libcore.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public RecordComponent(Class<?> clazz, String name, Class<?> type, RecordComponents parent,
             int selfIndex) {
         this.clazz = clazz;

@@ -2886,8 +2886,8 @@ public final class Formatter implements Closeable, Flushable {
      * Prior to Android 15 (V), validations of argument index, flags, width, and precision
      * were lax - it was allowed to use 0 and Integer.MAX_VALUE + 1 as argument index.
      * <p> Now it will throw exception, as documentation says. Flag is enabled on Android 15+.
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.VANILLA_ICE_CREAM)
     public static final long ENABLE_STRICT_FORMATTER_VALIDATION = 270674727L;
