@@ -51,8 +51,8 @@ import java.util.function.Supplier;
  * @param <E_IN> type of elements in the upstream source
  *
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public abstract class DoublePipeline<E_IN>
         extends AbstractPipeline<E_IN, Double, DoubleStream>
@@ -598,8 +598,8 @@ public abstract class DoublePipeline<E_IN>
      * Source stage of a DoubleStream
      *
      * @param <E_IN> type of elements in the upstream source
-     * @hide Made public for CTS tests only (OpenJDK 8 streams tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public static class Head<E_IN> extends DoublePipeline<E_IN> {
         /**
@@ -672,8 +672,8 @@ public abstract class DoublePipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatelessOp<E_IN> extends DoublePipeline<E_IN> {
         /**
@@ -704,8 +704,8 @@ public abstract class DoublePipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatefulOp<E_IN> extends DoublePipeline<E_IN> {
         /**

@@ -211,10 +211,11 @@ public final class Cleaner {
 
     // Android-added: objects registered in the system cleaner are cleaned
     // by the finalizer daemon thread, not in a InnocuousThread.
+
     /**
      * Returns a new {@code Cleaner} associated with the finalizer thread.
-     * @hide
      */
+    @android.annotation.Hide
     public static Cleaner createSystemCleaner() {
         Cleaner cleaner = new Cleaner(FinalizerReference.queue);
         cleaner.impl.start(cleaner);

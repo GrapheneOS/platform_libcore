@@ -48,13 +48,11 @@ import static java.lang.constant.ConstantDescs.DEFAULT_NAME;
  * {@code short}, as well as other constants and methods useful when
  * dealing with a {@code short}.
  *
- * <!-- Android-removed: paragraph on ValueBased
  * <p>This is a <a href="{@docRoot}/java.base/java/lang/doc-files/ValueBased.html">value-based</a>
  * class; programmers should treat instances that are
  * {@linkplain #equals(Object) equal} as interchangeable and should not
  * use instances for synchronization, or unpredictable behavior may
  * occur. For example, in a future release, synchronization may fail.
- * -->
  *
  * @author  Nakul Saraiya
  * @author  Joseph D. Darcy
@@ -228,8 +226,8 @@ public final class Short extends Number implements Comparable<Short>, Constable 
      *
      * @return an {@link Optional} describing the {@linkplain Short} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Short>> describeConstable() {
         return Optional.of(DynamicConstantDesc.ofNamed(BSM_EXPLICIT_CAST, DEFAULT_NAME, CD_short, intValue()));

@@ -18,6 +18,7 @@ package libcore.io;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int32Ref;
@@ -56,737 +57,465 @@ import java.nio.ByteBuffer;
  * operations (exec*, getpid), filesystem operations (mkdir, unlink, chmod, chown) and others.
  *
  * @see Linux
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public interface Os {
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor accept(FileDescriptor fd, SocketAddress peerAddress) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public boolean access(String path, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress[] android_getaddrinfo(String node, StructAddrinfo hints, int netId) throws GaiException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void bind(FileDescriptor fd, InetAddress address, int port) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void bind(FileDescriptor fd, SocketAddress address) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructCapUserData[] capget(StructCapUserHeader hdr) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void capset(StructCapUserHeader hdr, StructCapUserData[] data) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void chmod(String path, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void chown(String path, int uid, int gid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void close(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void android_fdsan_exchange_owner_tag(FileDescriptor fd, long previousOwnerId, long newOwnerId);
 
-    /**
-     * @hide
-     */
+    @Hide
     public long android_fdsan_get_owner_tag(FileDescriptor fd);
 
-    /**
-     * @hide
-     */
+    @Hide
     public String android_fdsan_get_tag_type(long tag);
 
-    /**
-     * @hide
-     */
+    @Hide
     public long android_fdsan_get_tag_value(long tag);
 
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void connect(FileDescriptor fd, InetAddress address, int port) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void connect(FileDescriptor fd, SocketAddress address) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructDlInfo dladdr(long addr);
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor dup(FileDescriptor oldFd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor dup2(FileDescriptor oldFd, int newFd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public String[] environ();
 
-    /**
-     * @hide
-     */
+    @Hide
     public void execv(String filename, String[] argv) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void execve(String filename, String[] argv, String[] envp) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fchmod(FileDescriptor fd, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fchown(FileDescriptor fd, int uid, int gid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int fcntlInt(FileDescriptor fd, int cmd, int arg) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int fcntlVoid(FileDescriptor fd, int cmd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fdatasync(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStat fstat(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStatVfs fstatvfs(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void fsync(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void ftruncate(FileDescriptor fd, long length) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public String gai_strerror(int error);
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getegid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public int geteuid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getgid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public String getenv(String name);
 
     /* TODO: break into getnameinfoHost and getnameinfoService? */
-    /**
-     * @hide
-     */
+
+    @Hide
     public String getnameinfo(InetAddress address, int flags) throws GaiException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public SocketAddress getpeername(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getpgid(int pid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getpid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getppid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructPasswd getpwnam(String name) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructPasswd getpwuid(int uid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructRlimit getrlimit(int resource) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public SocketAddress getsockname(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getsockoptByte(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress getsockoptInAddr(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getsockoptInt(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructLinger getsockoptLinger(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructTimeval getsockoptTimeval(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructUcred getsockoptUcred(FileDescriptor fd, int level, int option) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int gettid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public int getuid();
 
-    /**
-     * @hide
-     */
+    @Hide
     public byte[] getxattr(String path, String name) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructIfaddrs[] getifaddrs() throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public String if_indextoname(int index);
 
-    /**
-     * @hide
-     */
+    @Hide
     public int if_nametoindex(String name);
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress inet_pton(int family, String address);
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlFlags(FileDescriptor fd, String interfaceName) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public InetAddress ioctlInetAddress(FileDescriptor fd, int cmd, String interfaceName) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int ioctlInt(FileDescriptor fd, int cmd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
+    public int ioctlRet(FileDescriptor fd, int cmd) throws ErrnoException;
+
+    @Hide
     public int ioctlMTU(FileDescriptor fd, String interfaceName) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public boolean isatty(FileDescriptor fd);
 
-    /**
-     * @hide
-     */
+    @Hide
     public void kill(int pid, int signal) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void lchown(String path, int uid, int gid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void link(String oldPath, String newPath) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void listen(FileDescriptor fd, int backlog) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public String[] listxattr(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public long lseek(FileDescriptor fd, long offset, int whence) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStat lstat(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void madvise(long addr, long byteCount, int advice) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor memfd_create(String name, int flags) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mincore(long address, long byteCount, byte[] vector) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mkdir(String path, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mkfifo(String path, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void mlock(long address, long byteCount) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public long mmap(long address, long byteCount, int prot, int flags, FileDescriptor fd, long offset) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void msync(long address, long byteCount, int flags) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void munlock(long address, long byteCount) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void munmap(long address, long byteCount) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public FileDescriptor open(String path, int flags, int mode) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor[] pipe2(int flags) throws ErrnoException;
 
     /* TODO: if we used the non-standard ppoll(2) behind the scenes, we could take a long timeout. */
-    /**
-     * @hide
-     */
+
+    @Hide
     public int poll(StructPollfd[] fds, int timeoutMs) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void posix_fallocate(FileDescriptor fd, long offset, long length) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int prctl(int option, long arg2, long arg3, long arg4, long arg5) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pread(FileDescriptor fd, ByteBuffer buffer, long offset) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pread(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, long offset) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pwrite(FileDescriptor fd, ByteBuffer buffer, long offset) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int pwrite(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, long offset) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int read(FileDescriptor fd, ByteBuffer buffer) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public int read(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
+    public int readNoThrow(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount);
+
+    @Hide
     public String readlink(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public String realpath(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int readv(FileDescriptor fd, Object[] buffers, int[] offsets, int[] byteCounts) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvfrom(FileDescriptor fd, ByteBuffer buffer, int flags, InetSocketAddress srcAddress) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int recvfrom(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetSocketAddress srcAddress) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
+    public int recvfromNoThrow(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetSocketAddress srcAddress);
+
+    @Hide
     public int recvmsg(FileDescriptor fd, StructMsghdr msg, int flags) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
+    public int recvmsgNoThrow(FileDescriptor fd, StructMsghdr msg, int flags);
+
+    @Hide
     @UnsupportedAppUsage
     public void remove(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void removexattr(String path, String name) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void rename(String oldPath, String newPath) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendmsg(FileDescriptor fd, StructMsghdr msg, int flags) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, ByteBuffer buffer, int flags, InetAddress inetAddress, int port) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetAddress inetAddress, int port) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int sendto(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, SocketAddress address) throws ErrnoException, SocketException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public long sendfile(FileDescriptor outFd, FileDescriptor inFd, Int64Ref offset, long byteCount) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setegid(int egid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void setenv(String name, String value, boolean overwrite) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void seteuid(int euid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setgid(int gid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setpgid(int pid, int pgid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setregid(int rgid, int egid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setreuid(int ruid, int euid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int setsid() throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptByte(FileDescriptor fd, int level, int option, int value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptIfreq(FileDescriptor fd, int level, int option, String value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptInt(FileDescriptor fd, int level, int option, int value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptIpMreqn(FileDescriptor fd, int level, int option, int value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptGroupReq(FileDescriptor fd, int level, int option, StructGroupReq value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setsockoptLinger(FileDescriptor fd, int level, int option, StructLinger value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void setsockoptTimeval(FileDescriptor fd, int level, int option, StructTimeval value) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setuid(int uid) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void setxattr(String path, String name, byte[] value, int flags) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void shutdown(FileDescriptor fd, int how) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public FileDescriptor socket(int domain, int type, int protocol) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void socketpair(int domain, int type, int protocol, FileDescriptor fd1, FileDescriptor fd2) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public long splice(FileDescriptor fdIn, Int64Ref offIn, FileDescriptor fdOut, Int64Ref offOut, long len, int flags) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public StructStat stat(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructStatVfs statvfs(String path) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public String strerror(int errno);
 
-    /**
-     * @hide
-     */
+    @Hide
     public String strsignal(int signal);
 
-    /**
-     * @hide
-     */
+    @Hide
     public void symlink(String oldPath, String newPath) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public long sysconf(int name);
 
-    /**
-     * @hide
-     */
+    @Hide
     public void tcdrain(FileDescriptor fd) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void tcsendbreak(FileDescriptor fd, int duration) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int umask(int mask);
 
-    /**
-     * @hide
-     */
+    @Hide
     public StructUtsname uname();
 
-    /**
-     * @hide
-     */
+    @Hide
     public void unlink(String pathname) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public void unsetenv(String name) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int waitpid(int pid, Int32Ref status, int options) throws ErrnoException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int write(FileDescriptor fd, ByteBuffer buffer) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int write(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) throws ErrnoException, InterruptedIOException;
 
-    /**
-     * @hide
-     */
+    @Hide
     public int writev(FileDescriptor fd, Object[] buffers, int[] offsets, int[] byteCounts) throws ErrnoException, InterruptedIOException;
 
     /**
@@ -796,8 +525,6 @@ public interface Os {
      * @param expect the expected value.
      * @param update the new value to set; must not be null.
      * @return whether the update was successful.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static boolean compareAndSetDefault(Os expect, Os update) {
@@ -806,8 +533,6 @@ public interface Os {
 
     /**
      * @return the system's default {@link Os} implementation currently in use.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static Os getDefault() {

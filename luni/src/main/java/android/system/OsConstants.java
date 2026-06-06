@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -35,8 +36,6 @@ public final class OsConstants {
      *
      * @param x capability
      * @return index of the element in the {@link StructCapUserData} array storing this capability
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -49,8 +48,6 @@ public final class OsConstants {
      *
      * @param x capability
      * @return mask for given capability
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -165,6 +162,12 @@ public final class OsConstants {
     public static final int ARPHRD_ETHER;
 
     /**
+     * Gets the protection mask for an ashmem region.
+     */
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    public static final int ASHMEM_GET_PROT_MASK;
+
+    /**
       * The virtio-vsock {@code svmPort} value to bind for any available port.
       *
       * @see <a href="https://man7.org/linux/man-pages/man7/vsock.7.html">vsock(7)</a>
@@ -198,8 +201,6 @@ public final class OsConstants {
 
     /**
      * ARP protocol loopback device identifier.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -338,8 +339,6 @@ public final class OsConstants {
     /**
      * "Too many users" error.
      * See <a href="https://man7.org/linux/man-pages/man3/errno.3.html">errno(3)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -354,6 +353,27 @@ public final class OsConstants {
     public static final int F_DUPFD_CLOEXEC;
     public static final int F_GETFD;
     public static final int F_GETFL;
+
+    /**
+     * Get the seals set on the file.
+     *
+     * <p>See <a href="https://man7.org/linux/man-pages/man2/fcntl.2.html">fcntl(2)</a>.
+     */
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    public static final int F_GET_SEALS;
+
+    /**
+     * Seal the file to prevent further write operations.
+     */
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    public static final int F_SEAL_WRITE;
+
+    /**
+     * Seal the file to prevent future write operations.
+     */
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    public static final int F_SEAL_FUTURE_WRITE;
+
     public static final int F_GETLK = OsConstantsHolder.F_GETLK;
     public static final int F_GETLK64 = OsConstantsHolder.F_GETLK64;
     public static final int F_GETOWN;
@@ -428,13 +448,15 @@ public final class OsConstants {
     public static final int IPV6_TCLASS;
     public static final int IPV6_UNICAST_HOPS;
     public static final int IPV6_V6ONLY;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int IP_MULTICAST_ALL;
     public static final int IP_MULTICAST_IF;
     public static final int IP_MULTICAST_LOOP;
     public static final int IP_MULTICAST_TTL;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int IP_RECVTOS;
     public static final int IP_TOS;
@@ -494,8 +516,6 @@ public final class OsConstants {
      * {@link Os#capget(StructCapUserHeader)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/capget.2.html">capget(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -506,8 +526,6 @@ public final class OsConstants {
      * Flag argument for {@code mmap(long, long, int, int, FileDescriptor, long)}.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/mmap.2.html">mmap(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -570,8 +588,6 @@ public final class OsConstants {
      * {@link O_SYNC} must be used in addition to {@link O_DIRECT}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/open.2.html">open(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -601,8 +617,6 @@ public final class OsConstants {
      * Has to be used as a first argument for {@link Os#prctl(int, long, long, long, long)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/prctl.2.html">prctl(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -614,7 +628,6 @@ public final class OsConstants {
      * Has to be used as a second argument for {@link Os#prctl(int, long, long, long, long)}.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/prctl.2.html">prctl(2)</a>.
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -636,13 +649,10 @@ public final class OsConstants {
      * limit yield the error {@link EMFILE}.
      *
      * See <a href="https://man7.org/linux/man-pages/man3/vlimit.3.html">getrlimit(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RLIMIT_NOFILE;
-    /** @hide */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RLIMIT_RTPRIO;
     public static final int RT_SCOPE_HOST;
@@ -655,44 +665,53 @@ public final class OsConstants {
      * Used in {@link NetlinkSocketAddress}.
      *
      * See <a href="https://man7.org/linux/man-pages/man7/netlink.7.html">netlink(7)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int RTMGRP_IPV4_IFADDR;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_MROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_ROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV4_RULE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_IFADDR;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_IFINFO;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_MROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_PREFIX;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_IPV6_ROUTE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_LINK;
     public static final int RTMGRP_NEIGH;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_NOTIFY;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int RTMGRP_TC;
     public static final int SEEK_CUR;
@@ -773,7 +792,8 @@ public final class OsConstants {
     public static final int SO_BINDTODEVICE;
     public static final int SO_BROADCAST;
     public static final int SO_DEBUG;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SO_DOMAIN;
     public static final int SO_DONTROUTE;
@@ -783,7 +803,8 @@ public final class OsConstants {
     public static final int SO_OOBINLINE;
     public static final int SO_PASSCRED;
     public static final int SO_PEERCRED;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SO_PROTOCOL;
     public static final int SO_RCVBUF;
@@ -797,7 +818,7 @@ public final class OsConstants {
     public static final int PACKET_IGNORE_OUTGOING;
     /**
      * Bitmask for flags argument of
-     * {@link splice(java.io.FileDescriptor, Int64Ref, FileDescriptor, Int64Ref, long, int)}.
+     * {@link Os#splice(java.io.FileDescriptor, Int64Ref, java.io.FileDescriptor, Int64Ref, long, int)}.
      *
      * Attempt to move pages instead of copying.  This is only a
      * hint to the kernel: pages may still be copied if the
@@ -805,25 +826,22 @@ public final class OsConstants {
      * buffers don't refer to full pages.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/splice.2.html">splice(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int SPLICE_F_MOVE;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int SPLICE_F_NONBLOCK;
     /**
      * Bitmask for flags argument of
-     * {@link splice(java.io.FileDescriptor, Int64Ref, FileDescriptor, Int64Ref, long, int)}.
+     * {@link Os#splice(java.io.FileDescriptor, Int64Ref, java.io.FileDescriptor, Int64Ref, long, int)}.
      *
      * <p>Indicates that more data will be coming in a subsequent splice. This is
      * a helpful hint when the {@code fdOut} refers to a socket.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/splice.2.html">splice(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -871,28 +889,25 @@ public final class OsConstants {
      * Get the number of bytes in the output buffer.
      *
      * See <a href="https://man7.org/linux/man-pages/man2/ioctl.2.html">ioctl(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int TIOCOUTQ;
     /**
      * Sockopt option to encapsulate ESP packets in UDP.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int UDP_ENCAP;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int UDP_ENCAP_ESPINUDP_NON_IKE;
-    /** @hide */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int UDP_ENCAP_ESPINUDP;
-    /** @hide */
+
+    @Hide
     @UnsupportedAppUsage
     public static final int UNIX_PATH_MAX;
     public static final int WCONTINUED;
@@ -908,8 +923,6 @@ public final class OsConstants {
      * <p>Performs a pure create, which fails if the named attribute exists already.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/setxattr.2.html">setxattr(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -921,8 +934,6 @@ public final class OsConstants {
      * does not already exist.
      *
      * See <a href="http://man7.org/linux/man-pages/man2/setxattr.2.html">setxattr(2)</a>.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -1061,248 +1072,15 @@ public final class OsConstants {
     }
 
     /**
-     * Returns the string name of an errno value.
-     * For example, "EACCES". See {@link Os#strerror} for human-readable errno descriptions.
+     * Returns the string name of an errno value. For example, "EACCES". See {@link Os#strerror} for
+     * human-readable errno descriptions. The errno value 95 should map to "ENOTSUP" instead of
+     * "EOPNOTSUPP" to preserve the legacy behavior of this function.
      */
     public static String errnoName(int errno) {
-        if (errno == E2BIG) {
-            return "E2BIG";
+        if (errno < 0 || ErrnoNames.TABLE.length <= errno) {
+            return null;
         }
-        if (errno == EACCES) {
-            return "EACCES";
-        }
-        if (errno == EADDRINUSE) {
-            return "EADDRINUSE";
-        }
-        if (errno == EADDRNOTAVAIL) {
-            return "EADDRNOTAVAIL";
-        }
-        if (errno == EAFNOSUPPORT) {
-            return "EAFNOSUPPORT";
-        }
-        if (errno == EAGAIN) {
-            return "EAGAIN";
-        }
-        if (errno == EALREADY) {
-            return "EALREADY";
-        }
-        if (errno == EBADF) {
-            return "EBADF";
-        }
-        if (errno == EBADMSG) {
-            return "EBADMSG";
-        }
-        if (errno == EBUSY) {
-            return "EBUSY";
-        }
-        if (errno == ECANCELED) {
-            return "ECANCELED";
-        }
-        if (errno == ECHILD) {
-            return "ECHILD";
-        }
-        if (errno == ECONNABORTED) {
-            return "ECONNABORTED";
-        }
-        if (errno == ECONNREFUSED) {
-            return "ECONNREFUSED";
-        }
-        if (errno == ECONNRESET) {
-            return "ECONNRESET";
-        }
-        if (errno == EDEADLK) {
-            return "EDEADLK";
-        }
-        if (errno == EDESTADDRREQ) {
-            return "EDESTADDRREQ";
-        }
-        if (errno == EDOM) {
-            return "EDOM";
-        }
-        if (errno == EDQUOT) {
-            return "EDQUOT";
-        }
-        if (errno == EEXIST) {
-            return "EEXIST";
-        }
-        if (errno == EFAULT) {
-            return "EFAULT";
-        }
-        if (errno == EFBIG) {
-            return "EFBIG";
-        }
-        if (errno == EHOSTUNREACH) {
-            return "EHOSTUNREACH";
-        }
-        if (errno == EIDRM) {
-            return "EIDRM";
-        }
-        if (errno == EILSEQ) {
-            return "EILSEQ";
-        }
-        if (errno == EINPROGRESS) {
-            return "EINPROGRESS";
-        }
-        if (errno == EINTR) {
-            return "EINTR";
-        }
-        if (errno == EINVAL) {
-            return "EINVAL";
-        }
-        if (errno == EIO) {
-            return "EIO";
-        }
-        if (errno == EISCONN) {
-            return "EISCONN";
-        }
-        if (errno == EISDIR) {
-            return "EISDIR";
-        }
-        if (errno == ELOOP) {
-            return "ELOOP";
-        }
-        if (errno == EMFILE) {
-            return "EMFILE";
-        }
-        if (errno == EMLINK) {
-            return "EMLINK";
-        }
-        if (errno == EMSGSIZE) {
-            return "EMSGSIZE";
-        }
-        if (errno == EMULTIHOP) {
-            return "EMULTIHOP";
-        }
-        if (errno == ENAMETOOLONG) {
-            return "ENAMETOOLONG";
-        }
-        if (errno == ENETDOWN) {
-            return "ENETDOWN";
-        }
-        if (errno == ENETRESET) {
-            return "ENETRESET";
-        }
-        if (errno == ENETUNREACH) {
-            return "ENETUNREACH";
-        }
-        if (errno == ENFILE) {
-            return "ENFILE";
-        }
-        if (errno == ENOBUFS) {
-            return "ENOBUFS";
-        }
-        if (errno == ENODATA) {
-            return "ENODATA";
-        }
-        if (errno == ENODEV) {
-            return "ENODEV";
-        }
-        if (errno == ENOENT) {
-            return "ENOENT";
-        }
-        if (errno == ENOEXEC) {
-            return "ENOEXEC";
-        }
-        if (errno == ENOLCK) {
-            return "ENOLCK";
-        }
-        if (errno == ENOLINK) {
-            return "ENOLINK";
-        }
-        if (errno == ENOMEM) {
-            return "ENOMEM";
-        }
-        if (errno == ENOMSG) {
-            return "ENOMSG";
-        }
-        if (errno == ENONET) {
-            return "ENONET";
-        }
-        if (errno == ENOPROTOOPT) {
-            return "ENOPROTOOPT";
-        }
-        if (errno == ENOSPC) {
-            return "ENOSPC";
-        }
-        if (errno == ENOSR) {
-            return "ENOSR";
-        }
-        if (errno == ENOSTR) {
-            return "ENOSTR";
-        }
-        if (errno == ENOSYS) {
-            return "ENOSYS";
-        }
-        if (errno == ENOTCONN) {
-            return "ENOTCONN";
-        }
-        if (errno == ENOTDIR) {
-            return "ENOTDIR";
-        }
-        if (errno == ENOTEMPTY) {
-            return "ENOTEMPTY";
-        }
-        if (errno == ENOTSOCK) {
-            return "ENOTSOCK";
-        }
-        if (errno == ENOTSUP) {
-            return "ENOTSUP";
-        }
-        if (errno == ENOTTY) {
-            return "ENOTTY";
-        }
-        if (errno == ENXIO) {
-            return "ENXIO";
-        }
-        if (errno == EOPNOTSUPP) {
-            return "EOPNOTSUPP";
-        }
-        if (errno == EOVERFLOW) {
-            return "EOVERFLOW";
-        }
-        if (errno == EPERM) {
-            return "EPERM";
-        }
-        if (errno == EPIPE) {
-            return "EPIPE";
-        }
-        if (errno == EPROTO) {
-            return "EPROTO";
-        }
-        if (errno == EPROTONOSUPPORT) {
-            return "EPROTONOSUPPORT";
-        }
-        if (errno == EPROTOTYPE) {
-            return "EPROTOTYPE";
-        }
-        if (errno == ERANGE) {
-            return "ERANGE";
-        }
-        if (errno == EROFS) {
-            return "EROFS";
-        }
-        if (errno == ESPIPE) {
-            return "ESPIPE";
-        }
-        if (errno == ESRCH) {
-            return "ESRCH";
-        }
-        if (errno == ESTALE) {
-            return "ESTALE";
-        }
-        if (errno == ETIME) {
-            return "ETIME";
-        }
-        if (errno == ETIMEDOUT) {
-            return "ETIMEDOUT";
-        }
-        if (errno == ETXTBSY) {
-            return "ETXTBSY";
-        }
-        if (errno == EXDEV) {
-            return "EXDEV";
-        }
-        return null;
+        return ErrnoNames.TABLE[errno];
     }
 
     static {
@@ -1322,6 +1100,7 @@ public final class OsConstants {
 
         ARPHRD_ETHER = 1;
         ARPHRD_LOOPBACK = 772;
+        ASHMEM_GET_PROT_MASK = 30470;
 
         VMADDR_PORT_ANY = -1;
         VMADDR_CID_ANY = -1;
@@ -1473,6 +1252,9 @@ public final class OsConstants {
         F_GETFD = 1;
         F_GETFL = 3;
         F_GETOWN = 9;
+        F_GET_SEALS = 1034;
+        F_SEAL_WRITE = 8;
+        F_SEAL_FUTURE_WRITE = 16;
         F_OK = 0;
         R_OK = 4;
         F_RDLCK = 0;
@@ -1812,5 +1594,99 @@ public final class OsConstants {
         XATTR_CREATE = 1;
         XATTR_REPLACE = 2;
         X_OK = 1;
+    }
+
+    /**
+     * Private class to hold the String name constants of errno values in a static table without
+     * adding any additional static field in {@code OsConstants}. A private class also avoids the
+     * cost of creating the lookup table until the first call to OsConstants.errnoName().
+     */
+    private static final class ErrnoNames {
+        // Lookup table for errno names. The errno values are directly used as indexes into the array.
+        private static final String[] TABLE = new String[126]; // ECANCELED + 1
+
+        static {
+            TABLE[E2BIG] = "E2BIG";
+            TABLE[EACCES] = "EACCES";
+            TABLE[EADDRINUSE] = "EADDRINUSE";
+            TABLE[EADDRNOTAVAIL] = "EADDRNOTAVAIL";
+            TABLE[EAFNOSUPPORT] = "EAFNOSUPPORT";
+            TABLE[EAGAIN] = "EAGAIN";
+            TABLE[EALREADY] = "EALREADY";
+            TABLE[EBADF] = "EBADF";
+            TABLE[EBADMSG] = "EBADMSG";
+            TABLE[EBUSY] = "EBUSY";
+            TABLE[ECANCELED] = "ECANCELED";
+            TABLE[ECHILD] = "ECHILD";
+            TABLE[ECONNABORTED] = "ECONNABORTED";
+            TABLE[ECONNREFUSED] = "ECONNREFUSED";
+            TABLE[ECONNRESET] = "ECONNRESET";
+            TABLE[EDEADLK] = "EDEADLK";
+            TABLE[EDESTADDRREQ] = "EDESTADDRREQ";
+            TABLE[EDOM] = "EDOM";
+            TABLE[EDQUOT] = "EDQUOT";
+            TABLE[EEXIST] = "EEXIST";
+            TABLE[EFAULT] = "EFAULT";
+            TABLE[EFBIG] = "EFBIG";
+            TABLE[EHOSTUNREACH] = "EHOSTUNREACH";
+            TABLE[EIDRM] = "EIDRM";
+            TABLE[EILSEQ] = "EILSEQ";
+            TABLE[EINPROGRESS] = "EINPROGRESS";
+            TABLE[EINTR] = "EINTR";
+            TABLE[EINVAL] = "EINVAL";
+            TABLE[EIO] = "EIO";
+            TABLE[EISCONN] = "EISCONN";
+            TABLE[EISDIR] = "EISDIR";
+            TABLE[ELOOP] = "ELOOP";
+            TABLE[EMFILE] = "EMFILE";
+            TABLE[EMLINK] = "EMLINK";
+            TABLE[EMSGSIZE] = "EMSGSIZE";
+            TABLE[EMULTIHOP] = "EMULTIHOP";
+            TABLE[ENAMETOOLONG] = "ENAMETOOLONG";
+            TABLE[ENETDOWN] = "ENETDOWN";
+            TABLE[ENETRESET] = "ENETRESET";
+            TABLE[ENETUNREACH] = "ENETUNREACH";
+            TABLE[ENFILE] = "ENFILE";
+            TABLE[ENOBUFS] = "ENOBUFS";
+            TABLE[ENODATA] = "ENODATA";
+            TABLE[ENODEV] = "ENODEV";
+            TABLE[ENOENT] = "ENOENT";
+            TABLE[ENOEXEC] = "ENOEXEC";
+            TABLE[ENOLCK] = "ENOLCK";
+            TABLE[ENOLINK] = "ENOLINK";
+            TABLE[ENOMEM] = "ENOMEM";
+            TABLE[ENOMSG] = "ENOMSG";
+            TABLE[ENONET] = "ENONET";
+            TABLE[ENOPROTOOPT] = "ENOPROTOOPT";
+            TABLE[ENOSPC] = "ENOSPC";
+            TABLE[ENOSR] = "ENOSR";
+            TABLE[ENOSTR] = "ENOSTR";
+            TABLE[ENOSYS] = "ENOSYS";
+            TABLE[ENOTCONN] = "ENOTCONN";
+            TABLE[ENOTDIR] = "ENOTDIR";
+            TABLE[ENOTEMPTY] = "ENOTEMPTY";
+            TABLE[ENOTSOCK] = "ENOTSOCK";
+            TABLE[ENOTTY] = "ENOTTY";
+            TABLE[ENXIO] = "ENXIO";
+            // The errno value 95 should map to "EOPNOTSUPP" instead of "ENOTSUP" for preserving
+            // legacy behavior.
+            TABLE[EOPNOTSUPP] = "EOPNOTSUPP";
+            TABLE[EOVERFLOW] = "EOVERFLOW";
+            TABLE[EPERM] = "EPERM";
+            TABLE[EPIPE] = "EPIPE";
+            TABLE[EPROTO] = "EPROTO";
+            TABLE[EPROTONOSUPPORT] = "EPROTONOSUPPORT";
+            TABLE[EPROTOTYPE] = "EPROTOTYPE";
+            TABLE[ERANGE] = "ERANGE";
+            TABLE[EROFS] = "EROFS";
+            TABLE[ESPIPE] = "ESPIPE";
+            TABLE[ESRCH] = "ESRCH";
+            TABLE[ESTALE] = "ESTALE";
+            TABLE[ETIME] = "ETIME";
+            TABLE[ETIMEDOUT] = "ETIMEDOUT";
+            TABLE[ETXTBSY] = "ETXTBSY";
+            TABLE[EUSERS] = "EUSERS";
+            TABLE[EXDEV] = "EXDEV";
+        }
     }
 }

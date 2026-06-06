@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -34,8 +35,6 @@ import libcore.util.NonNull;
  * <p>
  * Note that this is all best-effort to catch most accidental mistakes and isn't
  * intended to be a perfect mechanism, nor provide any sort of security.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
@@ -46,24 +45,18 @@ public final class BlockGuard {
 
     /**
      * Per-thread interface used to implement {@code StrictMode.ThreadPolicy}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
     public interface Policy {
         /**
          * Called on disk writes.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         void onWriteToDisk();
 
         /**
          * Called on disk reads.
-         *
-         * @hide
          */
         @UnsupportedAppUsage
         @SystemApi(client = MODULE_LIBRARIES)
@@ -71,26 +64,22 @@ public final class BlockGuard {
 
         /**
          * Called on network operations.
-         *
-         * @hide
          */
+        @Hide
         @UnsupportedAppUsage
         @libcore.api.IntraCoreApi
         void onNetwork();
 
         /**
          * Called on unbuffered input/ouput operations.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         void onUnbufferedIO();
 
         /**
          * Called on explicit GC request, i.e. Runtime.gc().
-         *
-         * @hide
          */
+        @Hide
         void onExplicitGc();
 
         /**
@@ -100,8 +89,6 @@ public final class BlockGuard {
          * {@code PENALTY_*} constants declared in {@code StrictMode} class.
          *
          * @return policy bitmask
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         int getPolicyMask();
@@ -109,7 +96,6 @@ public final class BlockGuard {
 
     /**
      * Per-process interface used to implement {@code StrictMode.VmPolicy}.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface VmPolicy {
@@ -131,8 +117,6 @@ public final class BlockGuard {
          *
          * @param path The path in the local file system that is being accessed
          *            for reading or writing.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         void onPathAccess(@NonNull String path);
@@ -140,9 +124,8 @@ public final class BlockGuard {
 
     /**
      * @deprecated no longer actively used, but kept intact for hidden API lists.
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static class BlockGuardPolicyException extends RuntimeException {
         // bitmask of DISALLOW_*, PENALTY_*, etc flags
@@ -186,8 +169,6 @@ public final class BlockGuard {
 
     /**
      * The default, permissive per-thread policy.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -207,8 +188,6 @@ public final class BlockGuard {
 
     /**
      * The default, permissive per-process policy.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final VmPolicy LAX_VM_POLICY = new VmPolicy() {
@@ -230,8 +209,6 @@ public final class BlockGuard {
      *
      * @return the current thread's policy. Will return the {@link #LAX_POLICY}
      *         instance if nothing else is set.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -248,8 +225,6 @@ public final class BlockGuard {
      *
      * @param policy policy to set. Use the public {@link #LAX_POLICY} if you
      *            want to unset the active policy.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -262,8 +237,6 @@ public final class BlockGuard {
      *
      * @return the current process's policy. Will return the
      *         {@link #LAX_VM_POLICY} instance if nothing else is set.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull VmPolicy getVmPolicy() {
@@ -278,8 +251,6 @@ public final class BlockGuard {
      *
      * @param policy policy to set. Use the public {@link #LAX_VM_POLICY} if you
      *            want to unset the active policy.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setVmPolicy(@NonNull VmPolicy policy) {

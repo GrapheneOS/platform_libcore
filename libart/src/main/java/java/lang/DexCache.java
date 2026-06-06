@@ -56,13 +56,6 @@ final class DexCache {
     private long resolvedCallSites;
 
     /**
-     * References to fields (C array pointers) as they become resolved following
-     * interpreter semantics. May refer to fields defined in other dex files.
-     */
-    private long resolvedFields;
-    private long resolvedFieldsArray;
-
-    /**
      * References to MethodType (C array pointers) as they become resolved following
      * interpreter semantics.
      */

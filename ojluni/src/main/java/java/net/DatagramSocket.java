@@ -1443,10 +1443,9 @@ class DatagramSocket implements java.io.Closeable {
     /**
      * Gets socket's underlying {@link FileDescriptor}.
      *
-     * @hide internal use only
-     *
      * @return socket's underlying {@link FileDescriptor}.
      */
+    // internal use only
     public FileDescriptor getFileDescriptor$() {
         return impl.fd;
     }

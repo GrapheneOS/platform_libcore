@@ -317,13 +317,13 @@ public class Random implements RandomGenerator, java.io.Serializable {
     private static final float FLOAT_UNIT = 0x1.0p-24f; // 1.0f / (1 << Float.PRECISION)
 
     // Android-added: flag to keep old behaviour of Random.ints().
+
     /**
      * After https://bugs.openjdk.org/browse/JDK-8301574 ints()
      * and long() methods generate different sequence of number
      * than nextInt() and nextLong() calls would.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = VersionCodes.VANILLA_ICE_CREAM)
     public static final long STREAM_INT_DIFFERS_FROM_NEXT_INT = 308103782L;

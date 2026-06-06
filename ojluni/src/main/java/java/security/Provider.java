@@ -1287,7 +1287,7 @@ public abstract class Provider extends Properties {
 
         UString(String s) {
             this.string = s;
-            this.lowerString = s.toLowerCase(ENGLISH);
+            this.lowerString = s.toLowerCase(ENGLISH).intern();
         }
 
         public int hashCode() {
@@ -1923,23 +1923,18 @@ public abstract class Provider extends Properties {
     }
 
     // BEGIN Android-added: Provider registration.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public void setRegistered() {
         registered = true;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public void setUnregistered() {
         registered = false;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public boolean isRegistered() {
         return registered;
     }
@@ -1949,8 +1944,6 @@ public abstract class Provider extends Properties {
      *
      * Used by the zygote so that initialization is performed during preload for the providers
      * available at that point.
-     *
-     * @hide
      */
     public synchronized void warmUpServiceProvision() {
         checkInitialized();

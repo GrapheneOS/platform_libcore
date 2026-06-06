@@ -16,6 +16,8 @@
 
 package libcore.icu;
 
+import android.annotation.Hide;
+
 import com.android.icu.text.TimeZoneNamesNative;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -27,8 +29,8 @@ import libcore.util.BasicLruCache;
 
 /**
  * Provides access to ICU's time zone name data.
- * @hide
  */
+@Hide
 public final class TimeZoneNames {
     private static final String[] availableTimeZoneIds = TimeZone.getAvailableIDs();
 
@@ -76,17 +78,20 @@ public final class TimeZoneNames {
          */
         private void addOffsetStrings(String[][] result) {
             for (int i = 0; i < result.length; ++i) {
-                TimeZone tz = null;
+                // Using ICU's TimeZone as it has a dedicated getOffset method which returns both
+                // standard and DST (if there is any) offsets for a given timestamp.
+                // j.u.TimeZone getDSTSavings() might return different value. See its javadoc.
+                android.icu.util.TimeZone tz = android.icu.util.TimeZone.getTimeZone(result[i][0]);
+                long now = System.currentTimeMillis();
+                int[] offsets = new int[2];
                 for (int j = 1; j < NAME_COUNT; ++j) {
                     if (result[i][j] != null) {
                         continue;
                     }
-                    if (tz == null) {
-                        tz = TimeZone.getTimeZone(result[i][0]);
-                    }
-                    int offsetMillis = tz.getRawOffset();
+                    tz.getOffset(/*date=*/ now, /*local time=*/ false, offsets);
+                    int offsetMillis = offsets[0];
                     if (j == LONG_NAME_DST || j == SHORT_NAME_DST) {
-                        offsetMillis += tz.getDSTSavings();
+                        offsetMillis += offsets[1];
                     }
                     result[i][j] = TimeZone.createGmtOffsetString(
                             /* includeGmt */ true, /*includeMinuteSeparator */true, offsetMillis);

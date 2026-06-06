@@ -262,11 +262,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     // Android-added: getPercentString() for @UnsupportedAppUsage. Use getPercentText() otherwise.
+
     /**
      * Gets the string used for percent sign. Different for Arabic, etc.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public String getPercentString() {
         return getPercentText();
     }
@@ -975,13 +975,13 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     // Android-changed: maybeStripMarkers added in b/26207216, fixed in b/32465689.
+
     /**
      * Attempts to strip RTL, LTR and Arabic letter markers from {@code symbol}.
      * If the string contains a single non-marker character (and any number of marker characters),
      * then that character is returned, otherwise {@code fallback} is returned.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     // VisibleForTesting
     public static char maybeStripMarkers(String symbol, char fallback) {
         final int length = symbol.length();
@@ -1008,10 +1008,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     // BEGIN Android-added: getIcuDecimalFormatSymbols() and fromIcuInstance().
+
     /**
      * Convert an instance of this class to the ICU version so that it can be used with ICU4J.
-     * @hide
      */
+    @android.annotation.Hide
     protected android.icu.text.DecimalFormatSymbols getIcuDecimalFormatSymbols() {
         if (cachedIcuDFS != null) {
             return cachedIcuDFS;
@@ -1060,8 +1061,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Create an instance of DecimalFormatSymbols using the ICU equivalent of this class.
-     * @hide
      */
+    @android.annotation.Hide
     protected static DecimalFormatSymbols fromIcuInstance(
             android.icu.text.DecimalFormatSymbols dfs) {
         DecimalFormatSymbols result = new DecimalFormatSymbols(dfs.getLocale());

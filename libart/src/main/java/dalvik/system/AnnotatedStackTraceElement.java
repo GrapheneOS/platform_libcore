@@ -26,8 +26,6 @@ import libcore.util.Nullable;
  * A class encapsulating a StackTraceElement and lock state. This adds
  * critical thread state to the standard stack trace information, which
  * can be used to detect deadlocks at the Java level.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class AnnotatedStackTraceElement {
@@ -56,8 +54,6 @@ public final class AnnotatedStackTraceElement {
      * Returns the {@link StackTraceElement} describing the Java stack frame.
      *
      * @return {@link StackTraceElement} describing the Java stack frame.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @NonNull public StackTraceElement getStackTraceElement() {
@@ -69,8 +65,6 @@ public final class AnnotatedStackTraceElement {
      * May be {@code null}.
      *
      * @return array of objects current frame is syncronized on.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Nullable public Object[] getHeldLocks() {
@@ -83,8 +77,6 @@ public final class AnnotatedStackTraceElement {
      *
      * @return object this thread is waiting to lock, or waiting on, if any,
      *         or {@code null}, if none.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Nullable public Object getBlockedOn() {

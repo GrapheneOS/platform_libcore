@@ -234,7 +234,6 @@ public class FileInputStream extends InputStream
 
     // Android-added: Internal/hidden constructor for specifying FileDescriptor ownership.
     // Android-removed: SecurityManager calls.
-    /** @hide */
     public FileInputStream(FileDescriptor fdObj, boolean isFdOwner) {
         if (fdObj == null) {
             // Android-changed: Improved NullPointerException message.

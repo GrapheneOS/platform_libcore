@@ -1,9 +1,10 @@
-// Signature format: 2.0
+// Signature format: 6.0
+// - style=java
 package java.lang.invoke {
 
   public class LambdaMetafactory {
     ctor public LambdaMetafactory();
-    method public static java.lang.invoke.CallSite altMetafactory(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType, java.lang.Object...) throws java.lang.invoke.LambdaConversionException;
+    method public static java.lang.invoke.CallSite altMetafactory(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType, Object...) throws java.lang.invoke.LambdaConversionException;
     method public static java.lang.invoke.CallSite metafactory(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType, java.lang.invoke.MethodType, java.lang.invoke.MethodHandle, java.lang.invoke.MethodType) throws java.lang.invoke.LambdaConversionException;
     field public static final int FLAG_BRIDGES = 4; // 0x4
     field public static final int FLAG_MARKERS = 2; // 0x2
@@ -25,9 +26,9 @@ package java.lang.invoke {
     method public String getInstantiatedMethodType();
   }
 
-  @FlaggedApi("com.android.libcore.openjdk21_stringconcat") public final class StringConcatFactory {
-    method @FlaggedApi("com.android.libcore.openjdk21_stringconcat") public static java.lang.invoke.CallSite makeConcat(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType) throws java.lang.invoke.StringConcatException;
-    method @FlaggedApi("com.android.libcore.openjdk21_stringconcat") public static java.lang.invoke.CallSite makeConcatWithConstants(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType, String, java.lang.Object...) throws java.lang.invoke.StringConcatException;
+  public final class StringConcatFactory {
+    method public static java.lang.invoke.CallSite makeConcat(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType) throws java.lang.invoke.StringConcatException;
+    method public static java.lang.invoke.CallSite makeConcatWithConstants(java.lang.invoke.MethodHandles.Lookup, String, java.lang.invoke.MethodType, String, Object...) throws java.lang.invoke.StringConcatException;
   }
 
 }

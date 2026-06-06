@@ -25,6 +25,8 @@
 
 package sun.misc;
 
+import android.annotation.Hide;
+
 import java.lang.ref.*;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
@@ -116,18 +118,19 @@ public class Cleaner
     }
 
     // BEGIN Android-added: Support for timeout reporting and error checking.
+
     /**
      * Is q our placeholder queue?
-     * @hide
      */
+    @Hide
     public static boolean isCleanerQueue(ReferenceQueue q) {
       return q == dummyQueue;
     }
 
     /**
      * Check that our placeholder queue is empty, as it always should be.
-     * @hide
      */
+    @Hide
     public static void checkCleanerQueueEmpty() {
         if (dummyQueue.poll() != null) {
             throw new AssertionError("Unexpectly nonempty Cleaner placeholder queue");
@@ -136,8 +139,8 @@ public class Cleaner
 
     /**
      * Retrieve thunk.
-     * @hide
      */
+    @Hide
     public Runnable getThunk() {
       return thunk;
     }

@@ -16,6 +16,10 @@
 
 #pragma once
 
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <netinet/in.h>
+
 #include <nativehelper/JNIHelp.h>
 
 #include "JniConstants.h"
@@ -45,20 +49,7 @@ public:
         mMsghdrValue.msg_namelen = sa_len;
     }
 
-    bool isNameLenValid() const {
-        if(mMsghdrValue.msg_name == NULL) {
-            return false;
-        }
-        if ((mMsghdrValue.msg_namelen != sizeof(sockaddr_in6)) &&
-            (mMsghdrValue.msg_namelen != sizeof(sockaddr_in))) {
-            return false;
-        }
-        return true;
-    }
-
 private:
     struct msghdr mMsghdrValue = {};
 
 };
-
-

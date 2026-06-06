@@ -274,7 +274,7 @@ public abstract class ByteBuffer
     implements Comparable<ByteBuffer>
 {
     // Cached array base offset
-    private static final long ARRAY_BASE_OFFSET = UNSAFE.arrayBaseOffset(byte[].class);
+    private static final long ARRAY_BASE_OFFSET = Unsafe.ARRAY_BYTE_BASE_OFFSET;
 
     // These fields are declared here rather than in Heap-X-Buffer in order to
     // reduce the number of virtual method invocations needed to access these
@@ -2179,6 +2179,58 @@ public abstract class ByteBuffer
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     // -- Other byte stuff: Access to binary data --
 
 
@@ -2237,9 +2289,18 @@ public abstract class ByteBuffer
      * @return  This buffer
      */
     public final ByteBuffer order(ByteOrder bo) {
-        bigEndian = (bo == ByteOrder.BIG_ENDIAN);
-        nativeByteOrder =
-            (bigEndian == (ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN));
+        // Android-changed: Avoid copy-on-write page faults if order is unchanged. b/461867255
+        // bigEndian = (bo == ByteOrder.BIG_ENDIAN);
+        // nativeByteOrder =
+        //     (bigEndian == (ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN));
+        final boolean be = (bo == ByteOrder.BIG_ENDIAN);
+        if (bigEndian != be) {
+            bigEndian = be;
+        }
+        final boolean nativeBe = (bigEndian == (ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN));
+        if (nativeByteOrder != nativeBe) {
+            nativeByteOrder = nativeBe;
+        }
         return this;
     }
 
@@ -2403,16 +2464,12 @@ public abstract class ByteBuffer
     abstract void _put(int i, byte b);                  // package-private
 
     // BEGIN Android-added: isAccessible(), setAccessible(), for use by frameworks (MediaCodec).
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public boolean isAccessible() {
         return true;
     }
 
-    /**
-     * @hide
-     */
     public void setAccessible(boolean value) {
         throw new UnsupportedOperationException();
     }

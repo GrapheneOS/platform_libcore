@@ -18,11 +18,14 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.FlaggedApi;
+import android.compat.Compatibility;
 import android.compat.annotation.ChangeId;
 import android.compat.annotation.EnabledSince;
 import android.compat.annotation.Disabled;
+import android.compat.annotation.Overridable;
 import android.compat.annotation.UnsupportedAppUsage;
 
 import com.android.libcore.Flags;
@@ -45,8 +48,6 @@ import libcore.util.NonNull;
  * Provides an interface to VM-global, Dalvik-specific features.
  * An application cannot create its own Runtime instance, and must obtain
  * one from the getRuntime method.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
@@ -107,9 +108,14 @@ public final class VMRuntime {
     private static final long ALLOW_TEST_API_ACCESS = 166236554; // This is a bug id.
 
     /**
+     * Throw UnsatisfiedLinkError when attempting to load a writable file.
+     */
+    @ChangeId
+    @EnabledSince(targetSdkVersion = VersionCodes.CINNAMON_BUN)
+    private static final long THROW_ERROR_FOR_WRITABLE_DCL = 463348571;
+
+    /**
      * Interface for logging hidden API usage events.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface HiddenApiUsageLogger {
@@ -119,24 +125,18 @@ public final class VMRuntime {
         /**
          * Internal test value that does not correspond to an actual access by the
          * application. Never logged, added for completeness.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static final int ACCESS_METHOD_NONE = 0;
 
         /**
          *  Used when a method has been accessed via reflection.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static final int ACCESS_METHOD_REFLECTION = 1;
 
         /**
          *  Used when a method has been accessed via JNI.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static final int ACCESS_METHOD_JNI = 2;
@@ -144,8 +144,6 @@ public final class VMRuntime {
         /**
          * Used when a method is accessed at link time. Never logged, added only
          * for completeness.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static final int ACCESS_METHOD_LINKING = 3;
@@ -163,8 +161,6 @@ public final class VMRuntime {
          *      {@code com.android.app.Activity->finish(I)V})
          * @param accessType how the accessed was done
          * @param accessDenied whether the access was allowed or not
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public void hiddenApiUsed(int sampledValue, String appPackageName,
@@ -180,8 +176,6 @@ public final class VMRuntime {
      *
      * @param hiddenApiUsageLogger an object implement {@code HiddenApiUsageLogger} that the runtime
      *          will call for logging hidden API checks.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setHiddenApiUsageLogger(HiddenApiUsageLogger hiddenApiUsageLogger) {
@@ -205,7 +199,6 @@ public final class VMRuntime {
      * Magic version number for a current development build, which has not
      * yet turned into an official release. This number must be larger than
      * any released version in {@code android.os.Build.VERSION_CODES}.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     // Must match android.os.Build.VERSION_CODES.CUR_DEVELOPMENT.
@@ -222,8 +215,6 @@ public final class VMRuntime {
     // Allocations since last call to native layer. See notifyNativeAllocation().
     private final AtomicInteger allocationCount = new AtomicInteger(0);
 
-    private long[] disabledCompatChanges = new long[0];
-
     private static final List<Runnable> postCleanupCallbacks = new ArrayList<>();
 
     /**
@@ -235,8 +226,6 @@ public final class VMRuntime {
     /**
      * Returns the object that represents the current runtime.
      * @return the runtime object
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -248,38 +237,32 @@ public final class VMRuntime {
     /**
      * Returns a copy of the VM's command-line property settings.
      * These are in the form "name=value" rather than "-Dname=value".
-     *
-     * @hide
      */
+    @Hide
     public native String[] properties();
 
     /**
      * Returns the VM's boot class path.
-     *
-     * @hide
      */
+    @Hide
     public native String bootClassPath();
 
     /**
      * Returns the VM's class path.
-     *
-     * @hide
      */
+    @Hide
     public native String classPath();
 
     /**
      * Returns the VM's version.
-     *
-     * @hide
      */
+    @Hide
     public native String vmVersion();
 
     /**
      * Returns the name of the shared library providing the VM implementation.
      *
      * @return the name of the shared library providing the VM implementation.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -289,8 +272,6 @@ public final class VMRuntime {
      * Returns the VM's instruction set.
      *
      * @return the VM's instruction set.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -300,8 +281,6 @@ public final class VMRuntime {
      * Returns whether the VM is running in 64-bit mode.
      *
      * @return true if VM is running in 64-bit mode, false otherwise.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -313,8 +292,6 @@ public final class VMRuntime {
      *
      * @return true if the VM is running with JNI checking enabled,
      *         and false otherwise.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -327,18 +304,16 @@ public final class VMRuntime {
      * equal to this number.
      *
      * @return the current ideal heap utilization
-     *
-     * @hide
      */
+    @Hide
     public native float getTargetHeapUtilization();
 
     /**
      * Retrieves the finalizer timeout in milliseconds.
      * Finalizers that fail to terminate in this amount of time cause the
      * runtime to abort.
-     *
-     * @hide
      */
+    @Hide
     public native long getFinalizerTimeoutMs();
 
     /**
@@ -353,9 +328,8 @@ public final class VMRuntime {
      *                  This value may be adjusted internally.
      * @return the previous ideal heap utilization
      * @throws IllegalArgumentException if newTarget is &lt;= 0.0 or &gt;= 1.0
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public float setTargetHeapUtilization(float newTarget) {
         if (newTarget <= 0.0f || newTarget >= 1.0f) {
@@ -381,8 +355,6 @@ public final class VMRuntime {
      * dangerous ways. Defaults to {@link #SDK_VERSION_CUR_DEVELOPMENT}.
      *
      * @param targetSdkVersion the SDK version the app wants to run with.
-     *
-     * @hide
      */
     @UnsupportedAppUsage(maxTargetSdk=0, publicAlternatives="Use the {@code targetSdkVersion}"
         +" attribute in the {@code uses-sdk} manifest tag instead.")
@@ -399,13 +371,10 @@ public final class VMRuntime {
      * dangerous ways. Defaults to empty.
      *
      * @param disabledCompatChanges An array of ChangeIds that we want to disable.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public synchronized void setDisabledCompatChanges(long[] disabledCompatChanges) {
-        this.disabledCompatChanges = disabledCompatChanges;
-        setDisabledCompatChangesNative(this.disabledCompatChanges);
+        setDisabledCompatChangesNative(disabledCompatChanges);
     }
 
     @FastNative
@@ -435,9 +404,8 @@ public final class VMRuntime {
      * the usage is not in the ART module.
      *
      * @implNote This returns {@code "ro.build.version.sdk"} system property on Android
-     *
-     * @hide
      */
+    @Hide
     public static int getSdkVersion() {
         return SdkVersionContainer.sdkVersion;
     }
@@ -452,9 +420,8 @@ public final class VMRuntime {
      * the usage is not in the ART module.
      *
      * @implNote This returns {@code "build.version.extensions.s"} system property on Android
-     *
-     * @hide
      */
+    @Hide
     public static int getSdkExtensionSLevel() {
         return SdkVersionContainer.sdkExtensionS;
     }
@@ -464,8 +431,6 @@ public final class VMRuntime {
      * special values.
      *
      * @return the target SDK version.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public synchronized int getTargetSdkVersion() {
@@ -481,9 +446,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of a
      * heap sizing API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long getMinimumHeapSize() {
@@ -493,9 +457,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of a
      * heap sizing API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long setMinimumHeapSize(long size) {
@@ -505,9 +468,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It used to
      * perform a garbage collection that cleared SoftReferences.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void gcSoftReferences() {}
@@ -515,9 +477,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It is equivalent
      * to {@link System#runFinalization}.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void runFinalizationSync() {
@@ -535,9 +496,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public boolean trackExternalAllocation(long size) {
@@ -547,9 +507,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public void trackExternalFree(long size) {}
@@ -557,9 +516,8 @@ public final class VMRuntime {
     /**
      * This method exists for binary compatibility.  It was part of
      * the external allocation API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     @Deprecated
     public long getExternalBytesAllocated() {
@@ -573,8 +531,6 @@ public final class VMRuntime {
      *         A list of signature prefixes. Each item in the list is a prefix match on the type
      *         signature of a blacklisted API. All matching APIs are treated as if they were on
      *         the whitelist: access permitted, and no logging..
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void setHiddenApiExemptions(String[] signaturePrefixes);
@@ -584,8 +540,6 @@ public final class VMRuntime {
      *
      * @param rate Proportion of hidden API accesses that will be logged; an integer between
      *                0 and 0x10000 inclusive.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void setHiddenApiAccessLogSamplingRate(int rate);
@@ -598,8 +552,6 @@ public final class VMRuntime {
      * @param componentType the component type of the returned array.
      * @param length the length of the returned array.
      * @return array allocated in an area of the heap where it will never be moved.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -616,8 +568,6 @@ public final class VMRuntime {
      * @param minLength     the minimum length of the returned array. The actual length could
      *                      be greater.
      * @return              array of at least of {@code minLength}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -630,8 +580,6 @@ public final class VMRuntime {
      * @param array the object we want the native address of. Must be a non-movable
      * primitive array.
      * @return native address of {@code array[0]}.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -642,8 +590,6 @@ public final class VMRuntime {
     /**
      * Removes any growth limits, allowing the application to allocate
      * up to the maximum heap size.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -652,8 +598,6 @@ public final class VMRuntime {
     /**
      * Make the current growth limit the new non growth limit capacity by releasing pages which
      * are after the growth limit but before the non growth limit capacity.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void clampGrowthLimit();
@@ -662,8 +606,6 @@ public final class VMRuntime {
      * Returns true if native debugging is on.
      *
      * @return true if native debugging is on, false otherwise.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -671,9 +613,8 @@ public final class VMRuntime {
 
     /**
      * Returns true if Java debugging is enabled.
-     *
-     * @hide
      */
+    @Hide
     public native boolean isJavaDebuggable();
 
     /**
@@ -687,8 +628,6 @@ public final class VMRuntime {
      * but may otherwise be approximate.
      *
      * @param bytes the number of bytes of the native object.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -700,8 +639,6 @@ public final class VMRuntime {
      * @deprecated Use {@link #registerNativeAllocation(long)} instead.
      *
      * @param bytes the number of bytes of the native object.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @Deprecated
@@ -714,8 +651,6 @@ public final class VMRuntime {
      * Registers a native free by reducing the number of native bytes accounted for.
      *
      * @param bytes the number of bytes of the freed object.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -726,8 +661,6 @@ public final class VMRuntime {
      * @deprecated Use {@link #registerNativeFree(long)} instead.
      *
      * @param bytes the number of bytes of the freed object.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @Deprecated
@@ -744,9 +677,8 @@ public final class VMRuntime {
 
     /**
      * Report a native malloc()-only allocation to the GC.
-     *
-     * @hide
      */
+    @Hide
     public void notifyNativeAllocation() {
         // Minimize JNI calls by notifying once every notifyNativeInterval allocations.
         // The native code cannot do anything without calling mallinfo(), which is too
@@ -769,9 +701,8 @@ public final class VMRuntime {
      * Report to the GC that roughly notifyNativeInterval native malloc()-based
      * allocations have occurred since the last call to notifyNativeAllocationsInternal().
      * Hints that we should check whether a GC is required.
-     *
-     * @hide
      */
+    @Hide
     public native void notifyNativeAllocationsInternal();
 
     /**
@@ -787,9 +718,8 @@ public final class VMRuntime {
      *
      * @see #Runtime.runFinalization()
      * @see #wait(long,int)
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public static void runFinalization(long timeout) {
         try {
@@ -806,14 +736,12 @@ public final class VMRuntime {
      * set via java's Thread API, or via {@code setThreadNiceness()} below. Does not reflect
      * values set directly using Posix calls in JNI code or by another process.
      *
-     * @param t the threaad being queried
+     * @param t the thread being queried
      * @return Linux niceness value for t
-     *
-     * @hide
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NICENESS_APIS)
+    @FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
-    public int getThreadNiceness(Thread t) {
+    public int getThreadNiceness(@NonNull Thread t) {
       return t.getPosixNicenessInternal();
     }
 
@@ -825,12 +753,10 @@ public final class VMRuntime {
      * @param newNiceness new Linux niceness value, in the range of -20 to 19
      * @return true on success. Attempts to set niceness on unstarted threads succeed
      *         even if the deferred system call later fails.         .
-     *
-     * @hide
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NICENESS_APIS)
+    @FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
-    public boolean setThreadNiceness(Thread t, int newNiceness) {
+    public boolean setThreadNiceness(@NonNull Thread t, int newNiceness) {
       if (newNiceness < -20 || newNiceness > 19) {
         return false;
       }
@@ -840,40 +766,33 @@ public final class VMRuntime {
 
     /**
      * Request that a garbage collection gets started on a different thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void requestConcurrentGC();
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public native void requestHeapTrim();
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public native void trimHeap();
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public native void startHeapTaskProcessor();
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public native void stopHeapTaskProcessor();
 
     /**
-     *
-     * @hide
      */
+    @Hide
     public native void runHeapTasks();
 
     /**
@@ -883,8 +802,6 @@ public final class VMRuntime {
      * period, and then again immediately after slow process response becomes user-visible again.
      *
      * @param state The state of the process, as defined in art/runtime/process_state.h.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void updateProcessState(int state);
@@ -892,8 +809,6 @@ public final class VMRuntime {
     /**
      * Let the runtime know that the application startup is completed. This may affect behavior
      * related to profiling and startup caches.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void notifyStartupCompleted();
@@ -901,8 +816,6 @@ public final class VMRuntime {
     /**
      * Fill in dex caches with classes, fields, and methods that are
      * already loaded. Typically used after Zygote preloading.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public native void preloadDexCaches();
@@ -911,8 +824,6 @@ public final class VMRuntime {
      * Flag denoting that the code paths passed to
      * {@link #registerAppInfo(String, String, String, String[], int, boolean)}
      * contains the app primary APK.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int CODE_PATH_TYPE_PRIMARY_APK = 1 << 0;
@@ -920,8 +831,6 @@ public final class VMRuntime {
      * Flag denoting that the code paths passed to
      * {@link #registerAppInfo(String, String, String, String[], int, boolean)}
      * contains the a split APK.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int CODE_PATH_TYPE_SPLIT_APK = 1 << 1;
@@ -929,8 +838,6 @@ public final class VMRuntime {
      * Flag denoting that the code paths passed to
      * {@link #registerAppInfo(String, String, String, String[], int, boolean)}
      * contains a secondary dex file (dynamically loaded by the app).
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int CODE_PATH_TYPE_SECONDARY_DEX = 1 << 2;
@@ -949,8 +856,6 @@ public final class VMRuntime {
      * @param appCodePaths the code paths (apk/dex files) of the applications that were loaded.
      *        These paths will also be profiled.
      * @param codePathsTypes the type of the code paths.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void registerAppInfo(
@@ -968,8 +873,6 @@ public final class VMRuntime {
      * This influences the compilation of the applications classes.
      *
      * @param abi The ABI we want the instruction set from.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -988,8 +891,6 @@ public final class VMRuntime {
      * @param instructionSet a string representing an instruction set.
      *
      * @return true if given {@code instructionSet} is 64 bits, false otherwise.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static boolean is64BitInstructionSet(String instructionSet) {
@@ -1002,8 +903,6 @@ public final class VMRuntime {
      * @param abi a string representing an ABI.
      *
      * @return true if given {@code abi} is 64 bits, false otherwise.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -1015,15 +914,12 @@ public final class VMRuntime {
      * Return false if the boot class path for the given instruction
      * set mapped from disk storage, versus being interpretted from
      * dirty pages in memory.
-     *
-     * @hide
      */
+    @Hide
     public static native boolean isBootClassPathOnDisk(String instructionSet);
 
     /**
      * Used to notify the runtime that boot completed.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void bootCompleted();
@@ -1032,8 +928,6 @@ public final class VMRuntime {
      * Used to notify the runtime to reset Jit counters. This is done for the boot image
      * profiling configuration to avoid samples during class preloading. This helps avoid
      * the regression from disabling class profiling.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void resetJitCounters();
@@ -1042,8 +936,6 @@ public final class VMRuntime {
      * Returns the instruction set of the current runtime.
      *
      * @return instruction set of the current runtime.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -1052,17 +944,14 @@ public final class VMRuntime {
     /**
      * Register the current execution thread to the runtime as sensitive thread.
      * Should be called just once. Subsequent calls are ignored.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void registerSensitiveThread();
 
     /**
      * Sets up the priority of the system daemon thread (caller).
-     *
-     * @hide
      */
+    @Hide
     @CriticalNative
     public static native int getSystemDaemonNiceness();
 
@@ -1071,8 +960,6 @@ public final class VMRuntime {
      *
      * @param consumer an object implementing the {@code java.util.function.Consumer} interface that
      *      the runtime will call whenever a usage of a non SDK API is detected.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setNonSdkApiUsageConsumer(Consumer<String> consumer) {
@@ -1082,10 +969,7 @@ public final class VMRuntime {
     /**
      * Adds a callback that the runtime will call post-cleanup, i.e. when all the references
      * marked by previous GC are cleaned up, and so ReferenceQueue is empty.
-     *
-     * @hide
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_POST_CLEANUP_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
     public static void addPostCleanupCallback(@NonNull Runnable runnable) {
         synchronized(postCleanupCallbacks) {
@@ -1095,10 +979,7 @@ public final class VMRuntime {
 
     /**
      * Removes a callback that the runtime will call post-cleanup
-     *
-     * @hide
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_POST_CLEANUP_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
     public static void removePostCleanupCallback(@NonNull Runnable runnable) {
         synchronized(postCleanupCallbacks) {
@@ -1106,9 +987,7 @@ public final class VMRuntime {
         }
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public static void onPostCleanup() {
         synchronized(postCleanupCallbacks) {
             for (Runnable runnable : postCleanupCallbacks) {
@@ -1122,8 +1001,6 @@ public final class VMRuntime {
      *
      * @param dedupe if set, only the first usage of each API will be detected. The default
      *      behaviour is to dedupe.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setDedupeHiddenApiWarnings(boolean dedupe);
@@ -1132,8 +1009,6 @@ public final class VMRuntime {
      * Sets the package name of the app running in this process.
      *
      * @param packageName the value being set
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setProcessPackageName(String packageName);
@@ -1142,8 +1017,6 @@ public final class VMRuntime {
      * Sets the full path to data directory of the app running in this process.
      *
      * @param dataDir the value being set
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setProcessDataDirectory(String dataDir);
@@ -1157,8 +1030,6 @@ public final class VMRuntime {
      * @throws NullPointerException if {@code encodedClassLoaderContext} is null.
      * @return {@code true} if {@code encodedClassLoaderContext} is a non-null valid encoded class
      *         loader context.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native boolean isValidClassLoaderContext(String encodedClassLoaderContext);
@@ -1166,32 +1037,46 @@ public final class VMRuntime {
     /**
      * Returns the optimization status of the base APK loaded in this process. If called in a
      * process without an APK, returns
-     *
-     * @hide
      */
+    @Hide
     public static native DexFile.OptimizationInfo getBaseApkOptimizationInfo();
 
     /**
-     * @hide for internal testing.
+     * for internal testing.
      */
+    @Hide
     public static boolean isVTrunkStableFlagEnabled() {
         return Flags.vApis();
     }
 
     /**
-     * @hide for internal testing.
+     * for internal testing.
      */
+    @Hide
     public static boolean isArtTestFlagEnabled() {
         return com.android.art.flags.Flags.test();
     }
+
     /**
-     * @hide for internal testing.
+     * for internal testing.
      */
+    @Hide
     public static native boolean isArtTestRwFlagEnabled();
 
     /**
      * Returns the full GC count - how many times did full GC happen
-     * @hide
      */
+    @Hide
     public static native long getFullGcCount();
+
+    @Hide
+    public static native boolean isReadOnlyDynamicCodeLoadThrowExceptionEnabled();
+
+    @Hide
+    public static native boolean isReadOnlyDynamicCodeLoadWwLogEnabled();
+
+    @Hide
+    public static boolean isThrowErrorForWritableDclEnabled() {
+        return Compatibility.isChangeEnabled(THROW_ERROR_FOR_WRITABLE_DCL);
+    }
 }

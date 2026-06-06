@@ -17,6 +17,11 @@
 
 package org.apache.harmony.tests.java.util;
 
+import libcore.test.annotation.NonCts;
+import libcore.test.annotation.NonMts;
+import libcore.test.reasons.NonCtsReasons;
+import libcore.test.reasons.NonMtsReasons;
+
 import tests.support.Support_TimeZone;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -220,6 +225,8 @@ public class TimeZoneTest extends junit.framework.TestCase {
         TimeZone.setDefault(processDefault);
     }
 
+    @NonCts(bug = 505739417L, reason = "British Columbia moved to permanent GMT-7")
+    @NonMts(bug = 505739417L, reason = NonMtsReasons.TZDATA_VERSION_DEPENDENCY)
     public void test_getAvailableIDs_I_16947622() {
         TimeZone tz = TimeZone.getTimeZone("America/Los_Angeles");
         int rawOffset = tz.getRawOffset();
@@ -234,8 +241,6 @@ public class TimeZoneTest extends junit.framework.TestCase {
         // fairly unlikely, and the chances of more than one changing are very slim.
         assertTrue(ids.toString(), ids.contains("America/Tijuana"));
         assertTrue(ids.toString(), ids.contains("America/Ensenada")); // Alias for America/Tijuana
-        assertTrue(ids.toString(), ids.contains("America/Vancouver"));
-        assertTrue(ids.toString(), ids.contains("Canada/Pacific")); // Alias for America/Vancouver
         assertTrue(ids.toString(), ids.contains("Pacific/Pitcairn"));
     }
 

@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import java.util.Objects;
@@ -33,8 +34,6 @@ import libcore.util.Nullable;
  *
  * <p>Having a facade class helps to limit the container's knowledge of runtime and core libraries
  * internal details. All methods assume the container initialization is single threaded.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class RuntimeHooks {
@@ -56,8 +55,6 @@ public final class RuntimeHooks {
      * <p>Once set the supplier cannot be changed.
      *
      * @param zoneIdSupplier new {@link Supplier} of the time zone ID
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setTimeZoneIdSupplier(@NonNull Supplier<String> zoneIdSupplier) {
@@ -68,9 +65,7 @@ public final class RuntimeHooks {
         TimeZone.setDefault(null);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     // VisibleForTesting
     public static void clearTimeZoneIdSupplier() {
         RuntimeHooks.zoneIdSupplier = null;
@@ -78,9 +73,8 @@ public final class RuntimeHooks {
 
     /**
      * Returns the {@link Supplier} that should be used to discover the time zone.
-     *
-     * @hide
      */
+    @Hide
     public static Supplier<String> getTimeZoneIdSupplier() {
         return RuntimeHooks.zoneIdSupplier;
     }
@@ -93,8 +87,6 @@ public final class RuntimeHooks {
      * {@link Thread#dispatchUncaughtException(Throwable)}.
      *
      * @param uncaughtExceptionHandler handler for uncaught exceptions
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setUncaughtExceptionPreHandler(

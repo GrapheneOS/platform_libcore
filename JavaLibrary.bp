@@ -82,6 +82,14 @@ filegroup {
     srcs: [":openjdk_java_files"],
 }
 
+filegroup {
+    name: "core_lambda_jarjar_rules_files",
+    srcs: ["core-lambda-jarjar-rules.txt"],
+    visibility: [
+        "//libcore:__subpackages__",
+    ],
+}
+
 // http://b/129765390, http://b/188966706
 // Rewrite links to "platform" or "technotes" folders which are siblings
 // (and thus outside of) {@docRoot}.
@@ -93,6 +101,9 @@ rewrite_openjdk_doc_links = "sed -E 's" +
     "!(\\{@docRoot\\}/\\.\\./|[./]+)((platform|technotes).+)\">" +
     "!https://docs.oracle.com/javase/8/docs/\\2\">!' " +
     "$(in) " +
+    "| sed -E 's" + // doc-files are not hosted and these links can also have java.base in them.
+    "!(\\{@docRoot\\}/)(.*doc\\-files.*)\">" +
+    "!https://docs.oracle.com/en/java/javase/17/docs/api/\\2\">!'" +
     "| sed -E 's" + // Android doesn't have java.base in the API docs
     "!(\\{@docRoot\\}/)(java\\.base/)(.+)\">" +
     "!\\1reference/\\3\">!' " +
@@ -230,7 +241,6 @@ java_defaults {
         optimize: false,
         obfuscate: false,
         protect_api_surface: true,
-        proguard_compatibility: false,
         ignore_warnings: false,
         proguard_flags_files: [
             ":framework-sdk-proguard-rules",
@@ -331,6 +341,7 @@ java_system_modules {
         "//frameworks/libs/modules-utils/java",
         "//libcore:__subpackages__",
         "//tools/platform-compat/java/android/compat/annotation",
+        "//packages/modules/Virtualization/libs/framework-virtualization",
     ],
 
     libs: ["core-all"],
@@ -340,10 +351,7 @@ java_system_modules {
 java_library {
     name: "core-oj",
     visibility: [
-        "//art/build/apex",
-        "//art/build/sdk",
-        "//art/tools/ahat",
-        "//art/tools/fuzzer",
+        "//art:__subpackages__",
         "//external/wycheproof",
         "//libcore/benchmarks",
         "//packages/modules/ArtPrebuilt",
@@ -416,10 +424,7 @@ java_library {
 java_library {
     name: "core-libart",
     visibility: [
-        "//art/build/apex",
-        "//art/build/sdk",
-        "//art/tools/ahat",
-        "//art/tools/fuzzer",
+        "//art:__subpackages__",
         "//external/wycheproof",
         "//libcore/benchmarks",
         "//packages/modules/ArtPrebuilt",
@@ -544,6 +549,7 @@ java_defaults {
     sdk_version: "none",
     system_modules: "core-all-system-modules",
     patch_module: "java.base",
+    jarjar_rules: ":core_lambda_jarjar_rules_files",
 
     installable: false,
     include_srcs: true,
@@ -553,16 +559,38 @@ java_defaults {
 // contains lambdas. This contains all classes / methods required by javac
 // when generating invoke-dynamic lambda implementation code, even those that
 // are also in the public SDK API from API level 26 onwards.
+//
+// This version is always built from source.
 java_library {
-    name: "core-lambda-stubs",
+    name: "core-lambda-stubs-src",
     visibility: [
-        "//visibility:public",
+        "//development/build",
     ],
     defaults: ["core_lambda_stubs_defaults"],
     srcs: [
         ":openjdk_lambda_stub_files",
         ":openjdk_lambda_duplicate_stub_files",
     ],
+    // This jar is packaged as part of the SDK, use -target 8 so that it works
+    // with old JDKs.
+    java_version: "1.8",
+    is_stubs_module: true,
+}
+
+// Creates a jar that exists to satisfy javac when compiling source code that
+// contains lambdas. This contains all classes / methods required by javac
+// when generating invoke-dynamic lambda implementation code, even those that
+// are also in the public SDK API from API level 26 onwards.
+//
+// This version may be replaced by a prebuilt version from the ART module SDK
+// depending on the product config.
+java_library {
+    name: "core-lambda-stubs",
+    visibility: [
+        "//visibility:public",
+    ],
+    defaults: ["core_lambda_stubs_defaults"],
+    static_libs: ["core-lambda-stubs-src"],
     // This jar is packaged as part of the SDK, use -target 8 so that it works
     // with old JDKs.
     java_version: "1.8",
@@ -637,8 +665,35 @@ java_library_static {
         "test-rules/src/main/**/*.java",
     ],
     static_libs: [
+        "flag-junit",
         "junit",
         "platform-test-annotations",
+        // The following aconfig libs are needed to generate an "aconfig.pb" resource file into
+        // the test apks / jars.
+        "art-aconfig-flags-java-lib",
+        "art-aconfig-rw-flags-java-lib",
+        "libcore-aconfig-flags-lib",
+    ],
+
+    sdk_version: "none",
+    system_modules: "core-all-system-modules",
+}
+
+// Builds libcore test rules
+java_library_static {
+    name: "core-test-utils",
+    visibility: [
+        "//art/build/sdk",
+        "//cts/tests/core/runner-axt",
+        "//cts/tests/tests/util",
+        "//libcore/ojluni/src/test",
+    ],
+    hostdex: true,
+    srcs: [
+        "test-utils/src/main/**/*.java",
+    ],
+    libs: [
+        "junit",
     ],
 
     sdk_version: "none",
@@ -652,7 +707,11 @@ java_library_static {
         "//art/build/sdk",
         "//libcore:__subpackages__",
         "//frameworks/base/tests/PlatformCompatGating/test-rules",
+        "//frameworks/base/packages/SystemUI",
         "//libcore:__subpackages__",
+        // Linking platform-compat-test-rules to Bluetooth causes runtime test failures
+        // (b/485180748).
+        "//packages/modules/Bluetooth:__subpackages__",
     ],
     srcs: [
         "luni/src/main/java/android/compat/**/*.java",
@@ -830,6 +889,9 @@ java_test {
     ],
     defaults: ["libcore_java_defaults"],
     hostdex: true,
+    // enable_static_aconfig_pb: true is needed to generate the "aconfig.pb" file for reading
+    // aconfig flags in this test module. See go/android-ts-flag-annotation#prerequisites
+    enable_static_aconfig_pb: true,
     srcs: [
         "dalvik/src/test/java/**/*.java",
         "dalvik/test-rules/src/test/java/**/*.java",
@@ -882,6 +944,7 @@ java_test {
         "core-java-17-language-tests",
         "core-java-21-language-tests",
         "core-test-rules",
+        "core-test-utils",
         "core-tests-support",
         "junit-params",
         "libcore-crypto-tests",
@@ -1048,10 +1111,7 @@ droidstubs {
     sdk_version: "none",
     system_modules: "none",
     api_levels_sdk_type: "module-lib",
-    flags: [
-        "--exclude-documentation-from-stubs",
-        "--show-for-stub-purposes-annotation android.annotation.SystemApi\\(client=android.annotation.SystemApi.Client.MODULE_LIBRARIES\\)",
-    ],
+    api_surface: "module-lib",
 
     // Use the compatibility check properties to supply the previously released API to which
     // flagged APIs can be reverted but disable the compatibility check as it is not required.
@@ -1064,14 +1124,17 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    // Temporarily work around a problem with the default "turbine" model provider.
+    source_model_provider: "psi",
 }
 
 // Separate @FlaggedApi annotations for luni/ to avoid a circular dependency between
-// libcore_aconfig_flags_lib and core-all
+// libcore-aconfig-flags-lib and core-all
 droiddoc_exported_dir {
     name: "luni-annotated-flagged-stubs",
     path: "luni/annotations/flagged_api",
-    visibility: ["//visibility:private"],
+    visibility: ["//libcore:__subpackages__"],
 }
 
 java_library {
@@ -1085,6 +1148,8 @@ java_library {
     visibility: [
         "//art/build/flags",
         "//libcore:__subpackages__",
+        "//external/conscrypt:__subpackages__",
+        "//external/icu:__subpackages__",
     ],
 }
 
@@ -1096,6 +1161,7 @@ aconfig_declarations {
     srcs: ["libcore.aconfig"],
     visibility: [
         "//libcore:__subpackages__",
+        "//external/conscrypt",
         "//frameworks/base",
     ],
 }
@@ -1106,6 +1172,34 @@ java_system_modules {
     visibility: ["//visibility:private"],
 }
 
+// Compiled lambda sources separately to avoid statically linking the lambda classes into
+// "libcore-bootstrap-lib-for-flags-lib", because statically linking them is not necessary,
+// and could cause the build error described in b/448068365.
+java_library {
+    name: "libcore-bootstrap-lambda-lib-for-flags-lib",
+    srcs: [":openjdk_lambda_stub_files"],
+    jarjar_rules: ":core_lambda_jarjar_rules_files",
+    sdk_version: "none",
+    patch_module: "java.base",
+    system_modules: "libcore-bootstrap-core-current-from-text-system-modules",
+    installable: false,
+    visibility: [
+        "//libcore:__subpackages__",
+    ],
+}
+
+java_library {
+    name: "libcore-string-concat-stub",
+    srcs: [":openjdk_string_concat"],
+    sdk_version: "none",
+    patch_module: "java.base",
+    system_modules: "libcore-bootstrap-core-current-from-text-system-modules",
+    installable: false,
+    visibility: [
+        "//art/build/apex:__subpackages__",
+    ],
+}
+
 java_library {
     name: "libcore-bootstrap-lib-for-flags-lib",
     srcs: [
@@ -1113,15 +1207,13 @@ java_library {
         ":app-compat-annotations-source",
         // Needs @AssumeFalseForR8 and AconfigFlagAccessor from this source
         ":framework-api-annotations",
-        // Needs LambdaMetafactory due to lambda usage in the lib
-        ":openjdk_lambda_stub_files",
     ],
     sdk_version: "none",
     patch_module: "java.base",
     system_modules: "libcore-bootstrap-core-current-from-text-system-modules",
     installable: false,
     visibility: [
-        "//visibility:private",
+        "//libcore:__subpackages__",
     ],
 }
 
@@ -1146,20 +1238,24 @@ java_aconfig_library {
     // An alternative is to generate the .java source files of this lib without running javac,
     // but it wasn't possible using java_aconfig_library when this comment is written.
     system_modules: "libcore-bootstrap-lib-for-flags-lib-system-modules",
+    // Needs LambdaMetafactory due to lambda usage in the aconfig lib
+    libs: ["libcore-bootstrap-lambda-lib-for-flags-lib"],
     sdk_version: "none",
     patch_module: "java.base",
     installable: false,
-    visibility: ["//visibility:private"],
+    visibility: ["//libcore:__subpackages__"],
 }
 
 java_aconfig_library {
     name: "art-aconfig-flags-java-lib-for-core-all-only",
     aconfig_declarations: "art-aconfig-flags",
     system_modules: "libcore-bootstrap-lib-for-flags-lib-system-modules",
+    // Needs LambdaMetafactory due to lambda usage in the aconfig lib
+    libs: ["libcore-bootstrap-lambda-lib-for-flags-lib"],
     sdk_version: "none",
     patch_module: "java.base",
     installable: false,
-    visibility: ["//visibility:private"],
+    visibility: ["//libcore:__subpackages__"],
 }
 
 java_aconfig_library {
@@ -1175,7 +1271,9 @@ java_aconfig_library {
         "com.android.art.debug",
     ],
     visibility: [
+        "//art:__subpackages__",
         "//libcore:__subpackages__",
+        "//cts:__subpackages__",
     ],
 }
 
@@ -1251,7 +1349,6 @@ java_sdk_library {
     api_only: true,
     droiddoc_options: [
         "--force-convert-to-warning-nullability-annotations +*:-android.*:+android.icu.*:-dalvik.* ",
-        "--hide-annotation libcore.api.Hide",
     ],
 
     merge_inclusion_annotations_dirs: [
@@ -1306,8 +1403,7 @@ droidstubs {
     sdk_version: "none",
     system_modules: "none",
     annotations_enabled: true,
-    args: "--hide-annotation libcore.api.Hide " +
-        "--validate-nullability-from-merged-stubs ",
+    args: "--validate-nullability-from-merged-stubs ",
     merge_inclusion_annotations_dirs: ["ojluni-annotated-mmodule-stubs"],
     merge_annotations_dirs: [
         // N.B. Stubs in this filegroup will be validated:
@@ -1330,6 +1426,10 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    // Needed for android.annotation.Hide to work correctly.
+    api_surface: "public",
+    libs: ["framework-api-annotations-lib"],
 }
 
 // A special set of system modules for building the following library for use

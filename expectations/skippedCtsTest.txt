@@ -18,8 +18,25 @@
   {
     "description": "Test for internal APIs.",
     "names": [
+      "com.android.org.conscrypt.java.security.KeyPairGeneratorTest#test_getInstance",
+      "com.android.org.conscrypt.java.security.SignatureTest#test_getInstance",
+      "libcore.java.util.concurrent.ForkJoinPoolTest#testThreadContainerTracking",
+      "libcore.java.util.concurrent.ThreadPoolExecutorTest#testThreadContainerTracking",
       "libcore.libcore.icu.DecimalFormatDataTest",
       "libcore.libcore.icu.SimpleDateFormatDataTest"
+    ]
+  },
+  {
+    "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
+    "names": [
+      "test.java.lang.Character.UnicodeBlock.CheckBlocks"
+    ]
+  },
+  {
+    "bug": 146565491,
+    "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
+    "names": [
+      "libcore.java.lang.ThreadTest#getStackTrace_noDebugInfo"
     ]
   },
   {
@@ -90,6 +107,7 @@
       "libcore.java.text.OldNumberFormatTest#test_getCurrencyInstanceLjava_util_Locale",
       "libcore.java.util.CurrencyTest#test_localeExtension",
       "org.apache.harmony.regex.tests.java.util.regex.PatternTest#testSplitAsStream",
+      "org.apache.harmony.tests.java.lang.Character_UnicodeBlockTest#test_forNameLjava_lang_String",
       "org.apache.harmony.tests.java.lang.Character_UnicodeBlockTest#test_ofC",
       "org.apache.harmony.tests.java.lang.Character_UnicodeBlockTest#test_ofI",
       "org.apache.harmony.tests.java.util.ArrayDequeTest#test_forEachRemaining_CME",
@@ -184,6 +202,60 @@
     "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
     "names": [
       "test.java.util.Timer.Args#main"
+    ]
+  },
+  {
+    "bug": 443192271,
+    "description": "Test for internal APIs.",
+    "names": [
+      "libcore.java.lang.foreign.GlobalArenaTest"
+    ]
+  },
+  {
+    "bug": 455781668,
+    "description": "Test for removed flags",
+    "names": [
+      "org.apache.harmony.tests.java.util.TimerTest#test_scheduleAtFixedRateLjava_util_TimerTaskJJ_SkipMultipleMissedFixedRateTasks_newBehavior",
+      "org.apache.harmony.tests.java.util.TimerTest#test_scheduleAtFixedRateLjava_util_TimerTaskJJ_SkipMultipleMissedFixedRateTasks_oldBehavior",
+      "test.java.util.concurrent.tck.ScheduledExecutorTest#testFixedRateSequenceSkipMultipleMissedFixedRateTasksDisabled",
+      "test.java.util.concurrent.tck.ScheduledExecutorTest#testFixedRateSequenceSkipMultipleMissedFixedRateTasksEnabled"
+    ]
+  },
+  {
+    "bug": 460288532,
+    "description": "Deleted test.",
+    "names": [
+      "com.android.org.conscrypt.DuckTypedHpkeSpiTest#vectors"
+    ]
+  },
+  {
+    "bug": 487931212,
+    "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
+    "names": [
+      "org.apache.harmony.tests.java.lang.DoubleTest#test_parseDoubleLjava_lang_String_postJava19",
+      "org.apache.harmony.tests.java.text.DecimalFormatTest#test_formatDouble_bug17656132"
+    ]
+  },
+  {
+    "bug": 498867260,
+    "description": "Test encodes list of field names",
+    "names": [
+      "libcore.android.system.OsConstantsTest#check_no_field_is_missing_in_macro"
+    ]
+  },
+  {
+    "bug": 498867260,
+    "description": "The test asserts buggy or non-breaking behaviors, but the behavior has been fixed in a new mainline module version.",
+    "names": [
+      "libcore.java.lang.CharacterTest#test_isSpaceChar_against_icu4c",
+      "libcore.java.lang.CharacterTest#test_isWhitespace_against_icu4c"
+    ]
+  },
+  {
+    "bug": 505739417,
+    "description": "British Columbia moved to permanent GMT-7",
+    "names": [
+      "org.apache.harmony.tests.java.util.TimeZoneTest#test_getAvailableIDs_I_16947622"
     ]
   }
 ]

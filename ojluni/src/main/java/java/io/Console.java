@@ -631,7 +631,8 @@ public final class Console implements Flushable
     }
 
     // Android-changed: Use @hide rather than sun.misc.SharedSecrets to expose console().
-    /** @hide */
+
+    @android.annotation.Hide
     public static Console console() {
         if (istty()) {
             if (cons == null)

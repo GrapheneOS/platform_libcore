@@ -28,6 +28,7 @@ package java.lang.reflect;
 
 
 import dalvik.annotation.optimization.FastNative;
+import dalvik.annotation.optimization.NeverInline;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.security.Permission;
@@ -570,11 +571,11 @@ public class Proxy implements java.io.Serializable {
     }
 
     // BEGIN Android-changed: How proxies are generated.
+
     /**
      * Orders methods by their name, parameters, return type and inheritance relationship.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     private static final Comparator<Method> ORDER_BY_SIGNATURE_AND_SUBTYPE = new Comparator<Method>() {
         @Override public int compare(Method a, Method b) {
             int comparison = Method.ORDER_BY_SIGNATURE.compare(a, b);
@@ -773,6 +774,7 @@ public class Proxy implements java.io.Serializable {
         }
     }
 
+    @NeverInline  // Prevent code bloat from inlining recursive code.
     private static List<Method> getMethods(Class<?>[] interfaces) {
         List<Method> result = new ArrayList<Method>();
         try {
@@ -791,6 +793,7 @@ public class Proxy implements java.io.Serializable {
      * Fills {@code proxiedMethods} with the methods of {@code interfaces} and
      * the interfaces they extend. May contain duplicates.
      */
+    @NeverInline  // Prevent code bloat from inlining recursive code.
     private static void getMethodsRecursive(Class<?>[] interfaces, List<Method> methods) {
         for (Class<?> i : interfaces) {
             getMethodsRecursive(i.getInterfaces(), methods);

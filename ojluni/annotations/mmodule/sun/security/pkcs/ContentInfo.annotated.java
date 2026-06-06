@@ -36,7 +36,7 @@ import sun.security.util.*;
  */
 
 @SuppressWarnings({"unchecked", "deprecation", "all"})
-@libcore.api.Hide
+@android.annotation.Hide
 public class ContentInfo {
 
 public ContentInfo(sun.security.util.ObjectIdentifier contentType, sun.security.util.DerValue content) { throw new RuntimeException("Stub!"); }

@@ -673,8 +673,6 @@ public class JSONObject {
      * See {@link #keys()}.
      *
      * @return set of keys in this object
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

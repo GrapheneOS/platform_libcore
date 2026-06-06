@@ -55,12 +55,13 @@ class SocketException extends IOException {
     }
 
     // BEGIN Android-added: SocketException ctor with cause for internal use.
-    /** @hide */
+
+    @android.annotation.Hide
     public SocketException(Throwable cause) {
         super(cause);
     }
 
-    /** @hide */
+    @android.annotation.Hide
     public SocketException(String msg, Throwable cause) {
         super(msg, cause);
     }

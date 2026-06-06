@@ -64,9 +64,8 @@ public final class AccessController {
 
     /**
      * Calls {@code action.run()}.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static <T> T doPrivilegedWithCombiner(PrivilegedAction<T> action,
         AccessControlContext context, Permission... perms) {
         return doPrivileged(action);
@@ -108,9 +107,8 @@ public final class AccessController {
 
     /**
      * Calls {@code action.run()}.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static <T> T doPrivileged(PrivilegedExceptionAction<T> action,
                                      AccessControlContext context, Permission... perms)
         throws PrivilegedActionException
@@ -120,9 +118,8 @@ public final class AccessController {
 
     /**
      * Calls {@code action.run()}.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static <T> T doPrivilegedWithCombiner(PrivilegedExceptionAction<T> action,
             AccessControlContext context,
             Permission... perms)
@@ -133,9 +130,8 @@ public final class AccessController {
 
     /**
      * Calls {@code action.run()}.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static <T> T doPrivileged(PrivilegedAction<T> action,
             AccessControlContext context, Permission... perms) {
         return doPrivileged(action);

@@ -217,7 +217,7 @@ public final class Class<T> implements java.io.Serializable,
     /**
      * Extra data that only some classes possess. This is allocated lazily as needed.
      */
-    private transient ClassExt extData;
+    private transient volatile ClassExt extData;
 
     /**
      * The interface table (iftable_) contains pairs of a interface class and an array of the
@@ -270,7 +270,7 @@ public final class Class<T> implements java.io.Serializable,
     /**
      * tid used to check for recursive static initializer invocation.
      */
-    private transient int clinitThreadId;
+    private transient int clinitThreadIdOrHash;
 
     /**
      * Class def index from dex file. An index of 65535 indicates that there is no class definition,
@@ -281,10 +281,10 @@ public final class Class<T> implements java.io.Serializable,
 
     /**
      * Class type index from dex file, lazily computed. An index of 65535 indicates that the type
-     * index isn't known. Volatile to avoid double-checked locking bugs.
+     * index isn't known.
      * TODO: really 16bits as type indices are 16bit.
      */
-    private transient volatile int dexTypeIndex;
+    private transient int dexTypeIndex;
 
     /** Number of instance fields that are object references. */
     private transient int numReferenceInstanceFields;
@@ -604,6 +604,13 @@ public final class Class<T> implements java.io.Serializable,
     static native Class<?> classForName(String className, boolean shouldInitialize,
             ClassLoader classLoader) throws ClassNotFoundException;
 
+    public boolean isIdentity() {
+        return !isValue();
+    }
+
+    @FastNative
+    public native boolean isValue();
+
     // Android-removed: Remove unsupported forName(Module, String) method.
     /*
      * Returns the {@code Class} with the given <a href="ClassLoader.html#name">
@@ -852,6 +859,7 @@ public final class Class<T> implements java.io.Serializable,
     @IntrinsicCandidate
     // Android-changed: JNI code can be replaced by simple java code.
     // public native boolean isAssignableFrom(Class<?> cls);
+    @dalvik.annotation.optimization.NeverInline
     public boolean isAssignableFrom(Class<?> cls) {
         if (this == cls) {
             return true;  // Can always assign to things of the same type.
@@ -950,9 +958,8 @@ public final class Class<T> implements java.io.Serializable,
      *
      * @return {@code true} if and if this class or its parents override
      *         finalize;
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public boolean isFinalizable() {
         return (getModifiers() & FINALIZABLE) != 0;
     }
@@ -2653,8 +2660,8 @@ public final class Class<T> implements java.io.Serializable,
      * resolution checks first. If no fields exist, the list is not modified.
      *
      * @param publicOnly Whether to return only public fields.
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native Field[] getDeclaredFieldsUnchecked(boolean publicOnly);
 
@@ -2732,8 +2739,8 @@ public final class Class<T> implements java.io.Serializable,
      * resolution checks first. If no methods exist, the list is not modified.
      *
      * @param publicOnly Whether to return only public methods.
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native Method[] getDeclaredMethodsUnchecked(boolean publicOnly);
 
@@ -2954,9 +2961,8 @@ public final class Class<T> implements java.io.Serializable,
      * This function does not perform access checks and its semantics don't match any dex byte code
      * instruction or public reflection API. This is used by {@code MethodHandles.findVirtual}
      * which will perform access checks on the returned method.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public Method getInstanceMethod(String name, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException {
         for (Class<?> c = this; c != null; c = c.getSuperclass()) {
@@ -3930,9 +3936,8 @@ public final class Class<T> implements java.io.Serializable,
 
     /**
      * Used by {@link libcore.reflect.RecordComponents}
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @FastNative
     public native <T2> T2[] getRecordAnnotationElement(String elementName, Class<T2[]> arrayClass);
     // END Android-changed: Re-implement getRecordComponents0() on ART.
@@ -4091,13 +4096,14 @@ public final class Class<T> implements java.io.Serializable,
     }
 
     // Android-changed: Made public/hidden instead of using sun.misc.SharedSecrets.
+
     /**
      * Returns the elements of this enum class or null if this
      * Class object does not represent an enum class;
      * identical to getEnumConstants except that the result is
      * uncloned, cached, and shared by all callers.
-     * @hide
      */
+    @android.annotation.Hide
     public T[] getEnumConstantsShared() {
         if (!isEnum()) return null;
         return (T[]) Enum.getSharedConstants((Class) this);
@@ -4343,9 +4349,9 @@ public final class Class<T> implements java.io.Serializable,
          * It's possible to have duplicates when annotations are inherited.
          * We use a Map to filter those out.
          *
-         * HashMap might be overkill here.
+         * LinkedHashMap is used to guarantee deterministic order.
          */
-        HashMap<Class<?>, Annotation> map = new HashMap<Class<?>, Annotation>();
+        LinkedHashMap<Class<?>, Annotation> map = new LinkedHashMap<Class<?>, Annotation>();
         for (Annotation declaredAnnotation : getDeclaredAnnotations()) {
             map.put(declaredAnnotation.annotationType(), declaredAnnotation);
         }
@@ -4533,16 +4539,13 @@ public final class Class<T> implements java.io.Serializable,
 
     /**
      * Is this a runtime created proxy class?
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public boolean isProxy() {
         return (accessFlags & 0x00040000) != 0;
     }
 
-    /**
-     * @hide
-     */
+    @android.annotation.Hide
     public int getAccessFlags() {
         return accessFlags;
     }
@@ -4557,8 +4560,16 @@ public final class Class<T> implements java.io.Serializable,
     @FastNative
     private native Method getDeclaredMethodInternal(String name, Class<?>[] args);
 
+    ClassExt ensureExtDataPresent() {
+        ClassExt existing = extData;
+        if (existing != null) {
+            return existing;
+        }
+        return ensureExtDataPresent0();
+    }
+
     @FastNative
-    native ClassExt ensureExtDataPresent();
+    private native ClassExt ensureExtDataPresent0();
 
     // Android-changed: Removed SecurityException.
     /**
@@ -4880,8 +4891,8 @@ public final class Class<T> implements java.io.Serializable,
      * @return An {@link Optional} containing the resulting nominal descriptor,
      * or an empty {@link Optional} if one cannot be constructed.
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<ClassDesc> describeConstable() {
         Class<?> c = isArray() ? elementType() : this;
@@ -4896,8 +4907,8 @@ public final class Class<T> implements java.io.Serializable,
      *
      * @since 15
      * @see MethodHandles.Lookup#defineHiddenClass
-     * @hide
      */
+    @android.annotation.Hide
     @IntrinsicCandidate
     // Android-changed: Android doesn't support hidden classes yet.
     // public native boolean isHidden();

@@ -28,7 +28,6 @@ import libcore.util.Nullable;
 
 /**
  * A domain name service that resolves IP addresses for host names.
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public interface Dns extends com.android.okhttp.internalandroidapi.Dns {
@@ -37,8 +36,6 @@ public interface Dns extends com.android.okhttp.internalandroidapi.Dns {
      * be attempted. Returns loopback addresses for {@code null} host.
      *
      * @param hostname The host name will be looked up.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @NonNull List<@NonNull InetAddress> lookup(@Nullable String hostname) throws UnknownHostException;

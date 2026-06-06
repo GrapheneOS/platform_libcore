@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -52,8 +53,8 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man2/accept.2.html">accept(2)</a>.
-     * @hide
      */
+    @Hide
     public static FileDescriptor accept(FileDescriptor fd, SocketAddress peerAddress) throws ErrnoException, SocketException { return Libcore.os.accept(fd, peerAddress); }
 
     /**
@@ -61,7 +62,7 @@ public final class Os {
      */
     public static boolean access(String path, int mode) throws ErrnoException { return Libcore.os.access(path, mode); }
 
-    /** @hide */
+    @Hide
     public static InetAddress[] android_getaddrinfo(String node, StructAddrinfo hints, int netId) throws GaiException { return Libcore.os.android_getaddrinfo(node, hints, netId); }
 
     /**
@@ -81,8 +82,6 @@ public final class Os {
      * @return list of capabilities data structures, each containing effective, permitted,
      *         and inheritable fields are bit masks of the capabilities
      * @throws ErrnoException if {@code hdr} structure contains invalid data
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructCapUserData[] capget(@NonNull StructCapUserHeader hdr) throws ErrnoException {
@@ -104,8 +103,6 @@ public final class Os {
      *                        to modify the capabilities of a thread other than itself,
      *                        but lacked sufficient privilege;
      *                        or there is no such thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void capset(@NonNull StructCapUserHeader hdr, @NonNull StructCapUserData[] data)
@@ -143,7 +140,6 @@ public final class Os {
      *
      * @return null if the underlying native {@code dladdr} call fails.
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_21_V2_APIS)
     public static StructDlInfo dladdr(long addr) { return Libcore.os.dladdr(addr); }
 
     /**
@@ -186,7 +182,7 @@ public final class Os {
      */
     public static int fcntlInt(@NonNull FileDescriptor fd, int cmd, int arg) throws ErrnoException { return Libcore.os.fcntlInt(fd, cmd, arg); }
 
-    /** @hide */
+    @Hide
     public static int fcntlVoid(FileDescriptor fd, int cmd) throws ErrnoException { return Libcore.os.fcntlVoid(fd, cmd); }
 
     /**
@@ -241,11 +237,11 @@ public final class Os {
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man3/getifaddrs.3.html">getifaddrs(3)</a>.
-     * @hide
      */
+    @Hide
     public static StructIfaddrs[] getifaddrs() throws ErrnoException { return Libcore.os.getifaddrs(); }
 
-    /** @hide */
+    @Hide
     public static String getnameinfo(InetAddress address, int flags) throws GaiException { return Libcore.os.getnameinfo(address, flags); }
 
     /**
@@ -261,8 +257,6 @@ public final class Os {
      * @param pid process id to get the pgid of
      * @return process's pgid
      * @throws ErrnoException if {@code pid} does not match any process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int getpgid(int pid) throws ErrnoException { return Libcore.os.getpgid(pid); }
@@ -277,10 +271,10 @@ public final class Os {
      */
     public static int getppid() { return Libcore.os.getppid(); }
 
-    /** @hide */
+    @Hide
     public static StructPasswd getpwnam(String name) throws ErrnoException { return Libcore.os.getpwnam(name); }
 
-    /** @hide */
+    @Hide
     public static StructPasswd getpwuid(int uid) throws ErrnoException { return Libcore.os.getpwuid(uid); }
 
     /**
@@ -291,8 +285,6 @@ public final class Os {
      * @param resource resource id
      * @return         the limit of the given resource
      * @throws ErrnoException the value specified in {@code resource} is not valid
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructRlimit getrlimit(int resource) throws ErrnoException { return Libcore.os.getrlimit(resource); }
@@ -302,10 +294,10 @@ public final class Os {
      */
     public static SocketAddress getsockname(FileDescriptor fd) throws ErrnoException { return Libcore.os.getsockname(fd); }
 
-    /** @hide */
+    @Hide
     public static int getsockoptByte(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptByte(fd, level, option); }
 
-    /** @hide */
+    @Hide
     public static InetAddress getsockoptInAddr(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptInAddr(fd, level, option); }
 
     /**
@@ -322,8 +314,6 @@ public final class Os {
      * @return socket options for file descriptor {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int getsockoptInt(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptInt(fd, level, option); }
@@ -342,8 +332,6 @@ public final class Os {
      * @param option name of the option to get
      * @return       {@link StructLinger} associated with given {@code fd}
      * @throws ErrnoException
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable StructLinger getsockoptLinger(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptLinger(fd, level, option); }
@@ -357,7 +345,7 @@ public final class Os {
      */
     public static @NonNull StructTimeval getsockoptTimeval(@NonNull FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptTimeval(fd, level, option); }
 
-    /** @hide */
+    @Hide
     public static StructUcred getsockoptUcred(FileDescriptor fd, int level, int option) throws ErrnoException { return Libcore.os.getsockoptUcred(fd, level, option); }
 
     /**
@@ -390,25 +378,40 @@ public final class Os {
      */
     public static InetAddress inet_pton(int family, String address) { return Libcore.os.inet_pton(family, address); }
 
-    /** @hide */
+    @Hide
     public static InetAddress ioctlInetAddress(FileDescriptor fd, int cmd, String interfaceName) throws ErrnoException { return Libcore.os.ioctlInetAddress(fd, cmd, interfaceName); }
 
     /**
-     * See <a href="https://man7.org/linux/man-pages/man2/ioctl.2.html">ioctl(3)</a>.
+     * See <a href="https://man7.org/linux/man-pages/man2/ioctl.2.html">ioctl(2)</a>.
      * System call manipulates the underlying device parameters of special files. In particular,
      * many operating characteristics of character special files.
      *
      * @param fd    an open file descriptor
      * @param cmd   encoded in it whether the argument is an "in" parameter or "out" parameter
-     * @return      returns a nonnegative value on success
+     * @return      the value written to the {@code int} argument of the ioctl(2). This is
+     *              different from {@link #ioctlRet}, which returns the ioctl system call
+     *              return value.
      * @throws ErrnoException A checked exception thrown when {@link Os} methods fail.
-     *                        {@see android.system.ErrnoException}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static int ioctlInt(@NonNull FileDescriptor fd, int cmd) throws ErrnoException {
         return Libcore.os.ioctlInt(fd, cmd);
+    }
+
+    /**
+     * See <a href="https://man7.org/linux/man-pages/man2/ioctl.2.html">ioctl(2)</a>.
+     * System call manipulates the underlying device parameters of special files. In particular,
+     * many operating characteristics of character special files.
+     *
+     * @param fd    an open file descriptor
+     * @param cmd   encoded in it whether the argument is an "in" parameter or "out" parameter
+     * @return      the return value of the system call. This is different from {@link #ioctlInt}
+     *              which returns the value written to the {@code int} argument of the ioctl.
+     * @throws ErrnoException A checked exception thrown when {@link Os} methods fail.
+     */
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    public static int ioctlRet(@NonNull FileDescriptor fd, int cmd) throws ErrnoException {
+        return Libcore.os.ioctlRet(fd, cmd);
     }
 
     /**
@@ -529,8 +532,6 @@ public final class Os {
      *                        has been reached; or
      *                        the user hard limit on memory that can be allocated for
      *                        pipes has been reached and the caller is not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable FileDescriptor[] pipe2(int flags) throws ErrnoException { return Libcore.os.pipe2(flags); }
@@ -585,6 +586,26 @@ public final class Os {
     public static int read(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount) throws ErrnoException, InterruptedIOException { return Libcore.os.read(fd, bytes, byteOffset, byteCount); }
 
     /**
+     * See <a href="http://man7.org/linux/man-pages/man2/read.2.html">read(2)</a>.
+     *
+     * <p>This method behaves like {@link #read(FileDescriptor, byte[], int, int)}, but it returns
+     * a negative errno value instead of throwing {@link ErrnoException} or
+     * {@link java.io.InterruptedIOException} on failure.
+     *
+     * <p>This method is useful when an error is part of normal operation, and not exceptional.
+     * In this case, using this method rather than {@link #read(FileDescriptor, byte[], int, int)}
+     * saves the overhead of allocating an exception just to pass the error code to the caller.
+     *
+     * @return the number of bytes read, or a negative errno value if an error occurred.
+     *         {@link OsConstants} can be used to be compared against the errno value.
+     */
+    @SystemApi(client = MODULE_LIBRARIES)
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
+    public static int readNoThrow(@NonNull FileDescriptor fd, @NonNull byte[] bytes, int byteOffset, int byteCount) {
+        return Libcore.os.readNoThrow(fd, bytes, byteOffset, byteCount);
+    }
+
+    /**
      * See <a href="http://man7.org/linux/man-pages/man2/readlink.2.html">readlink(2)</a>.
      */
     public static String readlink(String path) throws ErrnoException { return Libcore.os.readlink(path); }
@@ -605,8 +626,6 @@ public final class Os {
      *                        encountered in translating the pathname; or
      *                        the named file does not exist; or a component of the path
      *                        prefix is not a directory
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -628,9 +647,51 @@ public final class Os {
     public static int recvfrom(FileDescriptor fd, byte[] bytes, int byteOffset, int byteCount, int flags, InetSocketAddress srcAddress) throws ErrnoException, SocketException { return Libcore.os.recvfrom(fd, bytes, byteOffset, byteCount, flags, srcAddress); }
 
     /**
+     * See <a href="http://man7.org/linux/man-pages/man2/recvfrom.2.html">recvfrom(2)</a>.
+     *
+     * <p>This method behaves like {@link #recvfrom(FileDescriptor, byte[], int, int, int, InetSocketAddress)},
+     * but it returns a negative errno value instead of throwing {@link ErrnoException} or
+     * {@link java.net.SocketException} on failure.
+     *
+     * <p>This method is useful when an error is part of normal operation, and not exceptional.
+     * In this case, using this method rather than
+     * {@link #recvfrom(FileDescriptor, byte[], int, int, int, InetSocketAddress)} saves the
+     * overhead of allocating an exception just to pass the error code to the caller.
+     *
+     * @return the number of bytes received, or a negative errno value if an error occurred.
+     *         {@link OsConstants} can be used to be compared against the errno value.
+     */
+    @SystemApi(client = MODULE_LIBRARIES)
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
+    public static int recvfromNoThrow(@NonNull FileDescriptor fd, @NonNull byte[] bytes, int byteOffset, int byteCount, int flags, @Nullable InetSocketAddress srcAddress) {
+        return Libcore.os.recvfromNoThrow(fd, bytes, byteOffset, byteCount, flags, srcAddress);
+    }
+
+    /**
      * See <a href="http://man7.org/linux/man-pages/man2/recvmsg.2.html">recvmsg(2)</a>.
      */
     public static int recvmsg(@NonNull FileDescriptor fd, @NonNull StructMsghdr msg, int flags) throws ErrnoException, SocketException { return Libcore.os.recvmsg(fd, msg, flags); }
+
+    /**
+     * See <a href="http://man7.org/linux/man-pages/man2/recvmsg.2.html">recvmsg(2)</a>.
+     *
+     * <p>This method behaves like {@link #recvmsg(FileDescriptor, StructMsghdr, int)},
+     * but it returns a negative errno value instead of throwing {@link ErrnoException} or
+     * {@link java.net.SocketException} on failure.
+     *
+     * <p>This method is useful when an error is part of normal operation, and not exceptional.
+     * In this case, using this method rather than
+     * {@link #recvmsg(FileDescriptor, StructMsghdr, int)} saves the
+     * overhead of allocating an exception just to pass the error code to the caller.
+     *
+     * @return the number of bytes received, or a negative errno value if an error occurred.
+     *         {@link OsConstants} can be used to be compared against the errno value.
+     */
+    @SystemApi(client = MODULE_LIBRARIES)
+    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OS_NO_THROW_APIS)
+    public static int recvmsgNoThrow(@NonNull FileDescriptor fd, @NonNull StructMsghdr msg, int flags) {
+        return Libcore.os.recvmsgNoThrow(fd, msg, flags);
+    }
 
     /**
      * See <a href="http://man7.org/linux/man-pages/man3/remove.3.html">remove(3)</a>.
@@ -720,8 +781,6 @@ public final class Os {
      *                        group ID of a session leader; or
      *                        {@code pid} is not the calling process and not a child
      *                        of the calling process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setpgid(int pid, int pgid) throws ErrnoException { Libcore.os.setpgid(pid, pgid); }
@@ -736,8 +795,6 @@ public final class Os {
      * @throws ErrnoException one or more of the target group IDs is not valid
      *                        in this user namespace; or the calling process is
      *                        not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setregid(int rgid, int egid) throws ErrnoException { Libcore.os.setregid(rgid, egid); }
@@ -752,8 +809,6 @@ public final class Os {
      * @throws ErrnoException one or more of the target user IDs is not valid
      *                        in this user namespace; or the calling process is
      *                        not privileged
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setreuid(int ruid, int euid) throws ErrnoException { Libcore.os.setreuid(ruid, euid); }
@@ -763,7 +818,7 @@ public final class Os {
      */
     public static int setsid() throws ErrnoException { return Libcore.os.setsid(); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptByte(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptByte(fd, level, option, value); }
 
     /**
@@ -782,8 +837,6 @@ public final class Os {
      * @return socket options for file descriptor {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -794,10 +847,10 @@ public final class Os {
      */
     public static void setsockoptInt(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptInt(fd, level, option, value); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptIpMreqn(FileDescriptor fd, int level, int option, int value) throws ErrnoException { Libcore.os.setsockoptIpMreqn(fd, level, option, value); }
 
-    /** @hide */
+    @Hide
     public static void setsockoptGroupReq(FileDescriptor fd, int level, int option, StructGroupReq value) throws ErrnoException { Libcore.os.setsockoptGroupReq(fd, level, option, value); }
 
     /**
@@ -810,8 +863,6 @@ public final class Os {
      * @param value  {@link StructLinger} to set for {@code fd}
      * @throws ErrnoException if {@code fd} is invalid; or
      *                        {@code option} is unknown at given {@code level}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setsockoptLinger(@NonNull FileDescriptor fd, int level, int option, @NonNull StructLinger value) throws ErrnoException { Libcore.os.setsockoptLinger(fd, level, option, value); }
@@ -906,8 +957,6 @@ public final class Os {
      *                        one or both file descriptors are invalid; or
      *                        neither of file descriptors refer to a pipe; or
      *                        {@code fdIn} and {@code fdOut} refer to a same pipe
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static long splice(@NonNull FileDescriptor fdIn, @Nullable Int64Ref offIn, @NonNull FileDescriptor fdOut, @Nullable Int64Ref offOut, long len, int flags) throws ErrnoException { return Libcore.os.splice(fdIn, offIn, fdOut, offOut, len, flags); }
@@ -975,8 +1024,6 @@ public final class Os {
      *                        {@code pathname} refers to directory; or
      *                        too many symbolic links were encountered in translating {@code pathname}; or
      *                        {@code pathname} is used by the system or another process
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void unlink(@Nullable String pathname) throws ErrnoException { Libcore.os.unlink(pathname); }
@@ -987,10 +1034,10 @@ public final class Os {
     public static void unsetenv(String name) throws ErrnoException { Libcore.os.unsetenv(name); }
 
     /**
-     * @hide See <a href="http://man7.org/linux/man-pages/man2/waitpid.2.html">waitpid(2)</a>.
      *
      * @throws IllegalArgumentException if {@code status != null && status.length != 1}
      */
+    @Hide
     public static int waitpid(int pid, Int32Ref status, int options) throws ErrnoException {
         return Libcore.os.waitpid(pid, status, options);
     }

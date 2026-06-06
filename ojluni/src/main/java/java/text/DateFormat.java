@@ -638,11 +638,12 @@ public abstract class DateFormat extends Format {
     }
 
     // Android-changed: Added support for overriding locale default 12 / 24 hour preference.
+
     /**
      * {@code null}: use Locale default. {@code true}: force 24-hour format.
      * {@code false} force 12-hour format.
-     * @hide
      */
+    @android.annotation.Hide
     public static Boolean is24Hour;
 
     // BEGIN Android-changed: Improve javadoc for stable SystemApi.
@@ -656,8 +657,6 @@ public abstract class DateFormat extends Format {
      * </ul>
      *
      * @param is24Hour whether to use 24-hour format or not. {@code null} uses locale default.
-     *
-     * @hide for internal use only.
      */
     // END Android-changed: Improve javadoc for stable SystemApi.
     public static final void set24HourTimePref(Boolean is24Hour) {

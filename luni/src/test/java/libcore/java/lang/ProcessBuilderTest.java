@@ -154,6 +154,15 @@ public class ProcessBuilderTest extends TestCase {
         assertTrue(file.delete());
     }
 
+    public void testPid() throws Exception {
+        ProcessBuilder pb = new ProcessBuilder(shell(), "-c", "echo $$");
+
+        Process process = pb.start();
+        Future<String> processOutput = asyncRead(process.getInputStream());
+        assertEquals(0, process.waitFor());
+        assertEquals(Long.toString(process.pid()), processOutput.get().trim());
+    }
+
     public void testRedirectFile_error() throws Exception {
         File file = File.createTempFile(TAG, "err");
         String processInput = "";

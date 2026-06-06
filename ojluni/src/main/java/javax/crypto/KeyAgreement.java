@@ -697,8 +697,6 @@ public class KeyAgreement {
     /**
      * Returns the {@code KeyAgreementSpi} backing this {@code KeyAgreement} or
      * {@code null} if no {@code KeyAgreementSpi} is backing this {@code KeyAgreement}.
-     *
-     * @hide
      */
     public KeyAgreementSpi getCurrentSpi() {
         return spi;

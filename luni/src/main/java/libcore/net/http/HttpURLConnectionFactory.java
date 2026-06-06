@@ -33,8 +33,6 @@ import libcore.util.NonNull;
  * A HttpURLConnectionFactory that supports some configuration on a per-factory or per-connection
  * basis. The per-factory configuration is <b>optional</b>; if not set, global configuration or
  * default behavior is used.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class HttpURLConnectionFactory {
@@ -42,8 +40,6 @@ public class HttpURLConnectionFactory {
 
     /**
      * Create a new {@link HttpURLConnectionFactory} instance.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @NonNull public static HttpURLConnectionFactory createInstance() {
@@ -61,8 +57,6 @@ public class HttpURLConnectionFactory {
      * @param maxIdleConnections The maximum number of idle connections to each to keep in the pool.
      * @param keepAliveDuration Time to keep the connection alive in the pool before closing it.
      * @param timeUnit The time unit of keep alive duration.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void setNewConnectionPool(int maxIdleConnections, long keepAliveDuration,
@@ -74,8 +68,6 @@ public class HttpURLConnectionFactory {
      * Sets a new dns resolver.
      *
      * @param dns the dns resolver for looking up.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void setDns(@NonNull Dns dns) {
@@ -92,8 +84,6 @@ public class HttpURLConnectionFactory {
      *
      * @return An {@link java.net.URLConnection} using given SocketFactory, proxy settings and
      *         configuration.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public URLConnection openConnection(@NonNull URL url, @NonNull SocketFactory socketFactory,

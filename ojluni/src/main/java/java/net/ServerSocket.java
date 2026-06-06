@@ -266,7 +266,7 @@ class ServerSocket implements java.io.Closeable {
         }
     }
 
-    // Android-changed: Made getImpl() public and @hide, for internal use.
+    // Android-changed: Made getImpl() module-lib, for internal use.
     /**
      * Get the {@code SocketImpl} attached to this socket, creating
      * it if necessary.
@@ -274,7 +274,6 @@ class ServerSocket implements java.io.Closeable {
      * @return  the {@code SocketImpl} attached to that ServerSocket.
      * @throws SocketException if creation fails.
      * @since 1.4
-     * @hide
      */
     public SocketImpl getImpl() throws SocketException {
         if (!created)
@@ -1064,9 +1063,11 @@ class ServerSocket implements java.io.Closeable {
     */
 
     // Android-added: getFileDescriptor$(), for testing / internal use.
+
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public FileDescriptor getFileDescriptor$() {
         return impl.getFileDescriptor();
     }

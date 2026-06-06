@@ -45,7 +45,9 @@ import java.io.FileDescriptor;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -120,7 +122,7 @@ public class BlockGuardOsTest {
 
     @Test
     public void test_android_getaddrinfo_networkPolicy() {
-        InetAddress[] addresses = new InetAddress[] { InetAddress.getLoopbackAddress() };
+        InetAddress[] addresses = new InetAddress[] { Inet4Address.LOOPBACK };
         when(mockOsDelegate.android_getaddrinfo(anyString(), any(), anyInt()))
                 .thenReturn(addresses);
 
@@ -202,7 +204,7 @@ public class BlockGuardOsTest {
         // Test connect with a UDP socket that will not trigger a network policy check.
         FileDescriptor udpSocket = Libcore.os.socket(AF_INET6, SOCK_DGRAM, IPPROTO_UDP);
         try {
-            blockGuardOs.connect(udpSocket, InetAddress.getLoopbackAddress(), 0);
+            blockGuardOs.connect(udpSocket, Inet4Address.LOOPBACK, 0);
             verify(mockThreadPolicy, never()).onNetwork();
             verify(mockOsDelegate, times(1)).connect(eq(udpSocket), any(), anyInt());
         } finally {
@@ -212,12 +214,48 @@ public class BlockGuardOsTest {
         // Test connect with a TCP socket that will trigger a network policy check.
         FileDescriptor tcpSocket = Libcore.os.socket(AF_INET6, SOCK_STREAM, IPPROTO_TCP);
         try {
-            blockGuardOs.connect(tcpSocket, InetAddress.getLoopbackAddress(), 0);
+            blockGuardOs.connect(tcpSocket, Inet4Address.LOOPBACK, 0);
             verify(mockThreadPolicy, times(1)).onNetwork();
             verify(mockOsDelegate, times(1)).connect(eq(tcpSocket), any(), anyInt());
         } finally {
             IoUtils.closeQuietly(tcpSocket);
         }
+    }
+
+    @Test
+    public void test_readNoThrow_blockGuard() throws Exception {
+        BlockGuardOs blockGuardOs = new BlockGuardOs(mockOsDelegate);
+        FileDescriptor fd = new FileDescriptor();
+        byte[] bytes = new byte[10];
+        blockGuardOs.readNoThrow(fd, bytes, 0, 10);
+        verify(mockThreadPolicy).onReadFromDisk();
+        verify(mockOsDelegate).readNoThrow(fd, bytes, 0, 10);
+    }
+
+    @Test
+    public void test_recvfromNoThrow_blockGuard() throws Exception {
+        BlockGuardOs blockGuardOs = new BlockGuardOs(mockOsDelegate);
+        FileDescriptor fd = new FileDescriptor();
+        byte[] bytes = new byte[10];
+        InetSocketAddress addr = new InetSocketAddress(Inet4Address.LOOPBACK, 0);
+        blockGuardOs.recvfromNoThrow(fd, bytes, 0, 10, 0, addr);
+        verify(mockThreadPolicy).onNetwork();
+        verify(mockOsDelegate).recvfromNoThrow(fd, bytes, 0, 10, 0, addr);
+    }
+
+    @Test
+    public void test_recvmsgNoThrow_blockGuard() throws Exception {
+        BlockGuardOs blockGuardOs = new BlockGuardOs(mockOsDelegate);
+        FileDescriptor fd = new FileDescriptor();
+        android.system.StructMsghdr msg = new android.system.StructMsghdr(
+            new InetSocketAddress(Inet4Address.LOOPBACK, 0),
+            new java.nio.ByteBuffer[0],
+            new android.system.StructCmsghdr[0],
+            0
+        );
+        blockGuardOs.recvmsgNoThrow(fd, msg, 0);
+        verify(mockThreadPolicy).onNetwork();
+        verify(mockOsDelegate).recvmsgNoThrow(fd, msg, 0);
     }
 
     /**
@@ -277,6 +315,7 @@ public class BlockGuardOsTest {
                 "ioctlInetAddress(java.io.FileDescriptor,int,java.lang.String)",
                 "ioctlInt(java.io.FileDescriptor,int)",
                 "ioctlMTU(java.io.FileDescriptor,java.lang.String)",
+                "ioctlRet(java.io.FileDescriptor,int)",
                 "isatty(java.io.FileDescriptor)",
                 "kill(int,int)",
                 "listen(java.io.FileDescriptor,int)",

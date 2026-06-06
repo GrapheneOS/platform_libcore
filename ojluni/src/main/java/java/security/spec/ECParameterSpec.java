@@ -118,9 +118,8 @@ public class ECParameterSpec implements AlgorithmParameterSpec {
 
     /**
      * Used to set the curve name if available.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public void setCurveName(String curveName) {
         this.curveName = curveName;
     }
@@ -128,9 +127,8 @@ public class ECParameterSpec implements AlgorithmParameterSpec {
     /**
      * Returns the name of the curve if this is a named curve. Returns
      * {@code null} if this is not known to be a named curve.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public String getCurveName() {
         return curveName;
     }

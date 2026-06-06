@@ -56,11 +56,14 @@ public class TestFieldLookupAccessibility {
     private static final boolean STATIC_FINALS_ARE_UNMODIFIABLE;
 
     static {
-        boolean isUnmodifiable;
+        boolean isUnmodifiable = false;
         try {
-            isUnmodifiable = TestFieldLookupAccessibility.class.getDeclaredField("STATIC_FINALS_ARE_UNMODIFIABLE").isMonotonic();
+            Field f = TestFieldLookupAccessibility.class
+                    .getDeclaredField("STATIC_FINALS_ARE_UNMODIFIABLE");
+            f.setAccessible(true);
+            f.set(null, false);
         } catch (Exception e) {
-            // This means code runs in hotspot.
+            // This means code runs in hotspot or newer ART.
             isUnmodifiable = true;
         }
         STATIC_FINALS_ARE_UNMODIFIABLE = isUnmodifiable;

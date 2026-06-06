@@ -18,13 +18,12 @@ package org.apache.harmony.dalvik.ddmc;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
 /**
  * Declarations for some VM-internal DDM stuff.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class DdmVmInternal {
@@ -38,8 +37,6 @@ public final class DdmVmInternal {
      * This is built into the VM, since that's where threads get managed.
      *
      * @param enabled {@code true} to enable thread notification; {@code false} to disable
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     native public static void setThreadNotifyEnabled(boolean enabled);
@@ -49,18 +46,16 @@ public final class DdmVmInternal {
      *
      * Returns a byte array with the THST data, or null if something
      * went wrong.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     native public static byte[] getThreadStats();
 
     /**
      * Get a stack trace for the specified thread ID.  The ID can be found
      * in the data from getThreadStats.
-     * *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     native public static StackTraceElement[] getStackTraceById(int threadId);
 
@@ -68,8 +63,6 @@ public final class DdmVmInternal {
      * Enable or disable "recent allocation" tracking.
      *
      * @param enabled {@code true} to enable recent allocation tracking; {@code false} to disable
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     native public static void setRecentAllocationsTrackingEnabled(boolean enabled);

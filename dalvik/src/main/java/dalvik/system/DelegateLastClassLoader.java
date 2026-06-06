@@ -129,8 +129,6 @@ public final class DelegateLastClassLoader extends PathClassLoader {
      *                             used by this new class loader. The shared library loaders are
      *                             always checked before the {@code dexPath} when looking
      *                             up classes and resources.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public DelegateLastClassLoader(
@@ -165,8 +163,6 @@ public final class DelegateLastClassLoader extends PathClassLoader {
      *                             used by this new class loader. These shared library loaders are
      *                             always checked <b>after</b> the {@code dexPath} when looking
      *                             up classes and resources.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public DelegateLastClassLoader(

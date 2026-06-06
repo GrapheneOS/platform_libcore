@@ -73,17 +73,18 @@ public class InterruptedIOException extends IOException {
     public int bytesTransferred = 0;
 
     // Android-added: Additional constructor for internal use.
-    /** @hide */
+
+    @android.annotation.Hide
     public InterruptedIOException(Throwable cause) {
         super(cause);
     }
 
     // Android-added: Additional constructor for internal use.
+
     /**
      * Constructs a new instance with given detail message and cause.
-     *
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public InterruptedIOException(String detailMessage, Throwable cause) {
         super(detailMessage, cause);
     }

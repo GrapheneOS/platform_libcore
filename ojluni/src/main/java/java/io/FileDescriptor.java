@@ -71,7 +71,8 @@ public final class FileDescriptor {
     private boolean append;
 
     // Android-added: value of ownerId indicating that a FileDescriptor is unowned.
-    /** @hide */
+
+    @android.annotation.Hide
     public static final long NO_OWNER = 0L;
 
     // Android-added: lock for release$.
@@ -171,8 +172,8 @@ public final class FileDescriptor {
     /**
      * Returns the int descriptor. It's highly unlikely you should be calling this. Please discuss
      * your needs with a libcore maintainer before using this method.
-     * @hide internal use only
      */
+    // internal use only
     public final int getInt$() {
         return descriptor;
     }
@@ -181,9 +182,8 @@ public final class FileDescriptor {
     /**
      * Sets the int descriptor. It's highly unlikely you should be calling this. Please discuss
      * your needs with a libcore maintainer before using this method.
-     *
-     * @hide This method is @SystemApi(MODULE_LIBRARIES) and used by AFileDescriptor_setFd.
      */
+    // This method is @SystemApi(MODULE_LIBRARIES) and used by AFileDescriptor_setFd.
     public final void setInt$(int fd) {
         this.descriptor = fd;
         if (fd != -1) {
@@ -194,13 +194,13 @@ public final class FileDescriptor {
     // BEGIN Android-added: Method to clone standard file descriptors.
     // Required as a consequence of RuntimeInit#redirectLogStreams. Cloning is used in
     // ZygoteHooks.onEndPreload().
+
     /**
      * Clones the current native file descriptor and uses this for this FileDescriptor instance.
      *
      * This method does not close the current native file descriptor.
-     *
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public void cloneForFork() {
         try {
             int newDescriptor = Os.fcntlInt(this, F_DUPFD_CLOEXEC, 0);
@@ -212,11 +212,12 @@ public final class FileDescriptor {
     // END Android-added: Method to clone standard file descriptors.
 
     // BEGIN Android-added: Methods to enable ownership enforcement of Unix file descriptors.
+
     /**
      * Returns the owner ID of this FileDescriptor. It's highly unlikely you should be calling this.
      * Please discuss your needs with a libcore maintainer before using this method.
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public long getOwnerId$() {
         return this.ownerId;
     }
@@ -228,8 +229,8 @@ public final class FileDescriptor {
      * It's highly unlikely you should be calling this.
      * Please discuss your needs with a libcore maintainer before using this method.
      * @param newOwnerId the owner ID of the Object that is responsible for closing this FileDescriptor
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public void setOwnerId$(long newOwnerId) {
         this.ownerId = newOwnerId;
     }
@@ -239,9 +240,8 @@ public final class FileDescriptor {
      *
      * The returned instance is not necessarily {@code valid()}, if the original FileDescriptor
      * was invalid, or if another thread concurrently calls {@code release$()}.
-     *
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public FileDescriptor release$() {
       FileDescriptor result = new FileDescriptor();
       synchronized (releaseLock) {
@@ -256,9 +256,11 @@ public final class FileDescriptor {
     // END Android-added: Methods to enable ownership enforcement of Unix file descriptors.
 
     // Android-added: Needed for framework to test if it's a socket.
+
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public boolean isSocket$() {
         return isSocket(descriptor);
     }

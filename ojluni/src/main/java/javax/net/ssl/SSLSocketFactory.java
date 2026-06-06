@@ -270,9 +270,8 @@ public abstract class SSLSocketFactory extends SocketFactory
      * @throws NullPointerException if {@code s} is {@code null}
      *
      * @since 1.8
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public Socket createSocket(Socket s, InputStream consumed,
             boolean autoClose) throws IOException {
         throw new UnsupportedOperationException();

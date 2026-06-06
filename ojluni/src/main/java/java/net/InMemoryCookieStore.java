@@ -43,13 +43,14 @@ import java.util.concurrent.locks.ReentrantLock;
 // Remove cookieJar and domainIndex. Use urlIndex as single Cookie storage
 // Fix InMemoryCookieStore#remove to verify cookie URI before removal
 // Fix InMemoryCookieStore#removeAll to return false if it's empty.
+
 /**
  * A simple in-memory java.net.CookieStore implementation
  *
  * @author Edward Wang
  * @since 1.6
- * @hide Visible for testing only.
  */
+@android.annotation.Hide
 public class InMemoryCookieStore implements CookieStore {
     // the in-memory representation of cookies
     // BEGIN Android-removed: Remove cookieJar and domainIndex.

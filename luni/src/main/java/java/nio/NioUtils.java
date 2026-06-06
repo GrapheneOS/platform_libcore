@@ -18,6 +18,7 @@ package java.nio;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -33,7 +34,7 @@ import static android.system.OsConstants.O_RDONLY;
 import static android.system.OsConstants.O_WRONLY;
 
 /**
- * @hide internal use only
+ * internal use only
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NioUtils {
@@ -44,8 +45,6 @@ public final class NioUtils {
      * Frees {@link DirectByteBuffer} running associated {@link sun.misc.Cleaner Cleaner}.
      *
      * @param buffer to free with associated {@code Cleaner}
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -65,9 +64,8 @@ public final class NioUtils {
 
     /**
      * Returns the int file descriptor from within the given FileChannel 'fc'.
-     *
-     * @hide
      */
+    @Hide
     public static FileDescriptor getFD(FileChannel fc) {
         return ((FileChannelImpl) fc).fd;
     }
@@ -75,9 +73,8 @@ public final class NioUtils {
     /**
      * Helps bridge between io and nio. This method is kept only for the hidden API access.
      * art/build/boot/hiddenapi/hiddenapi-max-target-o-low-priority.txt
-     *
-     * @hide
      */
+    @Hide
     public static FileChannel newFileChannel(Closeable ioObject, FileDescriptor fd, int mode) {
         boolean readable = (mode & O_ACCMODE) != O_WRONLY;
         boolean writable = (mode & O_ACCMODE) != O_RDONLY;
@@ -85,14 +82,13 @@ public final class NioUtils {
     }
 
     /**
-     * Exposes the array backing a non-direct {@link java.nio.ByteBuffer ByteBuffer}, even if
-     * the {@link java.nio.ByteBuffer ByteBuffer} is read-only.
-     * Normally, attempting to access the array backing a read-only buffer throws.
+     * Exposes the array backing a non-direct {@link java.nio.ByteBuffer ByteBuffer}, if
+     * the buffer isn't read-only.
+     *
+     * This method will be deprecated. Please use {@link java.nio.ByteBuffer#array()} instead.
      *
      * @param b  {@link java.nio.ByteBuffer ByteBuffer} to access its backing array.
      * @return   buffer's underlying array.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -102,12 +98,12 @@ public final class NioUtils {
 
     /**
      * Exposes the array offset for the array backing a non-direct {@link java.nio.ByteBuffer ByteBuffer},
-     * even if the {@link java.nio.ByteBuffer ByteBuffer} is read-only.
+     * if the buffer isn't read-only.
+     *
+     * This method will be deprecated. Please use {@link java.nio.ByteBuffer#arrayOffset()} instead.
      *
      * @param b  {@link java.nio.ByteBuffer ByteBuffer} to access its backing array offset.
      * @return   buffer's underlying array data offset.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

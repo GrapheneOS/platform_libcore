@@ -37,7 +37,6 @@ import sun.misc.Cleaner;
 import sun.nio.ch.DirectBuffer;
 
 // Not final because it is extended in tests.
-/** @hide */
 public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
 
     /**
@@ -118,7 +117,6 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     // BEGIN Android-changed: Remove MemorySegmentProxy and merge with read-only buffer.
-    /** @hide */
     public DirectByteBuffer(int cap, long addr,
                             FileDescriptor fd,
                             Runnable unmapper,

@@ -16,6 +16,8 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FilterInputStream;
@@ -46,7 +48,7 @@ public class ClassPathURLStreamHandler extends Handler {
     this(jarFileName, /* enableZipPathValidator */ true);
   }
 
-  /** @hide */
+  @Hide
   public ClassPathURLStreamHandler(String jarFileName, boolean enableZipPathValidator) throws
           IOException {
     jarFile = new JarFile(jarFileName, enableZipPathValidator, /* verify */ true);

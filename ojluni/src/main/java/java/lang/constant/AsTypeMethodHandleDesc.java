@@ -37,6 +37,7 @@ import static java.util.Objects.requireNonNull;
  * {@link MethodHandle} constant that performs a {@link MethodHandle#asType(MethodType)}
  * adaptation on another {@link MethodHandle}.
  */
+@android.annotation.Hide
 final class AsTypeMethodHandleDesc extends DynamicConstantDesc<MethodHandle>
         implements MethodHandleDesc {
 

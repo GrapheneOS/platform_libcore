@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -30,52 +31,45 @@ import libcore.util.Objects;
  * Corresponds to Linux's {@code struct sockaddr_ll}.
  *
  * See <a href="https://man7.org/linux/man-pages/man7/packet.7.html">packet(7)</a>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class PacketSocketAddress extends SocketAddress {
+
     /**
      * Protocol. An Ethernet protocol type, e.g., {@link OsConstants#ETH_P_IPV6}.
-     *
-     * @hide
      */
+    @Hide
     public final int sll_protocol;
 
     /**
      * Interface index.
-     *
-     * @hide
      */
+    @Hide
     public final int sll_ifindex;
 
     /**
      * ARP hardware type. One of the {@code ARPHRD_*} constants, such as
      * {@link OsConstants#ARPHRD_ETHER}.
-     *
-     * @hide
      */
+    @Hide
     public final int sll_hatype;
 
     /**
      * Packet type.
-     *
-     * @hide
      */
+    @Hide
     public final int sll_pkttype;
 
     /**
      * Hardware address.
-     *
-     * @hide
      */
+    @Hide
     public final byte[] sll_addr;
 
     /**
      * Constructs a new PacketSocketAddress. Used from native code.
-     *
-     * @hide
      */
+    @Hide
     public PacketSocketAddress(int sll_protocol, int sll_ifindex, int sll_hatype, int sll_pkttype,
             byte[] sll_addr) {
         this.sll_protocol = sll_protocol;
@@ -94,8 +88,6 @@ public final class PacketSocketAddress extends SocketAddress {
      * @param sll_protocol protocol field in {@code struct sockaddr_ll}
      * @param sll_ifindex  interface index number field in {@code struct sockaddr_ll}
      * @param sll_addr     physical-layer address field in {@code struct sockaddr_ll}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public PacketSocketAddress(int sll_protocol, int sll_ifindex, byte[] sll_addr) {
@@ -108,9 +100,8 @@ public final class PacketSocketAddress extends SocketAddress {
 
     /**
      * Legacy constructor. Kept for @UnsupportedAppUsage only.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public PacketSocketAddress(short sll_protocol, int sll_ifindex) {
         this.sll_protocol = sll_protocol;
@@ -122,9 +113,8 @@ public final class PacketSocketAddress extends SocketAddress {
 
     /**
      * Legacy constructor. Kept for @UnsupportedAppUsage only.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public PacketSocketAddress(int sll_ifindex, byte[] sll_addr) {
         this.sll_protocol = 0;
@@ -134,9 +124,7 @@ public final class PacketSocketAddress extends SocketAddress {
         this.sll_addr = sll_addr;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override
     public String toString() {
         return Objects.toString(this);

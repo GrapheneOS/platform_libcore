@@ -18,6 +18,7 @@ package java.nio;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import android.compat.annotation.UnsupportedAppUsage;
@@ -25,7 +26,6 @@ import android.compat.annotation.UnsupportedAppUsage;
 /**
  * This class is used via JNI by code in frameworks/base/ and
  * by the JniConstants cache in libnativehelper/.
- * @hide
  */
 // @VisibleForTesting : was default
 @SystemApi(client = MODULE_LIBRARIES)
@@ -37,8 +37,8 @@ public final class NIOAccess {
      * Returns the underlying native pointer to the data of the given
      * Buffer starting at the Buffer's current position, or 0 if the
      * Buffer is not backed by native heap storage.
-     * @hide
      */
+    @Hide
     // @VisibleForTesting : was default
     @UnsupportedAppUsage
     public static long getBasePointer(Buffer b) {
@@ -55,8 +55,6 @@ public final class NIOAccess {
      *
      * @param b  {@code Buffer} to get its underlying data array
      * @return   underlying Java array
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -73,8 +71,6 @@ public final class NIOAccess {
      *
      * @param b {@code Buffer} to get its underlying data array's base offset
      * @return  underlying Java array's base offset
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)

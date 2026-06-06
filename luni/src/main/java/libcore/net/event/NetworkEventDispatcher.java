@@ -18,6 +18,7 @@ package libcore.net.event;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.util.List;
@@ -25,8 +26,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * A singleton used to dispatch network events to registered listeners.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetworkEventDispatcher {
@@ -40,8 +39,6 @@ public final class NetworkEventDispatcher {
    * Returns the shared {@link NetworkEventDispatcher} instance.
    *
    * @return singleton instance of {@link NetworkEventDispatcher}
-   *
-   * @hide
    */
   @UnsupportedAppUsage
   @SystemApi(client = MODULE_LIBRARIES)
@@ -49,16 +46,18 @@ public final class NetworkEventDispatcher {
     return instance;
   }
 
-  /** @hide Visible for testing. Use {@link #getInstance()} instead. */
+  /**
+   * Visible for testing. Use {@link #getInstance()} instead.
+   */
+  @Hide
   public NetworkEventDispatcher() {
   }
 
   /**
    * Registers a listener to be notified when network events occur.
    * It can be deregistered using {@link #removeListener(NetworkEventListener)}
-   *
-   * @hide
    */
+  @Hide
   @UnsupportedAppUsage
   public void addListener(NetworkEventListener toAdd) {
     if (toAdd == null) {
@@ -70,9 +69,8 @@ public final class NetworkEventDispatcher {
   /**
    * De-registers a listener previously added with {@link #addListener(NetworkEventListener)}. If
    * the listener was not previously registered this is a no-op.
-   *
-   * @hide
    */
+  @Hide
   public void removeListener(NetworkEventListener toRemove) {
     for (NetworkEventListener listener : listeners) {
       if (listener == toRemove) {
@@ -84,8 +82,6 @@ public final class NetworkEventDispatcher {
 
   /**
    * Notifies registered listeners of a network configuration change.
-   *
-   * @hide
    */
   @SystemApi(client = MODULE_LIBRARIES)
   public void dispatchNetworkConfigurationChange() {

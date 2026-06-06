@@ -109,15 +109,6 @@ flag {
 
 flag {
     namespace: "core_libraries"
-    name: "schedule_at_fixed_rate_new_behavior"
-    description: "If true, force-enables go/scheduleAtFixedRate-behavior-change regardless of AppCompat flag or SDK_INT value"
-    bug: "352746637"
-    # APIs provided by a mainline module can only use a frozen flag.
-    is_fixed_read_only: true
-}
-
-flag {
-    namespace: "core_libraries"
     name: "hpke_public_api"
     is_exported: true
     description: "This flag includes HPKE public APIs"
@@ -156,6 +147,15 @@ flag {
 }
 
 flag {
+    namespace: "core_libraries"
+    name: "openjdk_25_v2_apis"
+    is_exported: true
+    description: "This flag includes OpenJDK APIs released in 26Q4."
+    bug: "487931212"
+    is_fixed_read_only: true
+}
+
+flag {
     name: "virtual_thread_api_v1"
     namespace: "core_libraries"
     description: "Flag for the version 1 of Virtual Thread API."
@@ -164,3 +164,56 @@ flag {
     is_exported: true
 }
 
+flag {
+    namespace: "network_security"
+    name: "network_security_policy_reason_ct_enabled_api"
+    is_exported: true
+    description: "Flag to gate the new getCertificateTransparencyVerificationReason method in NetworkSecurityPolicy"
+    bug: "425786616"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "network_security"
+    name: "encrypted_client_hello_modes"
+    is_exported: true
+    description: "Flag to gate the adjustments to the ECH modes in NetworkSecurityPolicy"
+    bug: "515015564"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "network_security"
+    name: "network_security_policy_ech_api"
+    is_exported: true
+    description: "Flag to gate the new APIs in NetworkSecurityPolicy related to ECH"
+    bug: "419020719"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "core_libraries"
+    name: "enable_pcc_framework_support"
+    is_exported: true
+    description: "This flag enables PCC framework support"
+    bug: "486173312"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "system_performance"
+    name: "os_no_throw_apis"
+    is_exported: true
+    description: "Java APIs for non-throwing read/recvfrom"
+    bug: "476434241"
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "core_libraries"
+    name: "always_false_test_flag"
+    is_exported: false
+    description: "This flag is for testing purpose only and should never be true."
+    bug: "443939040"
+    is_fixed_read_only: true
+}

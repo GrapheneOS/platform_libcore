@@ -16,13 +16,14 @@
 
 package android.system;
 
+import android.annotation.Hide;
+
 import libcore.util.Objects;
 
 /**
  * Corresponds to C's {@code struct ucred}.
- *
- * @hide
  */
+@Hide
 public final class StructUcred {
     /** The peer's process id. */
     public final int pid;

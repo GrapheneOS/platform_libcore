@@ -69,6 +69,7 @@ import java.util.stream.Stream;
 
 import libcore.junit.junit3.TestCaseWithRules;
 import libcore.junit.util.ResourceLeakageDetector;
+import libcore.test.util.SocketUtil;
 
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -468,9 +469,19 @@ public class SocketTest {
                     s.connect(unreachableIp, 0 /* infinite */);
                     throw new AssertionError(
                             "connect() to address(" + unreachableIp + ") did not block as required");
-                } catch (Exception exception) {
-                    // Return the exception so that it can be inspected.
-                    return exception;
+                } catch (SocketException ex) {
+                    // This will skip the test if the exception indicates network unavailability.
+                    try {
+                        SocketUtil.checkIfNetworkUnavailable(ex);
+                    } catch (org.junit.AssumptionViolatedException avex) {
+                        // Return the assumption failure so it is handled correctly in the test thread.
+                        return avex;
+                    }
+                    // If the test is not skipped, return the exception to be inspected.
+                    return ex;
+                } catch (Exception ex) {
+                    // Catch other exceptions if necessary
+                    return ex;
                 }
             };
             Future<Throwable> connectResult = Executors.newSingleThreadScheduledExecutor().submit(connectWorker);
@@ -485,6 +496,14 @@ public class SocketTest {
                 // We expect an ExecutionError here. If not something has gone wrong with the test
                 // logic.
                 Throwable error = connectResult.get();
+                if (error instanceof org.junit.AssumptionViolatedException) {
+                    throw (org.junit.AssumptionViolatedException) error;
+                }
+                if (error instanceof java.net.NoRouteToHostException || error instanceof java.net.ConnectException) {
+                    // The network environment actively rejected the connection, meaning we cannot test
+                    // the blocking behavior. Skip the test gracefully.
+                    org.junit.Assume.assumeTrue("Environment actively rejects unreachable IP", false);
+                }
                 throw new AssertionError("Unexpected result from connectWorker", error);
             }
 

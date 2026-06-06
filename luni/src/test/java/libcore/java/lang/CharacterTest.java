@@ -19,6 +19,9 @@ package libcore.java.lang;
 import android.icu.text.UnicodeSet;
 import android.icu.text.UnicodeSetIterator;
 
+import libcore.test.annotation.NonCts;
+import libcore.test.reasons.NonCtsReasons;
+
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.function.IntPredicate;
@@ -243,18 +246,12 @@ public class CharacterTest extends junit.framework.TestCase {
   }
 
   // http://b/9690863
+  @NonCts(bug = 498867260, reason = NonCtsReasons.NON_BREAKING_BEHAVIOR_FIX)
   public void test_isSpaceChar_against_icu4c() throws Exception {
     Method m = Character.class.getDeclaredMethod("isSpaceChar" + "Impl", int.class);
     m.setAccessible(true);
     for (int i = 0; i <= 0xffff; ++i) {
-      // ICU and the RI disagree about character 0x180e. Remove this special case if this changes
-      // or Android decides to follow ICU exactly.
-      if (i == 0x180e) {
-        assertTrue(Character.isSpaceChar(i));
-        assertFalse((Boolean) m.invoke(null, i));
-      } else {
-        assertEquals("Failed for character " + i, m.invoke(null, i), Character.isSpaceChar(i));
-      }
+      assertEquals("Failed for character " + i, m.invoke(null, i), Character.isSpaceChar(i));
     }
   }
 
@@ -268,19 +265,20 @@ public class CharacterTest extends junit.framework.TestCase {
   }
 
   // http://b/9690863
+  @NonCts(bug = 498867260, reason = NonCtsReasons.NON_BREAKING_BEHAVIOR_FIX)
   public void test_isWhitespace_against_icu4c() throws Exception {
     Method m = Character.class.getDeclaredMethod("isWhitespace" + "Impl", int.class);
     m.setAccessible(true);
     for (int i = 0; i <= 0xffff; ++i) {
-      // ICU and the RI disagree about character 0x180e. Remove this special case if this changes
-      // or Android decides to follow ICU exactly.
-      if (i == 0x180e) {
-          assertTrue(Character.isWhitespace(i));
-          assertFalse((Boolean) m.invoke(null, i));
-      } else {
-        assertEquals("Failed for character " + i, m.invoke(null, i), Character.isWhitespace(i));
-      }
+      assertEquals("Failed for character " + i, m.invoke(null, i), Character.isWhitespace(i));
     }
+  }
+
+  public void test_isWhitespace_180e() {
+    // Since Java 11, Mongolian vowel separator is not considered whitespace.
+    // http://b/486153102
+    assertFalse(Character.isWhitespace(0x180e));
+    assertFalse(Character.isSpaceChar(0x180e));
   }
 
   // http://b/15492712

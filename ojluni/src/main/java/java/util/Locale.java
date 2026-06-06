@@ -1012,13 +1012,13 @@ public final class Locale implements Cloneable, Serializable {
     }
 
     // BEGIN Android-added: Add a static method to clear the stale entries in Zygote
+
     /**
      * This method cleans the stale entries in LOCALECACHE.  This would
      * be called in Zygote after GC but before fork, and so to avoid the
      * cleaning of the cache to happen in child processes.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static void cleanCache() {
         Cache.LOCALECACHE.cleanStaleEntries();
     }
@@ -1154,8 +1154,9 @@ public final class Locale implements Cloneable, Serializable {
     }
 
     /**
-     * @hide visible for testing.
+     * visible for testing.
      */
+    @android.annotation.Hide
     // Android-changed: Make initDefault() @hide public for testing.
     // private static Locale initDefault() {
     public static Locale initDefault() {

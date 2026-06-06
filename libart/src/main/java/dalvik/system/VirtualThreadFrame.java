@@ -15,9 +15,9 @@
  */
 package dalvik.system;
 
-/**
- * @hide
- */
+import android.annotation.Hide;
+
+@Hide
 public final class VirtualThreadFrame {
 
     /** art::ShadowFrame */

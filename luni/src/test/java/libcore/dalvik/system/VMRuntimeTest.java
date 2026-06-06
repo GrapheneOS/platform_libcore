@@ -20,13 +20,18 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import android.platform.test.annotations.RequiresFlagsEnabled;
+import android.platform.test.flag.junit.CheckFlagsRule;
+import android.platform.test.flag.junit.DeviceFlagsValueProvider;
 
 import java.lang.reflect.Array;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import dalvik.system.VMRuntime;
 
+import libcore.junit.util.LibcoreFlagsValueProvider;
+
 import org.junit.Assume;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -36,6 +41,10 @@ import org.junit.runners.JUnit4;
  */
 @RunWith(JUnit4.class)
 public final class VMRuntimeTest {
+
+    @Rule
+    public final CheckFlagsRule mCheckFlagsRule =
+            LibcoreFlagsValueProvider.createCheckFlagsRule();
 
     private void doTestNewNonMovableArray(Class<?> componentType, int step, int maxLength) {
         // Can't create negative sized arrays.
@@ -160,7 +169,7 @@ public final class VMRuntimeTest {
 
     @Test
     public void testIsArtTestRwFlagEnabled() {
-        Assume.assumeTrue(VMRuntime.isArtTestRwFlagEnabled());
+        assertTrue(VMRuntime.isArtTestRwFlagEnabled());
     }
 
 

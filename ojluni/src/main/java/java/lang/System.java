@@ -1152,9 +1152,8 @@ public final class System {
      *
      * This is called from native code when the environment needs to change under native
      * bridge emulation.
-     *
-     * @hide also visible for tests.
      */
+    @android.annotation.Hide
     public static void setUnchangeableSystemProperty(String key, String value) {
         checkKey(key);
         unchangeableProps.put(key, value);
@@ -1831,43 +1830,49 @@ public final class System {
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logE(String message) {
         log('E', message, null);
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logE(String message, Throwable th) {
         log('E', message, th);
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logI(String message) {
         log('I', message, null);
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logI(String message, Throwable th) {
         log('I', message, th);
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logW(String message) {
         log('W', message, null);
     }
 
     /**
-     * @hide internal use only
+     * internal use only
      */
+    @android.annotation.Hide
     public static void logW(String message, Throwable th) {
         log('W', message, th);
     }

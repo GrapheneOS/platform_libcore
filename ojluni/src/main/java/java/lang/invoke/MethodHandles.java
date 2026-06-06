@@ -1069,6 +1069,7 @@ assertEquals("[x, y, z]", pb.command().toString());
 
         // BEGIN Android-added: Add findClass(String) from OpenJDK 17. http://b/270028670
         // TODO: Unhide this method.
+
         /**
          * Looks up a class by name from the lookup context defined by this {@code Lookup} object,
          * <a href="MethodHandles.Lookup.html#equiv">as if resolved</a> by an {@code ldc} instruction.
@@ -1089,8 +1090,8 @@ assertEquals("[x, y, z]", pb.command().toString());
          * @throws NullPointerException if {@code targetName} is null
          * @since 9
          * @jvms 5.4.3.1 Class and Interface Resolution
-         * @hide
          */
+        @android.annotation.Hide
         public Class<?> findClass(String targetName) throws ClassNotFoundException, IllegalAccessException {
             Class<?> targetClass = Class.forName(targetName, false, lookupClass.getClassLoader());
             return accessClass(targetClass);
@@ -1242,6 +1243,7 @@ assertEquals("[x, y, z]", pb.command().toString());
         }
 
         // TODO: Unhide this method.
+
         /**
          * Determines if a class can be accessed from the lookup context defined by
          * this {@code Lookup} object. The static initializer of the class is not run.
@@ -1314,8 +1316,8 @@ assertEquals("[x, y, z]", pb.command().toString());
          * @throws NullPointerException if {@code targetClass} is {@code null}
          * @since 9
          * @see <a href="#cross-module-lookup">Cross-module lookups</a>
-         * @hide
          */
+        @android.annotation.Hide
         public Class<?> accessClass(Class<?> targetClass) throws IllegalAccessException {
             if (!isClassAccessible(targetClass)) {
                 throw makeAccessException(targetClass);
@@ -1533,7 +1535,7 @@ assertEquals(""+l, (String) MH_this.invokeExact(subl)); // Listie method
                 }
             }
 
-            if (isSetterKind && field.isMonotonic()) {
+            if (isSetterKind && field.isUnmodifiable()) {
                 throw new IllegalAccessException("Field " + field + " can't be overwritten");
             }
 
@@ -2446,14 +2448,21 @@ return mh1;
         }
     }
 
-    /** @hide */ public static byte arrayElementGetter(byte[] array, int i) { return array[i]; }
-    /** @hide */ public static boolean arrayElementGetter(boolean[] array, int i) { return array[i]; }
-    /** @hide */ public static char arrayElementGetter(char[] array, int i) { return array[i]; }
-    /** @hide */ public static short arrayElementGetter(short[] array, int i) { return array[i]; }
-    /** @hide */ public static int arrayElementGetter(int[] array, int i) { return array[i]; }
-    /** @hide */ public static long arrayElementGetter(long[] array, int i) { return array[i]; }
-    /** @hide */ public static float arrayElementGetter(float[] array, int i) { return array[i]; }
-    /** @hide */ public static double arrayElementGetter(double[] array, int i) { return array[i]; }
+    @android.annotation.Hide public static byte arrayElementGetter(byte[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static boolean arrayElementGetter(boolean[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static char arrayElementGetter(char[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static short arrayElementGetter(short[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static int arrayElementGetter(int[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static long arrayElementGetter(long[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static float arrayElementGetter(float[] array, int i) { return array[i]; }
+
+    @android.annotation.Hide public static double arrayElementGetter(double[] array, int i) { return array[i]; }
     private static Object arrayElementGetter(Object[] array, int i) { return array[i]; }
 
     /**
@@ -2494,21 +2503,28 @@ return mh1;
         }
     }
 
-    /** @hide */
+    @android.annotation.Hide
     public static void arrayElementSetter(byte[] array, int i, byte val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(boolean[] array, int i, boolean val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(char[] array, int i, char val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(short[] array, int i, short val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(int[] array, int i, int val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(long[] array, int i, long val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(float[] array, int i, float val) { array[i] = val; }
-    /** @hide */
+
+    @android.annotation.Hide
     public static void arrayElementSetter(double[] array, int i, double val) { array[i] = val; }
     private static void arrayElementSetter(Object[] array, int i, Object val) { array[i] = val; }
 
@@ -3244,14 +3260,22 @@ assert((int)twice.invokeExact(21) == 42);
     }
 
     // Android-added: helper methods for identity().
-    /** @hide */ public static byte identity(byte val) { return val; }
-    /** @hide */ public static boolean identity(boolean val) { return val; }
-    /** @hide */ public static char identity(char val) { return val; }
-    /** @hide */ public static short identity(short val) { return val; }
-    /** @hide */ public static int identity(int val) { return val; }
-    /** @hide */ public static long identity(long val) { return val; }
-    /** @hide */ public static float identity(float val) { return val; }
-    /** @hide */ public static double identity(double val) { return val; }
+
+    @android.annotation.Hide public static byte identity(byte val) { return val; }
+
+    @android.annotation.Hide public static boolean identity(boolean val) { return val; }
+
+    @android.annotation.Hide public static char identity(char val) { return val; }
+
+    @android.annotation.Hide public static short identity(short val) { return val; }
+
+    @android.annotation.Hide public static int identity(int val) { return val; }
+
+    @android.annotation.Hide public static long identity(long val) { return val; }
+
+    @android.annotation.Hide public static float identity(float val) { return val; }
+
+    @android.annotation.Hide public static double identity(double val) { return val; }
 
     private static MethodHandle zero(Wrapper btw, Class<?> rtype) {
         int pos = btw.ordinal();
@@ -5894,8 +5918,8 @@ assertEquals("boojum", (String) catTrace.invokeExact("boo", "jum"));
      * @param counter the counter parameter, passed in during loop execution.
      *
      * @return whether the counter has reached the limit.
-     * @hide
      */
+    @android.annotation.Hide
     public static boolean countedLoopPredicate(int limit, int counter) {
         return counter < limit;
     }
@@ -5908,8 +5932,8 @@ assertEquals("boojum", (String) catTrace.invokeExact("boo", "jum"));
      * @param counter the loop counter.
      *
      * @return the loop counter incremented by 1.
-     * @hide
      */
+    @android.annotation.Hide
     public static int countedLoopStep(int limit, int counter) {
         return counter + 1;
     }
@@ -5920,8 +5944,8 @@ assertEquals("boojum", (String) catTrace.invokeExact("boo", "jum"));
      * @param it the {@link Iterable} over which the loop iterates.
      *
      * @return an {@link Iterator} over the argument's elements.
-     * @hide
      */
+    @android.annotation.Hide
     public static Iterator<?> initIterator(Iterable<?> it) {
         return it.iterator();
     }
@@ -5932,8 +5956,8 @@ assertEquals("boojum", (String) catTrace.invokeExact("boo", "jum"));
      * @param it the iterator to be checked.
      *
      * @return {@code true} iff there are more elements to iterate over.
-     * @hide
      */
+    @android.annotation.Hide
     public static boolean iteratePredicate(Iterator<?> it) {
         return it.hasNext();
     }
@@ -5945,8 +5969,8 @@ assertEquals("boojum", (String) catTrace.invokeExact("boo", "jum"));
      * @param it the iterator.
      *
      * @return the next element from the iterator.
-     * @hide
      */
+    @android.annotation.Hide
     public static Object iterateNext(Iterator<?> it) {
         return it.next();
     }

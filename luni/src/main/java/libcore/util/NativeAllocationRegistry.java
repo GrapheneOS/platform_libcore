@@ -18,6 +18,7 @@ package libcore.util;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.FlaggedApi;
 import android.system.Os;
@@ -55,8 +56,6 @@ import libcore.util.NonNull;
  * native function used to free the allocation and the estimated size of the
  * allocation. Once a NativeAllocationRegistry is instantiated, it can be
  * used to register any number of native allocations of that kind.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
@@ -113,8 +112,6 @@ public class NativeAllocationRegistry {
      *                     Approximate values are acceptable.
      * @return allocated {@link NativeAllocationRegistry}
      * @throws IllegalArgumentException If {@code size} is negative
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull NativeAllocationRegistry createNonmalloced(
@@ -142,8 +139,6 @@ public class NativeAllocationRegistry {
      *                     Approximate values are acceptable.
      * @return allocated {@link NativeAllocationRegistry}
      * @throws IllegalArgumentException If {@code size} is negative
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull NativeAllocationRegistry createNonmalloced(
@@ -175,8 +170,6 @@ public class NativeAllocationRegistry {
      *                     instead looks directly at {@code mallinfo()} information.
      * @return allocated {@link NativeAllocationRegistry}
      * @throws IllegalArgumentException If {@code size} is negative
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull NativeAllocationRegistry createMalloced(
@@ -197,8 +190,6 @@ public class NativeAllocationRegistry {
      *                     {@code void f(void* nativePtr)} used to free this
      *                     kind of native allocation
      * @return allocated {@link NativeAllocationRegistry}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -228,8 +219,6 @@ public class NativeAllocationRegistry {
      *                     instead looks directly at {@code mallinfo()} information.
      * @return allocated {@link NativeAllocationRegistry}
      * @throws IllegalArgumentException If {@code size} is negative
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull NativeAllocationRegistry createMalloced(
@@ -253,8 +242,6 @@ public class NativeAllocationRegistry {
      *                     {@code void f(void* nativePtr)} used to free this
      *                     kind of native allocation
      * @return allocated {@link NativeAllocationRegistry}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull NativeAllocationRegistry createMalloced(
@@ -327,8 +314,6 @@ public class NativeAllocationRegistry {
      *                     allocation, excluding memory allocated with system malloc.
      *                     A value of 0 indicates that the memory was allocated mainly
      *                     with malloc.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public NativeAllocationRegistry(
@@ -357,8 +342,6 @@ public class NativeAllocationRegistry {
      *     - allocated from malloc (malloced) or not from malloc (nonmalloced)
      *
      * Metrics from different registries but of the same class will be aggregated.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final class Metrics {
@@ -437,8 +420,6 @@ public class NativeAllocationRegistry {
      *   a linear search will be fast enough here
      *   2) Use the previous number of aggregated classes + 1 to minimize
      *   memory usage, assuming the number doesn't jump much from last time.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static synchronized @NonNull Collection<Metrics> getMetrics() {
@@ -493,8 +474,6 @@ public class NativeAllocationRegistry {
      *                           called with {@code nativePtr} as its
      *                           argument before the {@link OutOfMemoryError} is
      *                           thrown.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @libcore.api.IntraCoreApi
@@ -564,8 +543,8 @@ public class NativeAllocationRegistry {
 
     /**
      * ReferenceQueueDaemon timeout code needs to identify these for better diagnostics.
-     * @hide
      */
+    @Hide
     public static boolean isCleanerThunk(Object obj) {
         return obj instanceof CleanerThunk;
     }
@@ -614,8 +593,6 @@ public class NativeAllocationRegistry {
      * @param freeFunction address of a native function used to free this
      *                     kind of native allocation
      * @param nativePtr    pointer to pass to freeing function
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void applyFreeFunction(long freeFunction, long nativePtr);

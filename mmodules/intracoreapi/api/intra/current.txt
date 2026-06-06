@@ -1,4 +1,5 @@
-// Signature format: 2.0
+// Signature format: 6.0
+// - style=java
 package android.compat {
 
   @libcore.api.IntraCoreApi public final class Compatibility {
@@ -7,11 +8,11 @@ package android.compat {
   }
 
   @libcore.api.IntraCoreApi public static final class Compatibility.ChangeConfig {
-    ctor @libcore.api.IntraCoreApi public Compatibility.ChangeConfig(@NonNull java.util.Set<java.lang.Long>, @NonNull java.util.Set<java.lang.Long>);
+    ctor @libcore.api.IntraCoreApi public Compatibility.ChangeConfig(@NonNull java.util.Set<Long>, @NonNull java.util.Set<Long>);
     method @NonNull @libcore.api.IntraCoreApi public long[] getDisabledChangesArray();
-    method @NonNull @libcore.api.IntraCoreApi public java.util.Set<java.lang.Long> getDisabledSet();
+    method @NonNull @libcore.api.IntraCoreApi public java.util.Set<Long> getDisabledSet();
     method @NonNull @libcore.api.IntraCoreApi public long[] getEnabledChangesArray();
-    method @NonNull @libcore.api.IntraCoreApi public java.util.Set<java.lang.Long> getEnabledSet();
+    method @NonNull @libcore.api.IntraCoreApi public java.util.Set<Long> getEnabledSet();
     method @libcore.api.IntraCoreApi public boolean isEmpty();
     method @libcore.api.IntraCoreApi public boolean isForceDisabled(long);
     method @libcore.api.IntraCoreApi public boolean isForceEnabled(long);
@@ -31,6 +32,7 @@ package dalvik.annotation.compat {
 
   @libcore.api.IntraCoreApi public class VersionCodes {
     field @libcore.api.IntraCoreApi public static final int BAKLAVA = 36; // 0x24
+    field @libcore.api.IntraCoreApi public static final int CINNAMON_BUN = 37; // 0x25
     field @libcore.api.IntraCoreApi public static final int CUR_DEVELOPMENT = 10000; // 0x2710
     field @libcore.api.IntraCoreApi public static final int O = 26; // 0x1a
     field @libcore.api.IntraCoreApi public static final int P = 28; // 0x1c
@@ -75,6 +77,10 @@ package dalvik.system {
     method @libcore.api.IntraCoreApi public Object newNonMovableArray(Class<?>, int);
   }
 
+  @libcore.api.IntraCoreApi public final class ZygoteHooks {
+    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @libcore.api.IntraCoreApi public static boolean isInZygote();
+  }
+
 }
 
 package java.net {
@@ -105,7 +111,7 @@ package java.security.spec {
 package libcore.api {
 
   @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.SOURCE) @java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE, java.lang.annotation.ElementType.FIELD, java.lang.annotation.ElementType.METHOD, java.lang.annotation.ElementType.CONSTRUCTOR, java.lang.annotation.ElementType.ANNOTATION_TYPE}) @libcore.api.IntraCoreApi public @interface CorePlatformApi {
-    method @libcore.api.IntraCoreApi public abstract libcore.api.CorePlatformApi.Status status() default libcore.api.CorePlatformApi.Status.LEGACY_ONLY;
+    method @libcore.api.IntraCoreApi public libcore.api.CorePlatformApi.Status status() default libcore.api.CorePlatformApi.Status.LEGACY_ONLY;
   }
 
   @libcore.api.IntraCoreApi public enum CorePlatformApi.Status {
@@ -129,8 +135,19 @@ package libcore.io {
 package libcore.net {
 
   @libcore.api.IntraCoreApi public abstract class NetworkSecurityPolicy {
+    method @FlaggedApi("com.android.libcore.network_security_policy_reason_ct_enabled_api") @libcore.api.IntraCoreApi public int getCertificateTransparencyVerificationReason(@NonNull String);
+    method @FlaggedApi("com.android.libcore.network_security_policy_ech_api") @libcore.api.IntraCoreApi public int getDomainEncryptionMode(@NonNull String);
     method @libcore.api.IntraCoreApi public static libcore.net.NetworkSecurityPolicy getInstance();
     method @libcore.api.IntraCoreApi public abstract boolean isCertificateTransparencyVerificationRequired(String);
+    field @FlaggedApi("com.android.libcore.network_security_policy_reason_ct_enabled_api") @libcore.api.IntraCoreApi public static final int CERTIFICATE_TRANSPARENCY_REASON_APP_OPT_IN = 2; // 0x2
+    field @FlaggedApi("com.android.libcore.network_security_policy_reason_ct_enabled_api") @libcore.api.IntraCoreApi public static final int CERTIFICATE_TRANSPARENCY_REASON_DOMAIN_OPT_IN = 3; // 0x3
+    field @FlaggedApi("com.android.libcore.network_security_policy_reason_ct_enabled_api") @libcore.api.IntraCoreApi public static final int CERTIFICATE_TRANSPARENCY_REASON_SDK_TARGET_DEFAULT_ENABLED = 1; // 0x1
+    field @FlaggedApi("com.android.libcore.network_security_policy_reason_ct_enabled_api") @libcore.api.IntraCoreApi public static final int CERTIFICATE_TRANSPARENCY_REASON_UNKNOWN = 0; // 0x0
+    field @FlaggedApi("com.android.libcore.network_security_policy_ech_api") @libcore.api.IntraCoreApi public static final int DOMAIN_ENCRYPTION_MODE_DISABLED = 1; // 0x1
+    field @FlaggedApi("com.android.libcore.network_security_policy_ech_api") @libcore.api.IntraCoreApi public static final int DOMAIN_ENCRYPTION_MODE_ENABLED = 3; // 0x3
+    field @FlaggedApi("com.android.libcore.network_security_policy_ech_api") @libcore.api.IntraCoreApi public static final int DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC = 2; // 0x2
+    field @FlaggedApi("com.android.libcore.encrypted_client_hello_modes") @libcore.api.IntraCoreApi public static final int DOMAIN_ENCRYPTION_MODE_REQUIRED = 4; // 0x4
+    field @FlaggedApi("com.android.libcore.network_security_policy_ech_api") @libcore.api.IntraCoreApi public static final int DOMAIN_ENCRYPTION_MODE_UNKNOWN = 0; // 0x0
   }
 
 }

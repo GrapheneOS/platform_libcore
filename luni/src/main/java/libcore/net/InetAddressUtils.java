@@ -17,6 +17,7 @@ package libcore.net;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import android.system.GaiException;
@@ -31,8 +32,6 @@ import static android.system.OsConstants.AI_NUMERICHOST;
 
 /**
  * Android specific utility methods for {@link InetAddress} instances.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class InetAddressUtils {
@@ -54,8 +53,6 @@ public class InetAddressUtils {
      *
      * @param address the address to parse.
      * @return true if the supplied address is numeric, false otherwise.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static boolean isNumericAddress(String address) {
@@ -74,8 +71,6 @@ public class InetAddressUtils {
      * @param address the address to parse, must be numeric.
      * @return an {@link InetAddress} instance corresponding to the address.
      * @throws IllegalArgumentException if {@code address} is not a numeric address.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static InetAddress parseNumericAddress(String address) {
@@ -86,9 +81,7 @@ public class InetAddressUtils {
         return result;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public static InetAddress parseNumericAddressNoThrow(String address) {
         StructAddrinfo hints = new StructAddrinfo();
         hints.ai_flags = AI_NUMERICHOST;
@@ -106,9 +99,8 @@ public class InetAddressUtils {
     /**
      * Like {@link #parseNumericAddressNoThrow(String)}}, but strips optional []
      * around a numeric IPv6 address.
-     *
-     * @hide
      */
+    @Hide
     public static InetAddress parseNumericAddressNoThrowStripOptionalBrackets(String address) {
         // Accept IPv6 addresses (only) in square brackets for compatibility.
         if (address.startsWith("[") && address.endsWith("]") && address.indexOf(':') != -1) {

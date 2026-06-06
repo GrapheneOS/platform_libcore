@@ -23,6 +23,7 @@ import java.io.ObjectInputStream;
 import java.time.Instant;
 import java.util.TimeZone;
 
+import libcore.test.annotation.NonMts;
 import libcore.util.ZoneInfo;
 
 /**
@@ -74,6 +75,20 @@ public class ZoneInfoTest extends TestCase {
       assertEquals("TimeZone API does not report consistently in this zone:" + tzId,
               tz.useDaylightTime(), tz.getDSTSavings() != 0);
     }
+  }
+
+  @NonMts(bug = 515687632, reason = "Depends on platform code.")
+  public void testPermanentDst() {
+    long[] transitions = { 1762074000, 1772964000 }; // 2025-11-02T09:00:00Z and 2026-03-08T10:00:00Z
+    byte[] types =       {          2,          1 }; // After March 2026 it is permanent DST.
+    int[] offsets =    { 0,  -25200, -28800 };
+    boolean[] isDsts = { false, true, false };
+
+    Instant now = Instant.ofEpochSecond(1779408000L); // 22 May 2026. A date after March 2026.
+    ZoneInfo zoneInfo = createZoneInfo("Permanent DST", transitions, types, offsets,
+            isDsts, now);
+    assertTrue(zoneInfo.useDaylightTime());
+    assertEquals(3600000, zoneInfo.getDSTSavings());
   }
 
   private static Instant timeFromSeconds(long timeInSeconds) {

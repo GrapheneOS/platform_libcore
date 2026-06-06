@@ -56,8 +56,8 @@ import java.util.function.LongConsumer;
  *
  * @param <T> the type of elements.
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public interface Node<T> {
 

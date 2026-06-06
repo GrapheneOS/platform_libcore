@@ -3,6 +3,10 @@
 # art/runtime/mirror that inherit art::mirror::Object.
 dalvik.system.ClassExt
 dalvik.system.EmulatedStackFrame
+dalvik.system.VirtualThreadContext
+dalvik.system.VirtualThreadFrame
+dalvik.system.VirtualThreadParkedStates
+dalvik.system.VirtualThreadParkingError
 java.lang.Class
 java.lang.ClassLoader
 java.lang.DexCache
@@ -16,6 +20,7 @@ java.lang.invoke.ByteArrayViewVarHandle
 java.lang.invoke.ByteBufferViewVarHandle
 java.lang.invoke.CallSite
 java.lang.invoke.FieldVarHandle
+java.lang.invoke.MemorySegmentVarHandle
 java.lang.invoke.MethodHandle
 java.lang.invoke.MethodHandleImpl
 java.lang.invoke.MethodHandles$Lookup

@@ -51,8 +51,8 @@ import java.util.function.Supplier;
  *
  * @param <E_IN> type of elements in the upstream source
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public abstract class LongPipeline<E_IN>
         extends AbstractPipeline<E_IN, Long, LongStream>
@@ -575,8 +575,8 @@ public abstract class LongPipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Made public for CTS tests only (OpenJDK 8 streams tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public static class Head<E_IN> extends LongPipeline<E_IN> {
         /**
@@ -641,12 +641,13 @@ public abstract class LongPipeline<E_IN>
         }
     }
 
-    /** Base class for a stateless intermediate stage of a LongStream.
+    /**
+     * Base class for a stateless intermediate stage of a LongStream.
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatelessOp<E_IN> extends LongPipeline<E_IN> {
         /**
@@ -676,18 +677,19 @@ public abstract class LongPipeline<E_IN>
      *
      * @param <E_IN> type of elements in the upstream source
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatefulOp<E_IN> extends LongPipeline<E_IN> {
+
         /**
          * Construct a new LongStream by appending a stateful intermediate
          * operation to an existing stream.
          * @param upstream The upstream pipeline stage
          * @param inputShape The stream shape for the upstream pipeline stage
          * @param opFlags Operation flags for the new stage
-         * @hide Visible for CTS testing only (OpenJDK8 tests).
          */
+        @android.annotation.Hide
         // Android-changed: Made public for CTS tests only.
         public StatefulOp(AbstractPipeline<?, E_IN, ?> upstream,
                    StreamShape inputShape,

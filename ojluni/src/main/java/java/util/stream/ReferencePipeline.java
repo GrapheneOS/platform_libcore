@@ -60,8 +60,8 @@ import jdk.internal.access.SharedSecrets;
  * @param <P_OUT> type of elements in produced by this stage
  *
  * @since 1.8
- * @hide Visible for CTS testing only (OpenJDK8 tests).
  */
+@android.annotation.Hide
 // Android-changed: Made public for CTS tests only.
 public abstract class ReferencePipeline<P_IN, P_OUT>
         extends AbstractPipeline<P_IN, P_OUT, Stream<P_OUT>>
@@ -783,8 +783,8 @@ public abstract class ReferencePipeline<P_IN, P_OUT>
      * @param <E_IN> type of elements in the upstream source
      * @param <E_OUT> type of elements in produced by this stage
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public static class Head<E_IN, E_OUT> extends ReferencePipeline<E_IN, E_OUT> {
         /**
@@ -855,8 +855,8 @@ public abstract class ReferencePipeline<P_IN, P_OUT>
      * @param <E_IN> type of elements in the upstream source
      * @param <E_OUT> type of elements in produced by this stage
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatelessOp<E_IN, E_OUT>
             extends ReferencePipeline<E_IN, E_OUT> {
@@ -889,8 +889,8 @@ public abstract class ReferencePipeline<P_IN, P_OUT>
      * @param <E_IN> type of elements in the upstream source
      * @param <E_OUT> type of elements in produced by this stage
      * @since 1.8
-     * @hide Visible for CTS testing only (OpenJDK8 tests).
      */
+    @android.annotation.Hide
     // Android-changed: Made public for CTS tests only.
     public abstract static class StatefulOp<E_IN, E_OUT>
             extends ReferencePipeline<E_IN, E_OUT> {

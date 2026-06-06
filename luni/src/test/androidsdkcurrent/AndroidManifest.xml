@@ -19,7 +19,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- minSdkVersion and targetSdkVersion is expected to be the current SDK level,
          generated in the build-time. -->
-    <application android:usesCleartextTraffic="true"></application>
+    <application android:networkSecurityConfig="@xml/network_security_config"></application>
 
     <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner"
                      android:targetPackage="android.libcore.sdkcurrenttest"

@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.io.File;
@@ -67,9 +68,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * up classes and resources.
      *
      * <p>{@code null} if the class loader has no shared library.
-     *
-     * @hide
      */
+    @Hide
     protected final ClassLoader[] sharedLibraryLoaders;
 
     /**
@@ -80,9 +80,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * an App.
      *
      * <p>{@code null} if the class loader has no shared library.
-     *
-     * @hide
      */
+    @Hide
     protected final ClassLoader[] sharedLibraryLoadersAfter;
 
     /**
@@ -105,26 +104,20 @@ public class BaseDexClassLoader extends ClassLoader {
         this(dexPath, librarySearchPath, parent, null, null, false);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public BaseDexClassLoader(String dexPath, File optimizedDirectory,
             String librarySearchPath, ClassLoader parent, boolean isTrusted) {
         this(dexPath, librarySearchPath, parent, null, null, isTrusted);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public BaseDexClassLoader(String dexPath,
             String librarySearchPath, ClassLoader parent, ClassLoader[] libraries) {
         this(dexPath, librarySearchPath, parent, libraries, null, false);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public BaseDexClassLoader(String dexPath, String librarySearchPath,
             ClassLoader parent, ClassLoader[] libraries, ClassLoader[] librariesAfter) {
         this(dexPath, librarySearchPath, parent, libraries, librariesAfter, false);
@@ -144,9 +137,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * <p>
      * The shared library loaders defined in sharedLibraryLoadersAfter are always checked
      * <b>after</b> the {@code pathList}
-     *
-     * @hide
      */
+    @Hide
     public BaseDexClassLoader(String dexPath,
             String librarySearchPath, ClassLoader parent, ClassLoader[] sharedLibraryLoaders,
             ClassLoader[] sharedLibraryLoadersAfter,
@@ -170,8 +162,6 @@ public class BaseDexClassLoader extends ClassLoader {
 
     /**
      * Reports the current class loader chain to the registered {@code reporter}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void reportClassLoaderChain() {
@@ -215,9 +205,8 @@ public class BaseDexClassLoader extends ClassLoader {
      * @param librarySearchPath the list of directories containing native
      *   libraries, delimited by {@code File.pathSeparator}; may be {@code null}
      * @param parent the parent class loader
-     *
-     * @hide
      */
+    @Hide
     public BaseDexClassLoader(ByteBuffer[] dexFiles, String librarySearchPath, ClassLoader parent) {
         super(parent);
         this.sharedLibraryLoaders = null;
@@ -270,8 +259,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * Adds a new dex path to path list.
      *
      * @param dexPath dex path to add to path list
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -279,9 +266,7 @@ public class BaseDexClassLoader extends ClassLoader {
         addDexPath(dexPath, false /*isTrusted*/);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public void addDexPath(String dexPath, boolean isTrusted) {
         pathList.addDexPath(dexPath, null /*optimizedDirectory*/, isTrusted);
@@ -292,8 +277,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * {@link #findLibrary(String)}.
      *
      * @param libPaths collection of paths to be added to path list
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public void addNativePath(@NonNull Collection<String> libPaths) {
@@ -421,8 +404,6 @@ public class BaseDexClassLoader extends ClassLoader {
      * searched for first, before the standard set of directories.
      *
      * @return colon-separated set of search directories
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -448,16 +429,13 @@ public class BaseDexClassLoader extends ClassLoader {
      * constructions the loaded dex files.
      *
      * @param newReporter the new Reporter. Setting {@code null} will cancel reporting.
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void setReporter(@Nullable Reporter newReporter) {
         reporter = newReporter;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public static Reporter getReporter() {
         return reporter;
     }
@@ -465,8 +443,6 @@ public class BaseDexClassLoader extends ClassLoader {
     /**
      * Reports the construction of a {@link BaseDexClassLoader} and provides opaque
      * information about the class loader chain.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public interface Reporter {
@@ -479,8 +455,6 @@ public class BaseDexClassLoader extends ClassLoader {
          *
          * @param contextsMap A map from dex file paths to the class loader context used to load
          *     each dex file.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         void report(@NonNull Map<String, String> contextsMap);

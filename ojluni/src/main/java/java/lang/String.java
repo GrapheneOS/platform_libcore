@@ -44,6 +44,7 @@ import java.nio.charset.CoderResult;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.MalformedInputException;
 import java.nio.charset.UnmappableCharacterException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Formatter;
@@ -199,7 +200,8 @@ public final class String
     static final boolean COMPACT_STRINGS = true;
 
     // Android-added: Add a canonical empty string used by ART.
-    /** @hide */
+
+    @android.annotation.Hide
     public static final String EMPTY = "";
 
     // BEGIN Android-changed: Rename the constants which has different definitions on Android.
@@ -218,7 +220,7 @@ public final class String
      * In contrast, {@link String} in the upstream uses Latin-1 encoding when all characters
      * contains only 0x00 - 0xff, when {@link #COMPACT_STRINGS} is enabled.
      *
-     * WARNING: Do not assume that a {@String} instance using {@link #CODER_UTF16} encoding
+     * WARNING: Do not assume that a {@link String} instance using {@link #CODER_UTF16} encoding
      * must contain at least one character {@code \u0100} - {@code \uffff}. This isn't true on
      * Android, and may cause bugs, e.g. http://b/356007654, when importing upstream codes.
      * This constant is renamed from {@code LATIN1} to {@code CODER_LATIN1} to require a manual
@@ -1421,36 +1423,15 @@ public final class String
     }
 
     /**
-     * Copies characters from this string into the destination character
-     * array.
-     * <p>
-     * The first character to be copied is at index {@code srcBegin};
-     * the last character to be copied is at index {@code srcEnd-1}
-     * (thus the total number of characters to be copied is
-     * {@code srcEnd-srcBegin}). The characters are copied into the
-     * subarray of {@code dst} starting at index {@code dstBegin}
-     * and ending at index:
-     * <blockquote><pre>
-     *     dstBegin + (srcEnd-srcBegin) - 1
-     * </pre></blockquote>
-     *
-     * @param      srcBegin   index of the first character in the string
-     *                        to copy.
-     * @param      srcEnd     index after the last character in the string
-     *                        to copy.
-     * @param      dst        the destination array.
-     * @param      dstBegin   the start offset in the destination array.
-     * @exception IndexOutOfBoundsException If any of the following
-     *            is true:
-     *            <ul><li>{@code srcBegin} is negative.
-     *            <li>{@code srcBegin} is greater than {@code srcEnd}
-     *            <li>{@code srcEnd} is greater than the length of this
-     *                string
-     *            <li>{@code dstBegin} is negative
-     *            <li>{@code dstBegin+(srcEnd-srcBegin)} is larger than
-     *                {@code dst.length}</ul>
+     * {@inheritDoc CharSequence}
+     * @param srcBegin {@inheritDoc CharSequence}
+     * @param srcEnd   {@inheritDoc CharSequence}
+     * @param dst      {@inheritDoc CharSequence}
+     * @param dstBegin {@inheritDoc CharSequence}
+     * @throws    IndexOutOfBoundsException {@inheritDoc CharSequence}
      */
-    public void getChars(int srcBegin, int srcEnd, char dst[], int dstBegin) {
+    @Override
+    public void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin) {
         // BEGIN Android-added: Null pointer check.
         if (dst == null) {
             throw new NullPointerException("dst == null");
@@ -2040,11 +2021,20 @@ public final class String
         byte ov[] = other.value;
          */
         // Note: toffset, ooffset, or len might be near -1>>>1.
+        // BEGIN Android-changed: Use equivalent condition that does not require cast to `long`.
+        /*
         if ((ooffset < 0) || (toffset < 0) ||
              (toffset > (long)length() - len) ||
              (ooffset > (long)other.length() - len)) {
             return false;
         }
+        */
+        if ((ooffset < 0) || (toffset < 0) ||
+             (len > length() - toffset) ||
+             (len > other.length() - ooffset)) {
+            return false;
+        }
+        // END Android-changed: Use equivalent condition that does not require cast to `long`.
         // BEGIN Android-removed: Implement in terms of charAt().
         /*
         if (coder() == other.coder()) {
@@ -2139,11 +2129,20 @@ public final class String
             return regionMatches(toffset, other, ooffset, len);
         }
         // Note: toffset, ooffset, or len might be near -1>>>1.
+        // BEGIN Android-changed: Use equivalent condition that does not require cast to `long`.
+        /*
         if ((ooffset < 0) || (toffset < 0)
                 || (toffset > (long)length() - len)
                 || (ooffset > (long)other.length() - len)) {
             return false;
         }
+        */
+        if ((ooffset < 0) || (toffset < 0)
+                || (len > length() - toffset)
+                || (len > other.length() - ooffset)) {
+            return false;
+        }
+        // END Android-changed: Use equivalent condition that does not require cast to `long`.
         // BEGIN Android-changed: Implement in terms of charAt().
         /*
         byte tv[] = value;
@@ -2382,6 +2381,7 @@ public final class String
         return isLatin1() ? StringLatin1.indexOf(value, ch, fromIndex)
                           : StringUTF16.indexOf(value, ch, fromIndex);
          */
+        // Android-note: Don't call indexOf(int, int, int) which throws SIOOBE causing app compat.
         final int max = length();
         if (fromIndex < 0) {
             fromIndex = 0;
@@ -2400,19 +2400,80 @@ public final class String
             }
             return -1;
         } else {
-            return indexOfSupplementary(ch, fromIndex);
+            return indexOfSupplementary(ch, fromIndex, length());
+        }
+    }
+
+
+    /**
+     * Returns the index within this string of the first occurrence of the
+     * specified character, starting the search at {@code beginIndex} and
+     * stopping before {@code endIndex}.
+     *
+     * <p>If a character with value {@code ch} occurs in the
+     * character sequence represented by this {@code String}
+     * object at an index no smaller than {@code beginIndex} but smaller than
+     * {@code endIndex}, then
+     * the index of the first such occurrence is returned. For values
+     * of {@code ch} in the range from 0 to 0xFFFF (inclusive),
+     * this is the smallest value <i>k</i> such that:
+     * <blockquote><pre>
+     * (this.charAt(<i>k</i>) == ch) &amp;&amp; (beginIndex &lt;= <i>k</i> &lt; endIndex)
+     * </pre></blockquote>
+     * is true. For other values of {@code ch}, it is the
+     * smallest value <i>k</i> such that:
+     * <blockquote><pre>
+     * (this.codePointAt(<i>k</i>) == ch) &amp;&amp; (beginIndex &lt;= <i>k</i> &lt; endIndex)
+     * </pre></blockquote>
+     * is true. In either case, if no such character occurs in this
+     * string at or after position {@code beginIndex} and before position
+     * {@code endIndex}, then {@code -1} is returned.
+     *
+     * <p>All indices are specified in {@code char} values
+     * (Unicode code units).
+     *
+     * @param   ch          a character (Unicode code point).
+     * @param   beginIndex  the index to start the search from (included).
+     * @param   endIndex    the index to stop the search at (excluded).
+     * @return  the index of the first occurrence of the character in the
+     *          character sequence represented by this object that is greater
+     *          than or equal to {@code beginIndex} and less than {@code endIndex},
+     *          or {@code -1} if the character does not occur.
+     * @throws  StringIndexOutOfBoundsException if {@code beginIndex}
+     *          is negative, or {@code endIndex} is larger than the length of
+     *          this {@code String} object, or {@code beginIndex} is larger than
+     *          {@code endIndex}.
+     * @since   21
+     */
+    public int indexOf(int ch, int beginIndex, int endIndex) {
+        checkBoundsBeginEnd(beginIndex, endIndex, length());
+
+        // Android-changed: String has no field byte[] value on Android.
+        // return isLatin1() ? StringLatin1.indexOf(value, ch, beginIndex, endIndex)
+        //         : StringUTF16.indexOf(value, ch, beginIndex, endIndex);
+        if (ch < Character.MIN_SUPPLEMENTARY_CODE_POINT) {
+            // handle most cases here (ch is a BMP code point or a
+            // negative value (invalid code point))
+            for (int i = beginIndex; i < endIndex; i++) {
+                if (charAt(i) == ch) {
+                    return i;
+                }
+            }
+            return -1;
+        } else {
+            return indexOfSupplementary(ch, beginIndex, endIndex);
         }
     }
 
     /**
      * Handles (rare) calls of indexOf with a supplementary character.
      */
-    private int indexOfSupplementary(int ch, int fromIndex) {
+    private int indexOfSupplementary(int ch, int beginIndex, int endIndex) {
         if (Character.isValidCodePoint(ch)) {
             final char hi = Character.highSurrogate(ch);
             final char lo = Character.lowSurrogate(ch);
-            final int max = length() - 1;
-            for (int i = fromIndex; i < max; i++) {
+            final int max = endIndex - 1;
+            for (int i = beginIndex; i < max; i++) {
                 if (charAt(i) == hi && charAt(i + 1) == lo) {
                     return i;
                 }
@@ -2576,8 +2637,41 @@ public final class String
         /*
         return indexOf(value, coder(), length(), str, fromIndex);
          */
-        return indexOf(this, str, fromIndex);
+        return indexOf(this, str, fromIndex, length());
         // END Android-changed: Implement with indexOf() method that takes String parameters.
+    }
+
+    /**
+     * Returns the index of the first occurrence of the specified substring
+     * within the specified index range of {@code this} string.
+     *
+     * <p>This method returns the same result as the one of the invocation
+     * <pre>{@code
+     *     s.substring(beginIndex, endIndex).indexOf(str) + beginIndex
+     * }</pre>
+     * if the index returned by {@link #indexOf(String)} is non-negative,
+     * and returns -1 otherwise.
+     * (No substring is instantiated, though.)
+     *
+     * @param   str         the substring to search for.
+     * @param   beginIndex  the index to start the search from (included).
+     * @param   endIndex    the index to stop the search at (excluded).
+     * @return  the index of the first occurrence of the specified substring
+     *          within the specified index range,
+     *          or {@code -1} if there is no such occurrence.
+     * @throws  StringIndexOutOfBoundsException if {@code beginIndex}
+     *          is negative, or {@code endIndex} is larger than the length of
+     *          this {@code String} object, or {@code beginIndex} is larger than
+     *          {@code endIndex}.
+     * @since   21
+     */
+    public int indexOf(String str, int beginIndex, int endIndex) {
+        if (str.length() == 1) {
+            /* Simple optimization, can be omitted without behavioral impact */
+            return indexOf(str.charAt(0), beginIndex, endIndex);
+        }
+        checkBoundsBeginEnd(beginIndex, endIndex, length());
+        return indexOf(this, str, beginIndex, endIndex);
     }
 
     // BEGIN Android-added: Private static indexOf method that takes String parameters.
@@ -2589,11 +2683,10 @@ public final class String
      * @param   target       the characters being searched for.
      * @param   fromIndex    the index to begin searching from.
      */
-    private static int indexOf(String source, String target, int fromIndex) {
-        final int sourceLength = source.length();
+    private static int indexOf(String source, String target, int fromIndex, int endIndex) {
         final int targetLength = target.length();
-        if (fromIndex >= sourceLength) {
-            return (targetLength == 0 ? sourceLength : -1);
+        if (fromIndex >= endIndex) {
+            return (targetLength == 0 ? endIndex : -1);
         }
         if (fromIndex < 0) {
             fromIndex = 0;
@@ -2603,7 +2696,7 @@ public final class String
         }
 
         char first = target.charAt(0);
-        int max = (sourceLength - targetLength);
+        int max = (endIndex - targetLength);
 
         for (int i = fromIndex; i <= max; i++) {
             /* Look for first character. */
@@ -3272,6 +3365,179 @@ public final class String
             i = j + tgtLen;
         } while (j < thisLen && (j = indexOf(tgtStr, j + tgtLen1)) > 0);
         return sb.append(this, i, thisLen).toString();
+    }
+
+
+    /**
+     * Splits this string around matches of the given regular expression and
+     * returns both the strings and the matching delimiters.
+     *
+     * <p> The array returned by this method contains each substring of this
+     * string that is terminated by another substring that matches the given
+     * expression or is terminated by the end of the string.
+     * Each substring is immediately followed by the subsequence (the delimiter)
+     * that matches the given expression, <em>except</em> for the last
+     * substring, which is not followed by anything.
+     * The substrings in the array and the delimiters are in the order in which
+     * they occur in the input.
+     * If the expression does not match any part of the input then the resulting
+     * array has just one element, namely this string.
+     *
+     * <p> When there is a positive-width match at the beginning of this
+     * string then an empty leading substring is included at the beginning
+     * of the resulting array. A zero-width match at the beginning however
+     * never produces such empty leading substring nor the empty delimiter.
+     *
+     * <p> The {@code limit} parameter controls the number of times the
+     * pattern is applied and therefore affects the length of the resulting
+     * array.
+     * <ul>
+     *    <li> If the <i>limit</i> is positive then the pattern will be applied
+     *    at most <i>limit</i>&nbsp;-&nbsp;1 times, the array's length will be
+     *    no greater than 2 &times; <i>limit</i> - 1, and the array's last
+     *    entry will contain all input beyond the last matched delimiter.</li>
+     *
+     *    <li> If the <i>limit</i> is zero then the pattern will be applied as
+     *    many times as possible, the array can have any length, and trailing
+     *    empty strings will be discarded.</li>
+     *
+     *    <li> If the <i>limit</i> is negative then the pattern will be applied
+     *    as many times as possible and the array can have any length.</li>
+     * </ul>
+     *
+     * <p> The input {@code "boo:::and::foo"}, for example, yields the following
+     * results with these parameters:
+     *
+     * <table class="plain" style="margin-left:2em;">
+     * <caption style="display:none">Split example showing regex, limit, and result</caption>
+     * <thead>
+     * <tr>
+     *     <th scope="col">Regex</th>
+     *     <th scope="col">Limit</th>
+     *     <th scope="col">Result</th>
+     * </tr>
+     * </thead>
+     * <tbody>
+     * <tr><th scope="row" rowspan="3" style="font-weight:normal">:+</th>
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">2</th>
+     *     <td>{@code { "boo", ":::", "and::foo" }}</td></tr>
+     * <tr><!-- : -->
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">5</th>
+     *     <td>{@code { "boo", ":::", "and", "::", "foo" }}</td></tr>
+     * <tr><!-- : -->
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">-1</th>
+     *     <td>{@code { "boo", ":::", "and", "::", "foo" }}</td></tr>
+     * <tr><th scope="row" rowspan="3" style="font-weight:normal">o</th>
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">5</th>
+     *     <td>{@code { "b", "o", "", "o", ":::and::f", "o", "", "o", "" }}</td></tr>
+     * <tr><!-- o -->
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">-1</th>
+     *     <td>{@code { "b", "o", "", "o", ":::and::f", "o", "", "o", "" }}</td></tr>
+     * <tr><!-- o -->
+     *     <th scope="row" style="font-weight:normal; text-align:right; padding-right:1em">0</th>
+     *     <td>{@code { "b", "o", "", "o", ":::and::f", "o", "", "o" }}</td></tr>
+     * </tbody>
+     * </table>
+     *
+     * @apiNote An invocation of this method of the form
+     * <i>str.</i>{@code splitWithDelimiters(}<i>regex</i>{@code ,}&nbsp;<i>n</i>{@code )}
+     * yields the same result as the expression
+     *
+     * <blockquote>
+     * <code>
+     * {@link java.util.regex.Pattern}.{@link
+     * java.util.regex.Pattern#compile(String) compile}(<i>regex</i>).{@link
+     * java.util.regex.Pattern#splitWithDelimiters(CharSequence,int) splitWithDelimiters}(<i>str</i>,&nbsp;<i>n</i>)
+     * </code>
+     * </blockquote>
+     *
+     * @param  regex
+     *         the delimiting regular expression
+     *
+     * @param  limit
+     *         the result threshold, as described above
+     *
+     * @return  the array of strings computed by splitting this string
+     *          around matches of the given regular expression, alternating
+     *          substrings and matching delimiters
+     *
+     * @since   21
+     */
+    public String[] splitWithDelimiters(String regex, int limit) {
+        return split(regex, limit, true);
+    }
+
+    private String[] split(String regex, int limit, boolean withDelimiters) {
+        /* fastpath if the regex is a
+         * (1) one-char String and this character is not one of the
+         *     RegEx's meta characters ".$|()[{^?*+\\", or
+         * (2) two-char String and the first char is the backslash and
+         *     the second is not the ascii digit or ascii letter.
+         */
+        char ch = 0;
+        if (((regex.length() == 1 &&
+                ".$|()[{^?*+\\".indexOf(ch = regex.charAt(0)) == -1) ||
+                (regex.length() == 2 &&
+                        regex.charAt(0) == '\\' &&
+                        (((ch = regex.charAt(1))-'0')|('9'-ch)) < 0 &&
+                        ((ch-'a')|('z'-ch)) < 0 &&
+                        ((ch-'A')|('Z'-ch)) < 0)) &&
+                (ch < Character.MIN_HIGH_SURROGATE ||
+                        ch > Character.MAX_LOW_SURROGATE))
+        {
+            // All the checks above can potentially be constant folded by
+            // a JIT/AOT compiler when the regex is a constant string.
+            // That requires method inlining of the checks, which is only
+            // possible when the actual split logic is in a separate method
+            // because the large split loop can usually not be inlined.
+            return split(ch, limit, withDelimiters);
+        }
+        Pattern pattern = Pattern.compile(regex);
+        return withDelimiters
+                ? pattern.splitWithDelimiters(this, limit)
+                : pattern.split(this, limit);
+    }
+
+    private String[] split(char ch, int limit, boolean withDelimiters) {
+        int matchCount = 0;
+        int off = 0;
+        int next;
+        boolean limited = limit > 0;
+        ArrayList<String> list = new ArrayList<>();
+        String del = withDelimiters ? String.valueOf(ch) : null;
+        while ((next = indexOf(ch, off)) != -1) {
+            if (!limited || matchCount < limit - 1) {
+                list.add(substring(off, next));
+                if (withDelimiters) {
+                    list.add(del);
+                }
+                off = next + 1;
+                ++matchCount;
+            } else {    // last one
+                int last = length();
+                list.add(substring(off, last));
+                off = last;
+                ++matchCount;
+                break;
+            }
+        }
+        // If no match was found, return this
+        if (off == 0)
+            return new String[] {this};
+
+        // Add remaining segment
+        if (!limited || matchCount < limit)
+            list.add(substring(off, length()));
+
+        // Construct result
+        int resultSize = list.size();
+        if (limit == 0) {
+            while (resultSize > 0 && list.get(resultSize - 1).isEmpty()) {
+                resultSize--;
+            }
+        }
+        String[] result = new String[resultSize];
+        return list.subList(0, resultSize).toArray(result);
     }
 
     /**
@@ -4766,6 +5032,32 @@ public final class String
         return doRepeat(count);
     }
 
+    /**
+     * Used to perform copying after the initial insertion. Copying is optimized
+     * by using power of two duplication. First pass duplicates original copy,
+     * second pass then duplicates the original and the copy yielding four copies,
+     * third pass duplicates four copies yielding eight copies, and so on.
+     * Finally, the remainder is filled in with prior copies.
+     *
+     * @implNote The technique used here is significantly faster than hand-rolled
+     * loops or special casing small numbers due to the intensive optimization
+     * done by intrinsic {@code System.arraycopy}.
+     *
+     * @param buffer    destination buffer
+     * @param offset    offset in the destination buffer
+     * @param limit     total replicated including what is already in the buffer
+     * @param copied    number of bytes that have already in the buffer
+     */
+    static void repeatCopyRest(byte[] buffer, int offset, int limit, int copied) {
+        // Initial copy is in the buffer.
+        for (; copied < limit - copied; copied <<= 1) {
+            // Power of two duplicate.
+            System.arraycopy(buffer, offset, buffer, offset + copied, copied);
+        }
+        // Duplicate remainder.
+        System.arraycopy(buffer, offset, buffer, offset + copied, limit - copied);
+    }
+
     @FastNative
     private native String doRepeat(int count);
 
@@ -4778,13 +5070,10 @@ public final class String
      * Invoker guarantees: dst is in UTF16 (inflate itself for asb), if two
      * coders are different, and dst is big enough (range check)
      *
-     * Android-note: Please always inflate the byte buffer {@code dst} if
-     * {@code coder != str.coder()}, or the string contains only
-     * {@code \u0000} - (@code \u00ff} characters. The later check is a rather expensive
-     * operation because ART doesn't keep tracking it in a String instance.
-     *
-     * {@link #coder()} returns {@link #CODER_UTF16}
-     * if it contains any {@code \u0080} - {@code \u00ff} characters. See {@link #CODER_LATIN1}.
+     * Android-note: {@link #coder()} returns {@link #CODER_UTF16} if it contains any
+     * {@code \u0080} - {@code \u00ff} characters. Don't assume the resulting {@link dst}
+     * must contain at least one character of {@code \u0100} - {@code \uffff} in this case.
+     * See {@link #CODER_LATIN1}.
      *
      * @param dstBegin  the char index, not offset of byte[]
      * @param coder     the coder of dst[]
@@ -4799,7 +5088,7 @@ public final class String
         }
     }
     */
-    void fillBytes(byte dst[], int dstBegin, byte coder) {
+    void fillBytes(byte[] dst, int dstBegin, byte coder) {
         // We do bound check here before the native calls, because the upstream implementation does
         // the bound check in System.arraycopy and StringLatin1.inflate or throws an exception.
         if (coder == CODER_UTF16) {
@@ -4938,8 +5227,8 @@ public final class String
      *
      * @return an {@link Optional} describing the {@linkplain String} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<String> describeConstable() {
         return Optional.of(this);
@@ -4952,8 +5241,8 @@ public final class String
      * @param lookup ignored
      * @return the {@linkplain String} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public String resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

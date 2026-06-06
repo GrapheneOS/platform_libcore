@@ -37,6 +37,7 @@ import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
 import libcore.libcore.util.SerializationTester;
 import libcore.net.InetAddressUtils;
+import org.junit.Assume;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -247,7 +248,7 @@ public class InetAddressTest {
                 + "9fe3ebdb0200034900076164647265737349000666616d696c794c0008686f737"
                 + "44e616d657400124c6a6176612f6c616e672f537472696e673b78704a7d9d6300"
                 + "00000274000e7777772e676f6f676c652e636f6d";
-        InetAddress inetAddress = InetAddress.getByName("www.google.com");
+        InetAddress inetAddress = getAddressByName("www.google.com");
         new SerializationTester<InetAddress>(inetAddress, s) {
             @Override protected void verify(InetAddress deserialized) throws Exception {
                 deserialized.isReachable(500);
@@ -264,7 +265,7 @@ public class InetAddressTest {
 
     @Test
     public void test_isReachable_neverThrows() throws Exception {
-        InetAddress inetAddress = InetAddress.getByName("www.google.com");
+        InetAddress inetAddress = getAddressByName("www.google.com");
 
         final NetworkInterface netIf = NetworkInterface.getByName("fake0");
         if (netIf == null) {
@@ -280,7 +281,16 @@ public class InetAddressTest {
     //   sudo sysctl -w net.ipv4.ping_group_range="0 65535"
     @Test
     public void test_isReachable_by_ICMP() throws Exception {
-        InetAddress[] inetAddresses = InetAddress.getAllByName("www.google.com");
+        InetAddress[] inetAddresses;
+        try {
+            inetAddresses = InetAddress.getAllByName("www.google.com");
+        } catch (UnknownHostException ex) {
+            // Skip the test if DNS resolution fails, likely due to network issues (e.g. EAI_NODATA)
+            Assume.assumeNoException(
+                "Skipping test: Failed to resolve www.google.com, network or DNS might be "
+                + "unavailable.", ex);
+            return; // Should be unreachable due to the assumption failure
+        }
         assertTrue("Failed to resolve www.google.com", inetAddresses.length > 0);
         for (InetAddress ia : inetAddresses) {
             // ICMP is not reliable, allow 5 attempts to each IP address before failing.
@@ -323,24 +333,26 @@ public class InetAddressTest {
     public void test_getByName_invalid(String invalid) throws Exception {
         try {
             InetAddress.getByName(invalid);
-            String msg = "Invalid IP address incorrectly recognized as valid: \"" + invalid + "\"";
             if (InetAddressUtils.parseNumericAddressNoThrowStripOptionalBrackets(invalid) == null) {
-                msg += " (it was probably unexpectedly resolved by this network's DNS)";
+                // This is not a numeric address, so it must have been resolved by DNS.
+                // We can't control the test environment's DNS, so we just skip the test.
+                String msg = invalid + " was unexpectedly resolved by this network's DNS";
+                System.logI("Skipping test_getByName_invalid: " + msg);
+                Assume.assumeTrue(msg, false);
             }
-            msg += ".";
-            fail(msg);
+            fail("Invalid IP address incorrectly recognized as valid: \"" + invalid + "\".");
         } catch (UnknownHostException expected) {
         }
 
 
         try {
             InetAddress.getByNameOnNet(invalid, 0 /* NETID_UNSET */);
-            String msg = "Invalid IP address incorrectly recognized as valid: \"" + invalid + "\"";
             if (InetAddressUtils.parseNumericAddressNoThrowStripOptionalBrackets(invalid) == null) {
-                msg += " (it was probably unexpectedly resolved by this network's DNS)";
+                String msg = invalid + " was unexpectedly resolved by this network's DNS";
+                System.logI("Skipping test_getByName_invalid: " + msg);
+                Assume.assumeTrue(msg, false);
             }
-            msg += ".";
-            fail(msg);
+            fail("Invalid IP address incorrectly recognized as valid: \"" + invalid + "\".");
         } catch (UnknownHostException expected) {
         }
 
@@ -597,6 +609,24 @@ public class InetAddressTest {
         // Note: Inet6Address / Inet4Address equals() does not check host name.
         assertEquals("ip6-localhost", getHostStringWithoutReverseDns(Inet6Address.LOOPBACK));
         assertEquals("localhost", getHostStringWithoutReverseDns(Inet4Address.LOOPBACK));
+    }
+
+    private InetAddress getAddressByName(String name) {
+        boolean cacheCleared = false;
+
+        while (true) {
+            try {
+                return InetAddress.getByName(name);
+            } catch(UnknownHostException ex) {
+                Assume.assumeFalse("Unable to resolve '" + name + "' possibly due to DNS issues: " +
+                        ex + ". Skipping the test.", cacheCleared);
+
+                // A failure in the lookup can occur if the cache contains a negative result. Just
+                // to make sure that the address cannot be resolved, clear the cache and retry.
+                cacheCleared = true;
+                InetAddress.clearDnsCache();
+            }
+        }
     }
 
     private static void checkInetAddress(

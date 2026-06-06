@@ -24,6 +24,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.Assume.assumeTrue;
 
 import dalvik.annotation.compat.VersionCodes;
 import dalvik.system.InMemoryDexClassLoader;
@@ -43,6 +44,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.annotation.Annotation;
+import java.lang.annotation.Inherited;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.InvocationTargetException;
@@ -659,6 +662,12 @@ public class ClassTest {
     }
 
     @Test
+    public void testIsValueBased() {
+        assumeTrue(com.android.art.flags.Flags.valueClasses());
+        assertTrue(Integer.class.isValue());
+    }
+
+    @Test
     public void testComponentType() {
         assertNull(int.class.componentType());
         assertNull(String.class.componentType());
@@ -686,5 +695,69 @@ public class ClassTest {
         assertEquals("[[I", int[][].class.descriptorString());
         assertEquals("Ljava/lang/String;", String.class.descriptorString());
         assertEquals("[Ljava/lang/String;", String[].class.descriptorString());
+    }
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface AnnotationA {}
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface AnnotationB {}
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface AnnotationC {}
+
+    @AnnotationA
+    @AnnotationB
+    @AnnotationC
+    static class TestClass {}
+
+    @Test
+    public void testAnnotationsOrderIsDeterministic() {
+        Annotation[] annotations1 = TestClass.class.getAnnotations();
+        assertEquals(3, annotations1.length);
+        assertEquals(AnnotationA.class, annotations1[0].annotationType());
+        assertEquals(AnnotationB.class, annotations1[1].annotationType());
+        assertEquals(AnnotationC.class, annotations1[2].annotationType());
+
+        // Test multiple calls return the same order
+        for (int i = 0; i < 100; i++) {
+            Annotation[] annotations2 = TestClass.class.getAnnotations();
+            assertArrayEquals(annotations1, annotations2);
+        }
+    }
+
+    @Inherited
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface InheritedAnnotationA {}
+
+    @Inherited
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface InheritedAnnotationB {}
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface NormalAnnotationC {}
+
+    @InheritedAnnotationA
+    @InheritedAnnotationB
+    static class SuperClass {}
+
+    @NormalAnnotationC
+    static class SubClass extends SuperClass {}
+
+    @Test
+    public void testInheritedAnnotationsOrderIsDeterministic() {
+        Annotation[] annotations1 = SubClass.class.getAnnotations();
+        assertEquals(3, annotations1.length);
+        // SubClass declared annotations first
+        assertEquals(NormalAnnotationC.class, annotations1[0].annotationType());
+        // Followed by SuperClass inherited annotations
+        assertEquals(InheritedAnnotationA.class, annotations1[1].annotationType());
+        assertEquals(InheritedAnnotationB.class, annotations1[2].annotationType());
+
+        // Test multiple calls return the same order
+        for (int i = 0; i < 100; i++) {
+            Annotation[] annotations2 = SubClass.class.getAnnotations();
+            assertArrayEquals(annotations1, annotations2);
+        }
     }
 }

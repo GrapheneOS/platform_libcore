@@ -16,13 +16,15 @@
 
 package java.lang.invoke;
 
+import android.annotation.Hide;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
 /**
  * A VarHandle to access array elements.
- * @hide
  */
+@Hide
 final class ArrayElementVarHandle extends VarHandle {
     private ArrayElementVarHandle(Class<?> arrayClass) {
         super(arrayClass.getComponentType(), arrayClass, false /* isFinal */,

@@ -1767,6 +1767,213 @@ public class OsTest {
     }
 
     @Test
+    public void test_readNoThrow() throws Exception {
+        FileInputStream fis = new FileInputStream(new File("/dev/zero"));
+        FileDescriptor fd = fis.getFD();
+        byte[] buffer = new byte[64];
+
+        int read = Os.readNoThrow(fd, buffer, 0, buffer.length);
+        assertTrue(read > 0);
+
+        // Test with invalid file descriptor
+        FileDescriptor invalidFd = new FileDescriptor();
+        read = Os.readNoThrow(invalidFd, buffer, 0, buffer.length);
+        assertEquals(-EBADF, read);
+
+        fis.close();
+    }
+
+    @Test
+    public void test_readNoThrow_EAGAIN() throws Exception {
+        try (DatagramSocket ds = new DatagramSocket()) {
+            FileDescriptor fd = ds.getFileDescriptor$();
+            Os.fcntlInt(fd, F_SETFL, O_NONBLOCK);
+            byte[] recvBuf = new byte[16];
+            int readCount = Os.readNoThrow(fd, recvBuf, 0, recvBuf.length);
+            assertEquals(-EAGAIN, readCount);
+        }
+    }
+
+    @Test
+    public void test_recvfromNoThrow_EmptyPacket() throws Exception {
+        try (DatagramSocket ds = new DatagramSocket();
+             DatagramSocket srcSock = new DatagramSocket()) {
+            srcSock.send(new DatagramPacket(new byte[0], 0, ds.getLocalSocketAddress()));
+
+            byte[] recvBuf = new byte[16];
+            InetSocketAddress address = new InetSocketAddress();
+            int recvCount =
+                    Os.recvfromNoThrow(ds.getFileDescriptor$(), recvBuf, 0, 16, 0, address);
+            assertEquals(0, recvCount);
+            assertTrue(address.getAddress().isLoopbackAddress());
+            assertEquals(srcSock.getLocalPort(), address.getPort());
+        }
+    }
+
+    @Test
+    public void test_recvfromNoThrow_InvalidFd() throws Exception {
+        FileDescriptor invalidFd = new FileDescriptor();
+        byte[] recvBuf = new byte[16];
+        InetSocketAddress address = new InetSocketAddress();
+        int recvCount =
+                Os.recvfromNoThrow(invalidFd, recvBuf, 0, 16, 0, address);
+        assertEquals(-EBADF, recvCount);
+    }
+
+    @Test
+    public void test_recvfromNoThrow_EAGAIN() throws Exception {
+        try (DatagramSocket ds = new DatagramSocket()) {
+            FileDescriptor fd = ds.getFileDescriptor$();
+            Os.fcntlInt(fd, F_SETFL, O_NONBLOCK);
+            byte[] recvBuf = new byte[16];
+            InetSocketAddress address = new InetSocketAddress();
+            int recvCount = Os.recvfromNoThrow(fd, recvBuf, 0, 16, 0, address);
+            assertEquals(-EAGAIN, recvCount);
+        }
+    }
+
+    @Test
+    public void test_recvmsgNoThrow_EmptyPacket() throws Exception {
+        try (DatagramSocket ds = new DatagramSocket();
+             DatagramSocket srcSock = new DatagramSocket()) {
+            srcSock.send(new DatagramPacket(new byte[0], 0, ds.getLocalSocketAddress()));
+
+            StructMsghdr msg = new StructMsghdr(
+                new InetSocketAddress(),
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+            int recvCount = Os.recvmsgNoThrow(ds.getFileDescriptor$(), msg, 0);
+            assertEquals(0, recvCount);
+            assertTrue(((InetSocketAddress) msg.msg_name).getAddress().isLoopbackAddress());
+            assertEquals(srcSock.getLocalPort(), ((InetSocketAddress) msg.msg_name).getPort());
+        }
+    }
+
+    @Test
+    public void test_recvmsgNoThrow_EAGAIN() throws Exception {
+        try (DatagramSocket ds = new DatagramSocket()) {
+            FileDescriptor fd = ds.getFileDescriptor$();
+            Os.fcntlInt(fd, F_SETFL, O_NONBLOCK);
+            StructMsghdr msg = new StructMsghdr(
+                new InetSocketAddress(),
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+            int recvCount = Os.recvmsgNoThrow(fd, msg, 0);
+            assertEquals(-EAGAIN, recvCount);
+        }
+    }
+
+    private void do_test_recvmsg_af_unix(boolean clientBound, boolean useReceiveAddr)
+            throws Exception {
+        String serverPath = "test_recvmsg_unix_server";
+        UnixSocketAddress serverAddr = UnixSocketAddress.createAbstract(serverPath);
+        String clientPath = "test_recvmsg_unix_client";
+        UnixSocketAddress clientAddr = UnixSocketAddress.createAbstract(clientPath);
+
+        FileDescriptor serverFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        FileDescriptor clientFd = Os.socket(AF_UNIX, SOCK_DGRAM, 0);
+        try {
+            Os.bind(serverFd, serverAddr);
+            if (clientBound) {
+                Os.bind(clientFd, clientAddr);
+            }
+
+            byte[] data = new byte[]{1, 2, 3, 4};
+            Os.sendto(clientFd, data, 0, data.length, 0, serverAddr);
+
+            StructMsghdr msg = new StructMsghdr(
+                useReceiveAddr ? UnixSocketAddress.createUnnamed() : null,
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+
+            if (useReceiveAddr && !clientBound) {
+                // Receiving from an unbound UNIX socket does not return any address.
+                assertThrows(SocketException.class,
+                        () -> Os.recvmsg(serverFd, msg, 0));
+            } else {
+                int rc = Os.recvmsg(serverFd, msg, 0);
+                assertEquals(data.length, rc);
+                assertEquals(data[0], msg.msg_iov[0].get(0));
+                if (useReceiveAddr) {
+                    assertEquals(clientAddr, msg.msg_name);
+                }
+            }
+        } finally {
+            Os.close(serverFd);
+            Os.close(clientFd);
+        }
+    }
+
+    @Test
+    public void test_recvmsg_af_unix_clientUnbound() throws Exception {
+        do_test_recvmsg_af_unix(false, false);
+        do_test_recvmsg_af_unix(false, true);
+    }
+
+    @Test
+    public void test_recvmsg_af_unix_clientBound() throws Exception {
+        do_test_recvmsg_af_unix(true, false);
+        do_test_recvmsg_af_unix(true, true);
+    }
+
+    private void do_test_recvmsg_tcp(boolean useReceiveAddr) throws Exception {
+        FileDescriptor serverFd = Os.socket(AF_INET6, SOCK_STREAM, 0);
+        FileDescriptor clientFd = Os.socket(AF_INET6, SOCK_STREAM, 0);
+        FileDescriptor acceptedFd = null;
+        try {
+            Os.bind(serverFd, new InetSocketAddress(Os.inet_pton(AF_INET6, "::1"), 0));
+            Os.listen(serverFd, 10);
+            InetSocketAddress serverAddr = (InetSocketAddress) Os.getsockname(serverFd);
+
+            Os.connect(clientFd, serverAddr);
+            InetSocketAddress clientAddr = new InetSocketAddress();
+            acceptedFd = Os.accept(serverFd, clientAddr);
+            assertEquals(Os.getsockname(clientFd), clientAddr);
+
+            byte[] data = new byte[]{1, 2, 3, 4};
+            Os.write(clientFd, data, 0, data.length);
+
+            InetSocketAddress addr = useReceiveAddr ? clientAddr : null;
+            StructMsghdr msg = new StructMsghdr(
+                addr,
+                new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(16) },
+                null,
+                0
+            );
+
+            if (useReceiveAddr) {
+                try {
+                    Os.recvmsg(acceptedFd, msg, 0);
+                } catch (SocketException expected) {
+                }
+            } else {
+                int rc = Os.recvmsg(acceptedFd, msg, 0);
+                assertEquals(data.length, rc);
+                assertEquals(data[0], msg.msg_iov[0].get(0));
+            }
+        } finally {
+            Os.close(serverFd);
+            Os.close(clientFd);
+            if (acceptedFd != null) {
+                Os.close(acceptedFd);
+            }
+        }
+    }
+
+    @Test
+    public void test_recvmsg_tcp() throws Exception {
+        do_test_recvmsg_tcp(false);
+        do_test_recvmsg_tcp(true);
+    }
+
+
+    @Test
     public void test_fstat_times() throws Exception {
         File file = File.createTempFile("OsTest", "fstattest");
         FileOutputStream fos = new FileOutputStream(file);
@@ -2358,6 +2565,12 @@ public class OsTest {
 
     @Test
     public void dladdr_shouldFindMktime() {
+        // With native bridge dlsym() from JNI library will return a pointer to the guest
+        // libc function, while Java implementation of dladdr will look for it in host
+        // libraries and won't find it. Since there is currently no way to call dlsym from
+        // Java - do not run this test with native bridge.
+        assumeTrue(!runningWithNativeBridge());
+
         StructDlInfo dladdr = Os.dladdr(findMktime());
 
         assertEquals(dladdr.dli_sname, "mktime", dladdr.dli_sname);
@@ -2369,6 +2582,9 @@ public class OsTest {
     static {
         System.loadLibrary("javacoretests");
     }
+
+    // Returns true if the test is running with native_bridge.
+    private static native boolean runningWithNativeBridge();
 
     // Returns address of libc's mktime symbol. Decided not to expose dlsym in androd.system.Os yet.
     private static native long findMktime();

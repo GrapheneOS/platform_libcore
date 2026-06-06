@@ -18,6 +18,7 @@ package dalvik.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.UserIdInt;
 import android.compat.annotation.UnsupportedAppUsage;
@@ -40,16 +41,12 @@ import dalvik.annotation.optimization.FastNative;
  * friendly way for use by application developers. On the Android platform, the
  * recommended way to access this functionality is through the class
  * <code>android.os.Debug</code>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class VMDebug {
     /**
      * flag for startMethodTracing(), which adds the results from
      * startAllocCounting to the trace key file.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     // Must match android.os.Debug.TRACE_COUNT_ALLOCS.
@@ -71,8 +68,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of all allocated objects.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_ALLOCATED_OBJECTS =
@@ -81,8 +76,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the cumulative size of all objects allocated.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_ALLOCATED_BYTES =
@@ -91,8 +84,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of freed objects.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_FREED_OBJECTS =
@@ -101,8 +92,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the cumulative size of all freed objects.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_FREED_BYTES =
@@ -111,8 +100,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of times an allocation triggered a blocking GC.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_GC_INVOCATIONS =
@@ -121,8 +108,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of initialized classes.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_CLASS_INIT_COUNT =
@@ -131,8 +116,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the cumulative time spent in class initialization.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_GLOBAL_CLASS_INIT_TIME =
@@ -141,8 +124,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of all allocated objects for current thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_THREAD_ALLOCATED_OBJECTS =
@@ -151,8 +132,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the cumulative size of all objects allocated for current thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_THREAD_ALLOCATED_BYTES =
@@ -161,8 +140,6 @@ public final class VMDebug {
     /**
      * Constant for {@link #getAllocCount(int)}
      * to get the number of times an allocation triggered a blocking GC for current thread.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_THREAD_GC_INVOCATIONS =
@@ -170,8 +147,6 @@ public final class VMDebug {
 
     /**
      * Constant for {@link #getAllocCount(int)} to get all possible stats.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int KIND_ALL_COUNTS = 0xffffffff;
@@ -181,8 +156,6 @@ public final class VMDebug {
 
     /**
      * Request JDWP agent to suspend all Java Thread and send VM_START.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void suspendAllAndSendVmStart();
@@ -191,8 +164,6 @@ public final class VMDebug {
      * Returns the time since the last known debugger activity.
      *
      * @return the time in milliseconds, or -1 if the debugger is not connected
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -203,8 +174,6 @@ public final class VMDebug {
      * enabled, a debugger cannot be attached.
      *
      * @return true if debugging is enabled
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -214,8 +183,6 @@ public final class VMDebug {
      * Determines if a debugger is currently attached.
      *
      * @return true if (and only if) a debugger is connected
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -228,8 +195,6 @@ public final class VMDebug {
      * perform.
      *
      * @return array of strings identifying VM features
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native String[] getVmFeatureList();
@@ -255,8 +220,6 @@ public final class VMDebug {
      *                        method instrumentation is used.
      * @param intervalUs      the time between samples in microseconds when
      *                        sampling is enabled.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void startMethodTracing(String traceFileName, int bufferSize, int flags, boolean samplingEnabled, int intervalUs) {
@@ -281,8 +244,6 @@ public final class VMDebug {
      *                        sampling is enabled.
      * @param streamingOutput streams tracing data to the duped {@code fd} file descriptor
      *                        if {@code streamingOutput} is {@code true}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void startMethodTracing(String traceFileName, FileDescriptor fd, int bufferSize,
@@ -308,8 +269,6 @@ public final class VMDebug {
      *                        method instrumentation is used.
      * @param intervalUs      the time between samples in microseconds when
      *                        sampling is enabled.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void startMethodTracingDdms(int bufferSize, int flags, boolean samplingEnabled, int intervalUs) {
@@ -335,16 +294,12 @@ public final class VMDebug {
     /**
      * Determine whether method tracing is currently active and what type is
      * active.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native int getMethodTracingMode();
 
     /**
      * Stops method tracing.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void stopMethodTracing();
@@ -360,8 +315,6 @@ public final class VMDebug {
      *
      * @return the CPU usage. A value of -1 means the system does not support
      *         this feature.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -369,16 +322,12 @@ public final class VMDebug {
 
     /**
      * Starts counting the number and aggregate size of memory allocations.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void startAllocCounting();
 
     /**
      * Stops counting the number and aggregate size of memory allocations.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void stopAllocCounting();
@@ -388,8 +337,6 @@ public final class VMDebug {
      * {@link #startAllocCounting() start} and {@link #stopAllocCounting() stop}.
      *
      * @param kind either {@code KIND_GLOBAL_*} or {@code KIND_THREAD_*}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native int getAllocCount(int kind);
@@ -398,8 +345,6 @@ public final class VMDebug {
      * Resets counting the number and aggregate size of memory allocations for the given kinds.
      *
      * @param kinds a union of {@code KIND_GLOBAL_*} and {@code KIND_THREAD_*}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void resetAllocCount(int kinds);
@@ -407,8 +352,6 @@ public final class VMDebug {
     /**
      * Represents the location of a java method within a process'
      * memory.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static class ExecutableMethodFileOffsets {
@@ -425,8 +368,6 @@ public final class VMDebug {
 
         /**
          * The OS path of the containing file (could be virtual).
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public @NonNull String getContainerPath() {
@@ -435,8 +376,6 @@ public final class VMDebug {
 
         /**
          * The offset of the containing file within the process' memory.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public long getContainerOffset() {
@@ -445,8 +384,6 @@ public final class VMDebug {
 
         /**
          * The offset of the method within the containing file.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public long getMethodOffset() {
@@ -465,8 +402,6 @@ public final class VMDebug {
      * @return {@link ExecutableMethodFileOffsets} containing offset information for the specified
      *         method, or null if the method is not AOT compiled.
      * @throws RuntimeException for unexpected failures in ART retrieval of info.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @Deprecated
@@ -483,8 +418,6 @@ public final class VMDebug {
      * @return {@link ExecutableMethodFileOffsets} containing offset information for the specified
      *         method, or null if the method is not AOT compiled.
      * @throws RuntimeException for unexpected failures in ART retrieval of info.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @Nullable ExecutableMethodFileOffsets getExecutableMethodFileOffsets(
@@ -495,9 +428,8 @@ public final class VMDebug {
     /**
      * This method exists for binary compatibility.  It was part of
      * the allocation limits API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static int setAllocationLimit(int limit) {
         return -1;
@@ -506,9 +438,8 @@ public final class VMDebug {
     /**
      * This method exists for binary compatibility.  It was part of
      * the allocation limits API which was removed in Android 3.0 (Honeycomb).
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static int setGlobalAllocationLimit(int limit) {
         return -1;
@@ -516,30 +447,26 @@ public final class VMDebug {
 
     /**
      * Count the number of instructions executed between two points.
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static void startInstructionCounting() {}
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static void stopInstructionCounting() {}
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static void getInstructionCount(int[] counts) {}
 
     /**
-     *
-     * @hide
      */
+    @Hide
     @Deprecated
     public static void resetInstructionCount() {}
 
@@ -548,8 +475,6 @@ public final class VMDebug {
      *
      * @param flags a union of {@link android.os.Debug.SHOW_FULL_DETAIL},
      *    {@link android.os.Debug.SHOW_CLASSLOADER}, and {@link android.os.Debug.SHOW_INITIALIZED}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -559,8 +484,6 @@ public final class VMDebug {
      * Gets the number of loaded classes.
      *
      * @return the number of loaded classes
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     @FastNative
@@ -575,8 +498,6 @@ public final class VMDebug {
      * @throws UnsupportedOperationException if the VM was built without
      *         HPROF support.
      * @throws IOException if an error occurs while opening or writing files.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void dumpHprofData(String filename) throws IOException {
@@ -591,8 +512,6 @@ public final class VMDebug {
      *
      * @throws UnsupportedOperationException if the VM was built without
      *         HPROF support.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void dumpHprofDataDdms();
@@ -605,8 +524,6 @@ public final class VMDebug {
      * @param fd Descriptor of open file that will receive the output.
      *        If this is null, the fileName is used instead.
      * @throws {@link IOException} if an error occurs while opening or writing files.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void dumpHprofData(String fileName, FileDescriptor fd)
@@ -620,8 +537,6 @@ public final class VMDebug {
     /**
      * Dumps the contents of the VM reference tables (e.g. JNI locals and
      * globals) to the log file.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -638,8 +553,6 @@ public final class VMDebug {
      *                   is counted. If false, only instances whose class is
      *                   equal to {@code klass} are counted.
      * @return the number of matching instances.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native long countInstancesOfClass(Class klass, boolean assignable);
@@ -657,8 +570,6 @@ public final class VMDebug {
      * @return an array containing the number of matching instances. The value
      *         for index {@code i} is the number of instances of
      *         the class {@code classes[i]}
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native long[] countInstancesOfClasses(Class[] classes, boolean assignable);
@@ -687,8 +598,6 @@ public final class VMDebug {
      * @param statName the name of the runtime statistic to look up.
      *
      * @return the value of the runtime statistic.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static String getRuntimeStat(String statName) {
@@ -707,8 +616,6 @@ public final class VMDebug {
      * that {@link #getRuntimeStat()} supports.
      *
      * @return a map of the names/values of the supported runtime statistics.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static Map<String, String> getRuntimeStats() {
@@ -732,8 +639,6 @@ public final class VMDebug {
      * @param classLoader The classloader to use as a loading context.
      *
      * @throws IOException if an error occurs while opening {@code agent} file.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void attachAgent(String agent, ClassLoader classLoader) throws IOException {
@@ -752,9 +657,8 @@ public final class VMDebug {
      * inherited from a superclass or an implemented interface.
      *
      * @param klass The class whose methods should be exempted.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public static native void allowHiddenApiReflectionFrom(Class<?> klass);
 
@@ -762,8 +666,6 @@ public final class VMDebug {
      * Sets the number of frames recorded for allocation tracking.
      *
      * @param stackDepth The number of frames captured for each stack trace.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setAllocTrackerStackDepth(int stackDepth);
@@ -773,9 +675,7 @@ public final class VMDebug {
      * This is a no-op on host.
      *
      * @param processName The new name of the process.
-     *
-     * @hide
-     **/
+     */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setCurrentProcessName(@NonNull String processName);
 
@@ -784,9 +684,7 @@ public final class VMDebug {
      * This is a no-op on host.
      *
      * @param packageName The package name of the added app.
-     *
-     * @hide
-     **/
+     */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void addApplication(@NonNull String packageName);
 
@@ -795,9 +693,7 @@ public final class VMDebug {
      * This is a no-op on host.
      *
      * @param packageName The package name of the removed app.
-     *
-     * @hide
-     **/
+     */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void removeApplication(@NonNull String packageName);
 
@@ -806,17 +702,13 @@ public final class VMDebug {
      * This is a no-op on host.
      *
      * @param userId The Android User ID.
-     *
-     * @hide
-     **/
+     */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setUserId(@UserIdInt int userId);
 
     /**
      * Signal to ART we are waiting for the debugger
      * This is a no-op on host.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static native void setWaitingForDebugger(boolean waiting);
@@ -825,8 +717,6 @@ public final class VMDebug {
     /**
      * A class to encapsulate different modes of trace output. Currently traceFileName and file
      * descriptor are supported.
-     *
-     * @hide
      */
    @SystemApi(client = MODULE_LIBRARIES)
     public static class TraceDestination {
@@ -838,7 +728,7 @@ public final class VMDebug {
             this.fd = fd;
         }
 
-        /** @hide */
+        @Hide
         public int getFd() {
             if (fd != null) {
                 return fd.getInt$();
@@ -847,7 +737,7 @@ public final class VMDebug {
             }
         }
 
-        /** @hide */
+        @Hide
         public String getFileName() {
             return traceFileName;
         }
@@ -855,8 +745,6 @@ public final class VMDebug {
         /**
          * Returns a TraceDestination that uses a fileName. Use this to provide a fileName to dump
          * the generated trace.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static @NonNull TraceDestination fromFileName(@NonNull String traceFileName) {
@@ -866,8 +754,6 @@ public final class VMDebug {
         /**
          * Returns a TraceDestination that uses a file descriptor. Use this to provide a file
          * descriptor to dump the generated trace.
-         *
-         * @hide
          */
         @SystemApi(client = MODULE_LIBRARIES)
         public static @NonNull TraceDestination fromFileDescriptor(@NonNull FileDescriptor fd) {
@@ -883,8 +769,6 @@ public final class VMDebug {
      * to {@link #startLowOverheadTraceForAllMethods} without a {@link #stopLowOverheadTrace} in
      * between, the second request is ignored after logging an error. The first one will continue to
      * trace until the next {@link #stopLowOverheadTrace} call.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void startLowOverheadTraceForAllMethods() {
@@ -894,8 +778,6 @@ public final class VMDebug {
     /**
      * Stop an ongoing ART trace of executed dex methods. If there is no ongoing trace then this
      * request is ignored and an error will be logged.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void stopLowOverheadTrace() {
@@ -911,8 +793,6 @@ public final class VMDebug {
      * This method unlinks instead of overwriting to prevent any problems if there are other uses
      * of the file. If the file does not exist then a new file is created. If for any reason the
      * file cannot be created then this method logs an error and the method returns.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void dumpLowOverheadTrace(@NonNull TraceDestination traceOutput) {
@@ -930,8 +810,6 @@ public final class VMDebug {
      * {@link #startLowOverheadTraceForAllMethods} /
      * {@link #startLowOverheadTraceForLongRunningMethods} / {@link #startMethodTracing}) is running
      * then this request is ignored and an error is logged.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void startLowOverheadTraceForLongRunningMethods(long traceDurationNs) {

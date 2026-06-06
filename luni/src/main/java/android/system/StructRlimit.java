@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import libcore.util.Objects;
@@ -27,36 +28,29 @@ import libcore.util.Objects;
  * {@code <sys/resource.h>}.
  *
  * See <a href="https://man7.org/linux/man-pages/man3/vlimit.3.html">getrlimit(2)</a>.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class StructRlimit {
 
     /**
      * Soft limit
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public final long rlim_cur;
-    /**
-     * Hard limit (ceiling for rlim_cur)
-     *
-     * @hide
-     */
-    public final long rlim_max;
 
     /**
-     * @hide
+     * Hard limit (ceiling for rlim_cur)
      */
+    @Hide
+    public final long rlim_max;
+
+    @Hide
     public StructRlimit(long rlim_cur, long rlim_max) {
         this.rlim_cur = rlim_cur;
         this.rlim_max = rlim_max;
     }
-    /**
-     * @hide
-     */
+
+    @Hide
     @Override public String toString() {
         return Objects.toString(this);
     }

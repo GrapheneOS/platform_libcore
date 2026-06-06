@@ -85,9 +85,8 @@ public abstract class PermissionCollection implements java.io.Serializable {
      *
      * @return a stream of all the Permissions.
      * @since 9
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public Stream<Permission> elementsAsStream() {
         // Android-changed: Stubbed the implementation.
         /*

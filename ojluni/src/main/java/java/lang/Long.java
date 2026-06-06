@@ -51,13 +51,11 @@ import jdk.internal.vm.annotation.Stable;
  * long}, as well as other constants and methods useful when dealing
  * with a {@code long}.
  *
- * <!-- Android-removed: paragraph on ValueBased
  * <p>This is a <a href="{@docRoot}/java.base/java/lang/doc-files/ValueBased.html">value-based</a>
  * class; programmers should treat instances that are
  * {@linkplain #equals(Object) equal} as interchangeable and should not
  * use instances for synchronization, or unpredictable behavior may
  * occur. For example, in a future release, synchronization may fail.
- * -->
  *
  * <p>Implementation note: The implementations of the "bit twiddling"
  * methods (such as {@link #highestOneBit(long) highestOneBit} and
@@ -2254,8 +2252,8 @@ public final class Long extends Number
      *
      * @return an {@link Optional} describing the {@linkplain Long} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<Long> describeConstable() {
         return Optional.of(this);
@@ -2268,8 +2266,8 @@ public final class Long extends Number
      * @param lookup ignored
      * @return the {@linkplain Long} instance
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Long resolveConstantDesc(MethodHandles.Lookup lookup) {
         return this;

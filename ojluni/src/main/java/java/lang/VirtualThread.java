@@ -66,9 +66,8 @@ import dalvik.system.VirtualThreadContext;
 /**
  * A thread that is scheduled by the Java virtual machine rather than the operating
  * system.
- *
- * @hide
  */
+@android.annotation.Hide
 public final class VirtualThread extends BaseVirtualThread {
     private static final Unsafe U = Unsafe.getUnsafe();
     private static final ContinuationScope VTHREAD_SCOPE = new ContinuationScope("VirtualThreads");
@@ -548,6 +547,12 @@ public final class VirtualThread extends BaseVirtualThread {
     private void afterDone(boolean notifyContainer) {
         assert carrierThread == null;
         setState(TERMINATED);
+
+        // Android-added: Release the thin lock id.
+        // The thin lock id was acquired from the ART when this thread is created.
+        // Thin lock ids are limited. Instead of relying on a Cleaner thread to trigger
+        // the release, it's safe to release the thin lock id when a virtual thread terminates here.
+        getVirtualThreadContext().releaseThinLockId();
 
         // notify anyone waiting for this virtual thread to terminate
         CountDownLatch termination = this.termination;

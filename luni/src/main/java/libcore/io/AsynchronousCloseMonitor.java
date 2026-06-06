@@ -16,15 +16,15 @@
 
 package libcore.io;
 
+import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
 import java.io.FileDescriptor;
 import libcore.api.IntraCoreApi;
 
 /**
  * Implements interruption of threads blocked in I/O system calls.
- *
- * @hide
  */
+@Hide
 @IntraCoreApi
 public final class AsynchronousCloseMonitor {
     private AsynchronousCloseMonitor() {

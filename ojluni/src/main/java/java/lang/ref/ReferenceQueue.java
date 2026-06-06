@@ -87,8 +87,8 @@ public class ReferenceQueue<T> {
      * The queue or Runnable from a sun.misc.Cleaner currently being targeted by enqueuePending.
      * Used only to get slightly informative output for timeouts. May be read via a data race,
      * but only for crash debugging output.
-     * @hide
      */
+    @android.annotation.Hide
     public static Object getCurrentTarget() {
         if (currentTarget instanceof sun.misc.Cleaner cleaner) {
             // The printed version of the Runnable is likely to be more informative than the
@@ -230,9 +230,8 @@ public class ReferenceQueue<T> {
 
     /**
      * Enqueue the given list of currently pending (unenqueued) references.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public static void enqueuePending(Reference<?> list, AtomicInteger progressCounter) {
         Reference<?> start = list;
         do {
@@ -281,8 +280,8 @@ public class ReferenceQueue<T> {
     /**
      * List of references that the GC says need to be enqueued.
      * Protected by ReferenceQueue.class lock.
-     * @hide
      */
+    @android.annotation.Hide
     public static Reference<?> unenqueued = null;
 
     static void add(Reference<?> list) {

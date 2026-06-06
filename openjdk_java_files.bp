@@ -144,7 +144,12 @@ filegroup {
         "ojluni/src/main/java/java/lang/ExceptionInInitializerError.java",
         "ojluni/src/main/java/java/lang/Exception.java",
         "ojluni/src/main/java/java/lang/Float.java",
+        "ojluni/src/main/java/java/lang/foreign/Arena.java",
+        "ojluni/src/main/java/java/lang/foreign/MemorySegment.java",
+        "ojluni/src/main/java/java/lang/foreign/MemoryLayout.java",
+        "ojluni/src/main/java/java/lang/foreign/ValueLayout.java",
         "ojluni/src/main/java/java/lang/FunctionalInterface.java",
+        "ojluni/src/main/java/java/lang/IdentityException.java",
         "ojluni/src/main/java/java/lang/IllegalAccessError.java",
         "ojluni/src/main/java/java/lang/IllegalAccessException.java",
         "ojluni/src/main/java/java/lang/IllegalArgumentException.java",
@@ -264,6 +269,7 @@ filegroup {
         "ojluni/src/main/java/java/lang/invoke/CallSite.java",
         "ojluni/src/main/java/java/lang/invoke/ConstantCallSite.java",
         "ojluni/src/main/java/java/lang/invoke/DirectMethodHandle.java",
+        "ojluni/src/main/java/java/lang/invoke/Invokers.java",
         "ojluni/src/main/java/java/lang/invoke/MethodHandle.java",
         "ojluni/src/main/java/java/lang/invoke/MethodHandles.java",
         "ojluni/src/main/java/java/lang/invoke/MethodHandleImpl.java",
@@ -1452,8 +1458,39 @@ filegroup {
     ],
     licenses: ["libcore_ojluni_src_main_license"],
     srcs: [
+        // EnumDesc is a hidden inner class of non-hidden Enum class.
+        // To avoid duplicate definition error of Enum class when building
+        // "core-current-stubs-for-system-modules", the EnumDesc.class will be later jarjar-ed
+        // with core-lambda-jarjar-rules.txt into an inner class, i.e. java.lang.Enum$EnumDesc.
+        "ojluni/src/lambda/java/java/lang/EnumDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/AsTypeMethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/ClassDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/Constable.java",
+        "ojluni/src/lambda/java/java/lang/constant/ConstantDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/ConstantDescs.java",
+        "ojluni/src/lambda/java/java/lang/constant/DirectMethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/DirectMethodHandleDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/DynamicCallSiteDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/DynamicConstantDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodTypeDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodTypeDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/PrimitiveClassDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/ReferenceClassDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/invoke/ConstantBootstraps.java",
         "ojluni/src/lambda/java/java/lang/invoke/LambdaMetafactory.java",
         "ojluni/src/lambda/java/java/lang/invoke/SerializedLambda.java",
+        "ojluni/src/lambda/java/java/lang/invoke/StringConcatFactory.java",
+    ],
+}
+
+filegroup {
+    name: "openjdk_string_concat",
+    visibility: [
+        "//libcore:__subpackages__",
+    ],
+    licenses: ["libcore_ojluni_src_main_license"],
+    srcs: [
         "ojluni/src/lambda/java/java/lang/invoke/StringConcatFactory.java",
     ],
 }
@@ -1462,7 +1499,27 @@ filegroup {
     name: "openjdk_lambda_duplicate_stub_files",
     licenses: ["libcore_ojluni_src_main_license"],
     srcs: [
+        // EnumDesc is a hidden inner class of non-hidden Enum class.
+        // To avoid duplicate definition error of Enum class when building
+        // "core-current-stubs-for-system-modules", the EnumDesc.class will be later jarjar-ed
+        // with core-lambda-jarjar-rules.txt into an inner class, i.e. java.lang.Enum$EnumDesc.q
+        "ojluni/src/lambda/java/java/lang/EnumDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/AsTypeMethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/ClassDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/Constable.java",
+        "ojluni/src/lambda/java/java/lang/constant/ConstantDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/ConstantDescs.java",
+        "ojluni/src/lambda/java/java/lang/constant/DirectMethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/DirectMethodHandleDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/DynamicCallSiteDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/DynamicConstantDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodHandleDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodTypeDesc.java",
+        "ojluni/src/lambda/java/java/lang/constant/MethodTypeDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/PrimitiveClassDescImpl.java",
+        "ojluni/src/lambda/java/java/lang/constant/ReferenceClassDescImpl.java",
         "ojluni/src/lambda/java/java/lang/invoke/CallSite.java",
+        "ojluni/src/lambda/java/java/lang/invoke/ConstantBootstraps.java",
         "ojluni/src/lambda/java/java/lang/invoke/MethodHandles.java",
         "ojluni/src/lambda/java/java/lang/invoke/LambdaConversionException.java",
         "ojluni/src/lambda/java/java/lang/invoke/LambdaMetafactory.java",
@@ -1519,7 +1576,6 @@ filegroup {
         "ojluni/src/main/java/java/lang/StringUTF16.java",
         "ojluni/src/main/java/java/lang/ThreadBuilders.java",
         "ojluni/src/main/java/java/lang/VirtualThread.java",
-        // Hide the java.lang.constant APIs until master switches away from Android UDC. b/270028670
         "ojluni/src/main/java/java/lang/invoke/ConstantBootstraps.java",
         "ojluni/src/main/java/java/lang/constant/AsTypeMethodHandleDesc.java",
         "ojluni/src/main/java/java/lang/constant/ClassDesc.java",
@@ -1559,10 +1615,12 @@ filegroup {
         "ojluni/src/main/java/jdk/net/SocketFlow.java",
         "ojluni/src/main/java/jdk/net/Sockets.java",
         "ojluni/src/main/java/jdk/internal/HotSpotIntrinsicCandidate.java",
+        "ojluni/src/main/java/jdk/internal/RequiresIdentity.java",
         "ojluni/src/main/java/jdk/internal/ValueBased.java",
         "ojluni/src/main/java/jdk/internal/access/JavaIOFileDescriptorAccess.java",
         "ojluni/src/main/java/jdk/internal/access/JavaObjectInputStreamAccess.java",
         "ojluni/src/main/java/jdk/internal/access/JavaUtilCollectionAccess.java",
+        "ojluni/src/main/java/jdk/internal/access/JavaNioAccess.java",
         "ojluni/src/main/java/jdk/internal/access/SharedSecrets.java",
         "ojluni/src/main/java/jdk/internal/event/Event.java",
         "ojluni/src/main/java/jdk/internal/event/ThreadSleepEvent.java",
@@ -1579,6 +1637,7 @@ filegroup {
         "ojluni/src/main/java/jdk/internal/misc/Unsafe.java",
         "ojluni/src/main/java/jdk/internal/misc/UnsafeConstants.java",
         "ojluni/src/main/java/jdk/internal/misc/VM.java",
+        "ojluni/src/main/java/jdk/internal/misc/ScopedMemoryAccess.java",
         "ojluni/src/main/java/jdk/internal/misc/VirtualThreads.java",
         "ojluni/src/main/java/jdk/internal/ref/Cleaner.java",
         "ojluni/src/main/java/jdk/internal/ref/CleanerFactory.java",
@@ -1605,6 +1664,8 @@ filegroup {
         "ojluni/src/main/java/jdk/internal/vm/ThreadContainers.java",
         "ojluni/src/main/java/jdk/internal/vm/ThreadDumper.java",
         "ojluni/src/main/java/jdk/internal/util/ArraysSupport.java",
+        "ojluni/src/main/java/jdk/internal/util/ByteArrayLittleEndian.java",
+        "ojluni/src/main/java/jdk/internal/util/HexDigits.java",
         "ojluni/src/main/java/jdk/internal/util/NullableKeyValueHolder.java",
         "ojluni/src/main/java/jdk/internal/util/Preconditions.java",
         "ojluni/src/main/java/jdk/internal/util/ReferencedKeyMap.java",
@@ -1615,6 +1676,16 @@ filegroup {
         "ojluni/src/main/java/jdk/internal/util/StrongReferenceKey.java",
         "ojluni/src/main/java/jdk/internal/util/WeakReferenceKey.java",
         "ojluni/src/main/java/jdk/internal/util/jar/JarIndex.java",
+        "ojluni/src/main/java/jdk/internal/foreign/Utils.java",
+        "ojluni/src/main/java/jdk/internal/foreign/GlobalSession.java",
+        "ojluni/src/main/java/jdk/internal/foreign/MemorySessionImpl.java",
+        "ojluni/src/main/java/jdk/internal/foreign/AbstractMemorySegmentImpl.java",
+        "ojluni/src/main/java/jdk/internal/foreign/ArenaImpl.java",
+        "ojluni/src/main/java/jdk/internal/foreign/NativeMemorySegmentImpl.java",
+        "ojluni/src/main/java/jdk/internal/foreign/SegmentFactories.java",
+        "ojluni/src/main/java/jdk/internal/foreign/layout/AbstractLayout.java",
+        "ojluni/src/main/java/jdk/internal/foreign/layout/MemoryLayoutUtil.java",
+        "ojluni/src/main/java/jdk/internal/foreign/layout/ValueLayouts.java",
         "ojluni/src/main/java/jdk/random/L128X1024MixRandom.java",
         "ojluni/src/main/java/jdk/random/L128X128MixRandom.java",
         "ojluni/src/main/java/jdk/random/L128X256MixRandom.java",
@@ -1994,6 +2065,7 @@ filegroup {
         "ojluni/src/main/java/jdk/internal/math/FormattedFloatingDecimal.java",
         "ojluni/src/main/java/jdk/internal/math/FormattedFPDecimal.java",
         "ojluni/src/main/java/jdk/internal/math/MathUtils.java",
+        "ojluni/src/main/java/jdk/internal/math/ToDecimal.java",
         "ojluni/src/main/java/jdk/internal/util/random/RandomSupport.java",
     ],
 }
@@ -2025,11 +2097,13 @@ filegroup {
 // libcore/ojluni/annotations/sdk. See libcore/ojluni/annotations/README.
 droidstubs {
     name: "openjdk-sdk-stubs-no-javadoc",
-    srcs: [":openjdk_javadoc_files"],
+    srcs: [
+        ":openjdk_javadoc_files",
+        ":framework-api-annotations",
+    ],
     installable: false,
     sdk_version: "none",
     system_modules: "none",
-    args: "--exclude-documentation-from-stubs",
 
     // Use the compatibility check properties to supply the previously released API to which
     // flagged APIs can be reverted but disable the compatibility check as it is not required.
@@ -2042,6 +2116,8 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    api_surface: "public",
 }
 
 // Generates stub files for the classes exposed in the intra-core or
@@ -2053,12 +2129,11 @@ droidstubs {
     srcs: [
         ":openjdk_javadoc_files",
         ":openjdk_mmodule_extra_files",
+        ":framework-api-annotations",
     ],
     installable: false,
     sdk_version: "none",
     system_modules: "none",
-    args: "--exclude-documentation-from-stubs " +
-        "--hide-annotation libcore.api.Hide ",
     merge_inclusion_annotations_dirs: ["ojluni-annotated-mmodule-stubs"],
 
     // Use the compatibility check properties to supply the previously released API to which
@@ -2072,4 +2147,6 @@ droidstubs {
             removed_api_file: ":default-unsafe-ignore-missing-latest-api",
         },
     },
+
+    api_surface: "public",
 }

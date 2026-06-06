@@ -171,13 +171,15 @@ class JarFile extends ZipFile {
     }
 
     // Android-added: New hidden constructor with an argument for zip path validation and verify.
-    /** @hide */
+
+    @android.annotation.Hide
     public JarFile(String name, boolean enableZipPathValidator, boolean verify) throws IOException {
         this(new File(name), enableZipPathValidator, verify, ZipFile.OPEN_READ);
     }
 
     // Android-added: New hidden constructor with all available arguments.
-    /** @hide */
+
+    @android.annotation.Hide
     public JarFile(File file, boolean enableZipPathValidator, boolean verify, int mode) throws
             IOException {
         super(file, mode, enableZipPathValidator);
@@ -308,10 +310,11 @@ class JarFile extends ZipFile {
 
     // Android-added: this method is from OpenJDK 17. Made public hidden to access it
     // in ZipFile w/o SharedSecrets.
+
     /**
      * Creates a ZipEntry suitable for the given ZipFile.
-     * @hide
      */
+    @android.annotation.Hide
     public JarEntry entryFor(String name) {
         return new JarFileEntry(name);
     }
@@ -628,8 +631,8 @@ class JarFile extends ZipFile {
     /**
      * Returns {@code true} iff this JAR file has a manifest with the
      * Class-Path attribute
-     * @hide
      */
+    @android.annotation.Hide
     // Android-changed: Make hasClassPathAttribute() @hide public, for internal use.
     // Used by URLClassPath.JarLoader.
     // boolean hasClassPathAttribute() throws IOException {

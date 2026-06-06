@@ -27,7 +27,7 @@ import libcore.api.IntraCoreApi;
  * <p>Only historically fixed API levels should be included or abstract concepts like "CURRENT"
  * should be added. Do not predict API levels.
  *
- * {@hide}
+ * @hide
  */
 @IntraCoreApi
 public class VersionCodes {
@@ -103,9 +103,8 @@ public class VersionCodes {
     public static final int BAKLAVA = 36;
 
     /**
-     * C.
-     * C comes after B. Not yet announced Android release.
-     * @hide
+     * Cinnamon Bun.
      */
-    public static final int C = CUR_DEVELOPMENT;
+    @IntraCoreApi
+    public static final int CINNAMON_BUN = 37;
 }

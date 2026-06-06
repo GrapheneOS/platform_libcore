@@ -660,15 +660,17 @@ public abstract class Executable extends AccessibleObject
     private native Annotation[][] getParameterAnnotationsNative();
 
     /**
-     * @hide - exposed for use by {@link Class}.
+     * - exposed for use by {@link Class}.
      */
+    @android.annotation.Hide
     public final int getAccessFlags() {
         return accessFlags;
     }
 
     /**
-     * @hide - exposed for use by {@code java.lang.invoke.*}.
+     * - exposed for use by {@code java.lang.invoke.*}.
      */
+    @android.annotation.Hide
     public final long getArtMethod() {
         return artMethod;
     }

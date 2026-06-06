@@ -123,8 +123,10 @@ class MethodType
     // Android-changed: Make rtype()/ptypes() public @hide for implementation use.
     // /*trusted*/ Class<?> rtype() { return rtype; }
     // /*trusted*/ Class<?>[] ptypes() { return ptypes; }
-    /*trusted*/ /** @hide */ public Class<?> rtype() { return rtype; }
-    /*trusted*/ /** @hide */ public Class<?>[] ptypes() { return ptypes; }
+    @android.annotation.Hide
+    /*trusted*/ public Class<?> rtype() { return rtype; }
+    @android.annotation.Hide
+    /*trusted*/ public Class<?>[] ptypes() { return ptypes; }
 
     // Android-removed: Implementation methods unused on Android.
     // void setForm(MethodTypeForm f) { form = f; }

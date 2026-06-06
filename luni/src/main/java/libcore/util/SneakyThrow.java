@@ -26,8 +26,6 @@ import android.annotation.SystemApi;
  *
  * See
  * http://www.mail-archive.com/javaposse@googlegroups.com/msg05984.html
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public class SneakyThrow {
@@ -40,8 +38,6 @@ public class SneakyThrow {
      * and is not declared to be thrown.
      *
      * @param t throwable to throw
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static void sneakyThrow(@NonNull Throwable t) {

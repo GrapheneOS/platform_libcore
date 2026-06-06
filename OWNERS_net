@@ -1,5 +1,2 @@
 # Owners of Libcore networking code.
-prb@google.com
-sorinbasca@google.com
-narayan@google.com
-ngeoffray@google.com
+include OWNERS_primary

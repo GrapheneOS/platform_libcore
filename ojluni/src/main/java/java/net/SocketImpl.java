@@ -232,10 +232,9 @@ public abstract class SocketImpl implements SocketOptions {
     /**
      * Gets socket's underlying {@link FileDescriptor}.
      *
-     * @hide used by java.nio tests
-     *
      * @return socket's underlying {@link FileDescriptor}.
      */
+    // Used by java.nio tests
     public FileDescriptor getFD$() {
         return fd;
     }

@@ -51,13 +51,11 @@ import libcore.util.HexEncoding;
  * byte}, as well as other constants and methods useful when dealing
  * with a {@code byte}.
  *
- * <!-- Android-removed: paragraph on ValueBased
  * <p>This is a <a href="{@docRoot}/java.base/java/lang/doc-files/ValueBased.html">value-based</a>
  * class; programmers should treat instances that are
  * {@linkplain #equals(Object) equal} as interchangeable and should not
  * use instances for synchronization, or unpredictable behavior may
  * occur. For example, in a future release, synchronization may fail.
- *  -->
  *
  * @author  Nakul Saraiya
  * @author  Joseph D. Darcy
@@ -104,8 +102,8 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
      *
      * @return an {@link Optional} describing the {@linkplain Byte} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Byte>> describeConstable() {
         return Optional.of(DynamicConstantDesc.ofNamed(BSM_EXPLICIT_CAST, DEFAULT_NAME, CD_byte, intValue()));
@@ -602,9 +600,8 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
     private static final long serialVersionUID = -7183698231559129828L;
 
     // BEGIN Android-added: toHexString() for internal use.
-    /**
-     * @hide
-     */
+
+    @android.annotation.Hide
     public static String toHexString(byte b, boolean upperCase) {
         // This method currently retained because it is marked @UnsupportedAppUsage.
         return HexEncoding.encodeToString(b, upperCase);

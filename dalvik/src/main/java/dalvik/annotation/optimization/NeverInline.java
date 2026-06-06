@@ -41,7 +41,6 @@ import java.lang.annotation.Target;
  * performance. Annotating this method with NeverInline can be seen to significantly reduce
  * the size of services.odex.
  * </p>
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @Retention(RetentionPolicy.CLASS)

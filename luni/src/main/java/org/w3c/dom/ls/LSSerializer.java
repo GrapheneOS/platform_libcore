@@ -12,6 +12,8 @@
 
 package org.w3c.dom.ls;
 
+import android.annotation.Hide;
+
 import org.w3c.dom.DOMConfiguration;
 import org.w3c.dom.DOMException;
 import org.w3c.dom.Node;
@@ -331,10 +333,10 @@ public interface LSSerializer {
      * <code>DOMConfiguration</code> parameters have been applied. For
      * example, CDATA sections won't be passed to the filter if "<a href='http://www.w3.org/TR/DOM-Level-3-Core/core.html#parameter-cdata-sections'>
      * cdata-sections</a>" is set to <code>false</code>.
-     *
-     * @hide
      */
+    @Hide
     public LSSerializerFilter getFilter();
+
     /**
      *  When the application provides a filter, the serializer will call out
      * to the filter before serializing each Node. The filter implementation
@@ -344,9 +346,8 @@ public interface LSSerializer {
      * <code>DOMConfiguration</code> parameters have been applied. For
      * example, CDATA sections won't be passed to the filter if "<a href='http://www.w3.org/TR/DOM-Level-3-Core/core.html#parameter-cdata-sections'>
      * cdata-sections</a>" is set to <code>false</code>.
-     *
-     * @hide
      */
+    @Hide
     public void setFilter(LSSerializerFilter filter);
 
     /**

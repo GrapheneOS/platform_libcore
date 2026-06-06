@@ -18,6 +18,7 @@ package android.system;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -48,35 +49,29 @@ import libcore.util.Objects;
  * no multicasts will be received. A socket may multicast messages to any
  * of the multicast groups by setting {@code nlGroupsMask} to a bit mask of
  * the groups it wishes to send to.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetlinkSocketAddress extends SocketAddress {
+
     /**
      * port ID
-     *
-     * @hide
      */
+    @Hide
     private final int nlPortId;
 
     /**
      * multicast groups mask
-     *
-     * @hide
      */
+    @Hide
     private final int nlGroupsMask;
 
-    /**
-     * @hide
-     */
+    @Hide
     // VisibleForTesting
     public NetlinkSocketAddress() {
         this(0, 0);
     }
-    /**
-     * @hide
-     */
+
+    @Hide
     // VisibleForTesting
     public NetlinkSocketAddress(int nlPortId) {
         this(nlPortId, 0);
@@ -87,8 +82,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
      *
      * @param nlPortId     port id
      * @param nlGroupsMask groups mask
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -101,8 +94,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
      * Returns this address's port id.
      *
      * @return port id
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int getPortId() {
@@ -113,17 +104,13 @@ public final class NetlinkSocketAddress extends SocketAddress {
      * Returns this address's groups multicast mask.
      *
      * @return groups mask
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public int getGroupsMask() {
         return nlGroupsMask;
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @Override public String toString() {
       return Objects.toString(this);
     }

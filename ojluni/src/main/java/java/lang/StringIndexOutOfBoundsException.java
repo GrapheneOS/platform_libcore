@@ -71,34 +71,35 @@ public class StringIndexOutOfBoundsException extends IndexOutOfBoundsException {
     }
 
     // BEGIN Android-added: Additional constructors for internal use.
+
     /**
      * Used internally for consistent high-quality error reporting.
-     * @hide
      */
+    @android.annotation.Hide
     StringIndexOutOfBoundsException(String s, int index) {
         this(s.length(), index);
     }
 
     /**
      * Used internally for consistent high-quality error reporting.
-     * @hide
      */
+    @android.annotation.Hide
     StringIndexOutOfBoundsException(int sourceLength, int index) {
         super("length=" + sourceLength + "; index=" + index);
     }
 
     /**
      * Used internally for consistent high-quality error reporting.
-     * @hide
      */
+    @android.annotation.Hide
     StringIndexOutOfBoundsException(String s, int offset, int count) {
         this(s.length(), offset, count);
     }
 
     /**
      * Used internally for consistent high-quality error reporting.
-     * @hide
      */
+    @android.annotation.Hide
     StringIndexOutOfBoundsException(int sourceLength, int offset,
             int count) {
         super("length=" + sourceLength + "; regionStart=" + offset

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1997, 2023, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 1997, 2024, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -492,6 +492,7 @@ public class LinkedHashMap<K,V>
      * @param  m the map whose mappings are to be placed in this map
      * @throws NullPointerException if the specified map is null
      */
+    @SuppressWarnings("this-escape")
     public LinkedHashMap(Map<? extends K, ? extends V> m) {
         super();
         accessOrder = false;
@@ -583,8 +584,6 @@ public class LinkedHashMap<K,V>
      * Returns the eldest entry in the map, or {@code null} if the map is empty.
      *
      * @return eldest entry in the map, or {@code null} if the map is empty
-     *
-     * @hide
      */
     public Map.Entry<K, V> eldest() {
         return head;

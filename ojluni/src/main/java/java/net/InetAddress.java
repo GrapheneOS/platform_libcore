@@ -526,9 +526,11 @@ class InetAddress implements java.io.Serializable {
     }
 
     // BEGIN Android-added: isReachableByICMP(timeout).
+
     /**
-     * @hide For testing only
+     * For testing only
      */
+    @android.annotation.Hide
     public boolean isReachableByICMP(int timeout) throws IOException {
         return ((Inet6AddressImpl) impl).icmpEcho(this, timeout, null, 0);
     }
@@ -1611,10 +1613,10 @@ class InetAddress implements java.io.Serializable {
      * <p>This copes with all forms of address that Java supports, detailed in the
      * {@link InetAddress} class documentation. An empty string is not treated as numeric.
      *
-     * @hide used by frameworks/base to ensure that a getAllByName won't cause a DNS lookup.
      * @deprecated Use {@link InetAddressUtils#isNumericAddress(String)} instead, if possible.
      * @throws NullPointerException if the {@code address} is {@code null}.
      */
+    // used by frameworks/base to ensure that a getAllByName won't cause a DNS lookup.
     @Deprecated
     public static boolean isNumeric(String address) {
         return InetAddressUtils.parseNumericAddressNoThrowStripOptionalBrackets(address) != null;
@@ -1628,10 +1630,10 @@ class InetAddress implements java.io.Serializable {
      * an empty string or a {@code null} as the {@code numericAddress} will return the
      * {@link Inet6Address#LOOPBACK} address.
      *
-     * @hide used by frameworks/base's NetworkUtils.numericToInetAddress
      * @throws IllegalArgumentException if {@code numericAddress} is not a numeric address
      * @deprecated Use {@link InetAddressUtils#parseNumericAddress(String)} instead, if possible.
      */
+    // used by frameworks/base's NetworkUtils.numericToInetAddress
     @Deprecated
     public static InetAddress parseNumericAddress(String numericAddress) {
         if (numericAddress == null || numericAddress.isEmpty()) {
@@ -1648,7 +1650,6 @@ class InetAddress implements java.io.Serializable {
     /**
      * Removes all entries from the VM's DNS cache. This does not affect the C library's DNS
      * cache, nor any caching DNS servers between you and the canonical server.
-     * @hide
      */
     public static void clearDnsCache() {
         impl.clearAddressCache();
@@ -1664,7 +1665,6 @@ class InetAddress implements java.io.Serializable {
      * @param netId the network to use for host resolution.
      * @return the {@code InetAddress} instance representing the host.
      * @throws UnknownHostException if the address lookup fails.
-     * @hide
      */
     public static InetAddress getByNameOnNet(String host, int netId) throws UnknownHostException {
         return impl.lookupAllHostAddr(host, netId)[0];
@@ -1678,7 +1678,6 @@ class InetAddress implements java.io.Serializable {
      * @param netId the network to use for host resolution.
      * @return the array of addresses associated with the specified host.
      * @throws UnknownHostException if the address lookup fails.
-     * @hide
      */
     public static InetAddress[] getAllByNameOnNet(String host, int netId) throws UnknownHostException {
         return impl.lookupAllHostAddr(host, netId).clone();

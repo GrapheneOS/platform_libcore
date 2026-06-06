@@ -29,6 +29,8 @@ package java.lang;
 
 import static android.system.OsConstants._SC_NPROCESSORS_CONF;
 
+import android.system.Os;
+
 import com.android.libcore.Flags;
 
 import dalvik.annotation.compat.VersionCodes;
@@ -40,6 +42,7 @@ import dalvik.system.VMRuntime;
 
 import libcore.io.Libcore;
 import libcore.util.EmptyArray;
+import libcore.util.LibcoreStatsLog;
 
 import java.io.File;
 import java.io.IOException;
@@ -919,7 +922,7 @@ public class Runtime {
     }
 
     // BEGIN Android-changed: Different implementation of load0(Class, String).
-    synchronized void load0(Class<?> fromClass, String filename) {
+    void load0(Class<?> fromClass, String filename) {
         /*
         SecurityManager security = System.getSecurityManager();
         if (security != null) {
@@ -934,18 +937,30 @@ public class Runtime {
         if (filename == null) {
             throw new NullPointerException("filename == null");
         }
-        if (Flags.readOnlyDynamicCodeLoad()) {
-            if (!file.toPath().getFileSystem().isReadOnly() && file.canWrite()) {
-                if (VMRuntime.getSdkVersion() >= VersionCodes.VANILLA_ICE_CREAM) {
-                    System.logW("Attempt to load writable file: " + filename
-                            + ". This will throw on a future Android version");
-                }
+        int uid = Os.getuid();
+        if (uid != 0 && uid != 1000 && uid != 2000
+            && !file.toPath().getFileSystem().isReadOnly() && file.canWrite()) {
+            System.logW("Attempt to load writable file: " + filename
+                    + ". This will throw on a future Android version"
+            + ". Current sdk version: " + VMRuntime.getSdkVersion());
+            if (VMRuntime.isReadOnlyDynamicCodeLoadWwLogEnabled()) {
+                LibcoreStatsLog.writeRuntimeUnsafeDclReported(
+                        uid,
+                        fromClass.getPackageName(),
+                        file.getName());
+            }
+            if (VMRuntime.isReadOnlyDynamicCodeLoadThrowExceptionEnabled()
+                    && VMRuntime.isThrowErrorForWritableDclEnabled()
+                    && VMRuntime.getSdkVersion() >= VersionCodes.CINNAMON_BUN) {
+                throw new UnsatisfiedLinkError(
+                  "Attempt to load writable file: " + filename);
             }
         }
-
-        String error = nativeLoad(filename, fromClass.getClassLoader(), fromClass);
-        if (error != null) {
-            throw new UnsatisfiedLinkError(error);
+        synchronized(this) {
+            String error = nativeLoad(filename, fromClass.getClassLoader(), fromClass);
+            if (error != null) {
+                throw new UnsatisfiedLinkError(error);
+            }
         }
     }
     // END Android-changed: Different implementation of load0(Class, String).
@@ -1026,9 +1041,8 @@ public class Runtime {
      * **** THIS METHOD WILL BE REMOVED IN A FUTURE ANDROID VERSION ****
      *
      * http://b/26217329
-     *
-     * @hide
      */
+    @android.annotation.Hide
     public void loadLibrary(String libname, ClassLoader classLoader) {
         checkTargetSdkVersionForLoad("java.lang.Runtime#loadLibrary(String, ClassLoader)");
         java.lang.System.logE("java.lang.Runtime#loadLibrary(String, ClassLoader)" +

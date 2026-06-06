@@ -231,8 +231,8 @@ public abstract class Enum<E extends Enum<E>>
      * @return An {@link Optional} containing the resulting nominal descriptor,
      * or an empty {@link Optional} if one cannot be constructed.
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public final Optional<EnumDesc<E>> describeConstable() {
         return getDeclaringClass()
@@ -324,9 +324,8 @@ public abstract class Enum<E extends Enum<E>>
     /**
      * Returns a shared, mutable array containing the constants of this enum. It
      * is an error to modify the returned array.
-     *
-     * @hide
      */
+    @android.annotation.Hide
     @SuppressWarnings("unchecked") // the cache always returns the type matching enumType
     public static <T extends Enum<T>> T[] getSharedConstants(Class<T> enumType) {
         return (T[]) sharedConstants.get(enumType);
@@ -353,7 +352,6 @@ public abstract class Enum<E extends Enum<E>>
         throw new InvalidObjectException("can't deserialize enum");
     }
 
-    // Android-changed: Hide EnumDesc API until master switches away from Android U dev. b/270028670
     /**
      * A <a href="{@docRoot}/java.base/java/lang/constant/package-summary.html#nominal">nominal descriptor</a> for an
      * {@code enum} constant.
@@ -361,8 +359,8 @@ public abstract class Enum<E extends Enum<E>>
      * @param <E> the type of the enum constant
      *
      * @since 12
-     * @hide
      */
+    @android.annotation.Hide
     public static final class EnumDesc<E extends Enum<E>>
             extends DynamicConstantDesc<E> {
 

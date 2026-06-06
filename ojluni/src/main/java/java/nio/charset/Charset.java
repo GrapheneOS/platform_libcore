@@ -564,12 +564,12 @@ public abstract class Charset
     }
 
     // BEGIN Android-added: forNameUEE(String) method.
+
     /**
      * Equivalent to {@code forName} but only throws {@code UnsupportedEncodingException},
      * which is all pre-nio code claims to throw.
-     *
-     * @hide internal use only
      */
+    @android.annotation.Hide
     public static Charset forNameUEE(String charsetName) throws UnsupportedEncodingException {
         try {
             return Charset.forName(charsetName);

@@ -48,13 +48,11 @@ import static java.lang.constant.ConstantDescs.CD_Boolean;
  * constants and methods useful when dealing with a
  * {@code boolean}.
  *
- * <!-- Android-removed: paragraph on ValueBased
  * <p>This is a <a href="{@docRoot}/java.base/java/lang/doc-files/ValueBased.html">value-based</a>
  * class; programmers should treat instances that are
  * {@linkplain #equals(Object) equal} as interchangeable and should not
  * use instances for synchronization, or unpredictable behavior may
  * occur. For example, in a future release, synchronization may fail.
- * -->
  *
  * @author  Arthur van Hoff
  * @since   1.0
@@ -371,8 +369,8 @@ public final class Boolean implements java.io.Serializable,
      *
      * @return an {@link Optional} describing the {@linkplain Boolean} instance
      * @since 15
-     * @hide
      */
+    @android.annotation.Hide
     @Override
     public Optional<DynamicConstantDesc<Boolean>> describeConstable() {
         return Optional.of(value ? ConstantDescs.TRUE : ConstantDescs.FALSE);

@@ -18,6 +18,7 @@ package libcore.io;
 
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
 
@@ -35,8 +36,6 @@ import libcore.util.Nullable;
 
 /**
  * Convenience class for reading and writing streams of bytes.
- *
- * @hide
  */
 @SystemApi(client = MODULE_LIBRARIES)
 public final class Streams {
@@ -52,8 +51,6 @@ public final class Streams {
      * @param in {@link InputStream} to read byte from
      * @return singlge byte read from {@code in}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -71,8 +68,6 @@ public final class Streams {
      * @param out {@link OutputStream} to write byte to
      * @param b byte to write to stream {@code out}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -89,8 +84,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @param dst byte buffer to write data to
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -103,9 +96,8 @@ public final class Streams {
      * EOFException if insufficient bytes are available.
      *
      * Used to implement {@link java.io.DataInputStream#readFully(byte[], int, int)}.
-     *
-     * @hide
      */
+    @Hide
     public static void readFully(InputStream in, byte[] dst, int offset, int byteCount) throws IOException {
         if (byteCount == 0) {
             return;
@@ -134,8 +126,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @return remaining bytes in {@code in} stream.
      * @throws IOException thrown by {@link InputStream#read(byte[])}.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -154,8 +144,6 @@ public final class Streams {
      * @param in {@link InputStream} to read data from
      * @return remaining bytes in {@code in} stream.
      * @throws IOException thrown by {@link InputStream#read(byte[])}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull byte[] readFullyNoClose(@NonNull InputStream in) throws IOException {
@@ -174,8 +162,6 @@ public final class Streams {
      * @param reader {@link Reader} instance.
      * @return remainder of {@code reader} as {@link String}.
      * @throws IOException thrown by {@link Reader#read(java.nio.CharBuffer)}.
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static @NonNull String readFully(@NonNull Reader reader) throws IOException {
@@ -192,9 +178,7 @@ public final class Streams {
         }
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @UnsupportedAppUsage
     public static void skipAll(InputStream in) throws IOException {
         do {
@@ -218,8 +202,6 @@ public final class Streams {
      * @param byteCount number of bytes to skip from {@code in}
      * @return number of bytes skipped from {@code in}
      * @throws IOException in case of I/O error
-     *
-     * @hide
      */
     @SystemApi(client = MODULE_LIBRARIES)
     public static long skipByReading(@NonNull InputStream in, long byteCount) throws IOException {
@@ -256,8 +238,6 @@ public final class Streams {
      * @param out {@link InputStream} to write copied data to
      * @return the total number of bytes transferred.
      * @throws IOException reading from {@link InputStream} or writing to {@link OutputStream}.
-     *
-     * @hide
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
@@ -278,9 +258,8 @@ public final class Streams {
      *
      * @throws java.io.EOFException if the stream is exhausted before the next newline
      *     character.
-     *
-     * @hide
      */
+    @Hide
     @UnsupportedAppUsage
     public static String readAsciiLine(InputStream in) throws IOException {
         // TODO: support UTF-8 here instead
