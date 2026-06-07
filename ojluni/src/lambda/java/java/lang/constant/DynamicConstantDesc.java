@@ -24,12 +24,12 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
-/**
- * @hide
- */
+@Hide
 public abstract class DynamicConstantDesc<T>
         implements ConstantDesc {
 

@@ -134,7 +134,7 @@ java_library {
         "//build/soong/java/core-libraries",
     ],
     srcs: [
-        ":openjdk_lambda_stub_files",
+        ":openjdk_lambda_stub_files_plus_hide_annotation",
     ],
     libs: [
         "art.module.intra.core.api.stubs",

@@ -1177,7 +1177,7 @@ java_system_modules {
 // and could cause the build error described in b/448068365.
 java_library {
     name: "libcore-bootstrap-lambda-lib-for-flags-lib",
-    srcs: [":openjdk_lambda_stub_files"],
+    srcs: [":openjdk_lambda_stub_files_plus_hide_annotation"],
     jarjar_rules: ":core_lambda_jarjar_rules_files",
     sdk_version: "none",
     patch_module: "java.base",

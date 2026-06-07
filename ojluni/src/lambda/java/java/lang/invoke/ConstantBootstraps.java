@@ -24,9 +24,9 @@
  */
 package java.lang.invoke;
 
-/**
- * @hide
- */
+import android.annotation.Hide;
+
+@Hide
 public final class ConstantBootstraps {
     private ConstantBootstraps() {throw new AssertionError();}
 
