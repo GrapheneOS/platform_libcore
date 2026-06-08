@@ -1250,6 +1250,23 @@ public class ProviderTest extends TestCaseWithRules {
         }
     }
 
+    public void testProviderService_getAttribute_caseInsensitive() {
+        Provider p = new MockProvider("MockProvider");
+        Map<String, String> attributes = new HashMap<>();
+        attributes.put("TestAttribute", "TestValue");
+        Provider.Service s = new Provider.Service(p, "Signature", "FOO", "Class", null, attributes);
+
+        // Verifies that attribute retrieval is case-insensitive,
+        // which implicitly tests the UString wrapper behavior where the string is lowercased and interned.
+        assertEquals("TestValue", s.getAttribute("TestAttribute"));
+        assertEquals("TestValue", s.getAttribute("testattribute"));
+        assertEquals("TestValue", s.getAttribute("TESTATTRIBUTE"));
+        assertEquals("TestValue", s.getAttribute("tEsTaTtRiBuTe"));
+
+        // Verifies behavior for non-existent attributes
+        assertNull(s.getAttribute("NonExistentAttribute"));
+    }
+
     @SuppressWarnings("serial")
     private static class MockProvider extends Provider {
         public MockProvider(String name) {
