@@ -1139,6 +1139,7 @@ droiddoc_exported_dir {
 
 java_library {
     name: "framework-api-annotations-lib",
+    host_supported: true,
     srcs: [":framework-api-annotations"],
     static_libs: ["aconfig-annotations-lib-sdk-none"],
     sdk_version: "none",
