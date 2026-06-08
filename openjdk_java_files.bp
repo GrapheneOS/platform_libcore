@@ -1484,6 +1484,26 @@ filegroup {
     ],
 }
 
+// Filegroup that includes `openjdk_lambda_stub_files` plus the
+// `android.annotation.Hide` source needed to compile them. Including the annotation
+// source causes it to be included in the resulting jar which can cause problems for
+// other code compiling against that jar. So, in order to prevent that, any
+// `java_library` that uses these must also use:
+// ```
+//     jarjar_rules: ":core_lambda_jarjar_rules_files"
+// ```
+// That has a zap rule to remove the android.annotation.Hide class file.
+filegroup {
+    name: "openjdk_lambda_stub_files_plus_hide_annotation",
+    visibility: [
+        "//libcore:__subpackages__",
+    ],
+    srcs: [
+        ":openjdk_lambda_stub_files",
+        ":hide-annotation-source",
+    ],
+}
+
 filegroup {
     name: "openjdk_string_concat",
     visibility: [

@@ -24,11 +24,11 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandles;
 
-/**
- * @hide
- */
+@Hide
 final class ReferenceClassDescImpl implements ClassDesc {
 
     ReferenceClassDescImpl(String descriptor) { }

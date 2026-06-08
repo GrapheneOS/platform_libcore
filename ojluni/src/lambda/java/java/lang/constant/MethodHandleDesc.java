@@ -24,9 +24,9 @@
  */
 package java.lang.constant;
 
-/**
- * @hide
- */
+import android.annotation.Hide;
+
+@Hide
 public interface MethodHandleDesc
         extends ConstantDesc {
 

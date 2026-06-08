@@ -24,11 +24,11 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import static java.lang.constant.DirectMethodHandleDesc.*;
 
-/**
- * @hide
- */
+@Hide
 public final class ConstantDescs {
     // No instances
     private ConstantDescs() { }

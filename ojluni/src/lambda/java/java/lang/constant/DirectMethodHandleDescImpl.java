@@ -24,12 +24,12 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 
-/**
- * @hide
- */
+@Hide
 final class DirectMethodHandleDescImpl implements DirectMethodHandleDesc {
 
     private final Kind kind;

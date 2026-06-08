@@ -24,11 +24,11 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.util.Optional;
 
-/**
- * @hide
- */
+@Hide
 public interface Constable {
     Optional<? extends ConstantDesc> describeConstable();
 }
