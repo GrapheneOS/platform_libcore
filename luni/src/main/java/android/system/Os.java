@@ -455,9 +455,8 @@ public final class Os {
     public static StructStat lstat(String path) throws ErrnoException { return Libcore.os.lstat(path); }
 
     /**
-     * See <a href="http://man7.org/linux/man-pages/man2/madvise.2.html">mlock(2)</a>.
+     * See <a href="http://man7.org/linux/man-pages/man2/madvise.2.html">madvise(2)</a>.
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static void madvise(long address, long byteCount, int advice) throws ErrnoException { Libcore.os.madvise(address, byteCount, advice); }
 
     /**
