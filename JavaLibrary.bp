@@ -1455,6 +1455,9 @@ java_library {
     srcs: [
         ":api_surface_annotation_files",
     ],
+    libs: [
+        "framework-api-annotations-lib",
+    ],
 
     installable: false,
     sdk_version: "none",
@@ -1478,6 +1481,9 @@ java_library {
     host_supported: true,
     srcs: [
         ":api_surface_annotation_files",
+    ],
+    libs: [
+        "framework-annotations-lib",
     ],
     sdk_version: "core_current",
     // Make sure that this will be added to the sdk snapshot for S.
