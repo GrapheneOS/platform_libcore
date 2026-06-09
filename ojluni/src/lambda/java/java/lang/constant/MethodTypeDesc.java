@@ -24,12 +24,12 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.TypeDescriptor;
 import java.util.List;
 
-/**
- * @hide
- */
+@Hide
 public interface MethodTypeDesc
         extends ConstantDesc,
                 TypeDescriptor.OfMethod<ClassDesc, MethodTypeDesc> {

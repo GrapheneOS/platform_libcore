@@ -24,6 +24,8 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandleInfo;
 import java.util.OptionalInt;
@@ -39,9 +41,7 @@ import static java.lang.invoke.MethodHandleInfo.REF_newInvokeSpecial;
 import static java.lang.invoke.MethodHandleInfo.REF_putField;
 import static java.lang.invoke.MethodHandleInfo.REF_putStatic;
 
-/**
- * @hide
- */
+@Hide
 public interface DirectMethodHandleDesc
         extends MethodHandleDesc {
     enum Kind {

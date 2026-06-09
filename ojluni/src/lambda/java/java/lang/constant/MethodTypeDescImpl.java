@@ -24,15 +24,15 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.List;
 
 import static java.util.Objects.requireNonNull;
 
-/**
- * @hide
- */
+@Hide
 final class MethodTypeDescImpl implements MethodTypeDesc {
 
     MethodTypeDescImpl(ClassDesc returnType, ClassDesc[] argTypes) { }

@@ -2,3 +2,7 @@
 # use this jarjar rule to rename the EnumSec.
 # See "openjdk_lambda_stub_files" for details.
 rule java.lang.EnumDesc java.lang.Enum$EnumDesc
+
+# Make sure that android.annotation.Hide class needed to compile
+# the lambda files does not end up in the jar.
+zap android.annotation.Hide

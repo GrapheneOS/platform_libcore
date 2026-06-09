@@ -24,12 +24,12 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.CallSite;
 import java.lang.invoke.MethodHandles;
 
-/**
- * @hide
- */
+@Hide
 public class DynamicCallSiteDesc {
 
     private DynamicCallSiteDesc(DirectMethodHandleDesc bootstrapMethod,

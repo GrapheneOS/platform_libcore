@@ -27,13 +27,15 @@
 
 package java.lang;
 
+import android.annotation.Hide;
+
 /**
  * EnumDesc is a hidden inner class of non-hidden Enum class.
  * To avoid duplicate definition error of Enum class when building
  * "core-current-stubs-for-system-modules", the EnumDesc.class will be later jarjar-ed
  * with core-lambda-jarjar-rules.txt into an inner class, i.e. java.lang.Enum$EnumDesc.
- * @hide
  */
+@Hide
 @SuppressWarnings({"unchecked", "deprecation", "all"})
 public final class EnumDesc<E extends java.lang.Enum<E>> {
 

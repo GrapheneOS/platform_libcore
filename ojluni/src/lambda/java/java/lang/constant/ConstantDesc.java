@@ -24,11 +24,11 @@
  */
 package java.lang.constant;
 
+import android.annotation.Hide;
+
 import java.lang.invoke.MethodHandles;
 
-/**
- * @hide
- */
+@Hide
 public interface ConstantDesc {
 
     Object resolveConstantDesc(MethodHandles.Lookup lookup) throws ReflectiveOperationException;
