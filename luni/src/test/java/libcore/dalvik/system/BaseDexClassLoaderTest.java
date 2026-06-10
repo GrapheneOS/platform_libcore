@@ -803,4 +803,80 @@ public final class BaseDexClassLoaderTest {
                 SecurityException.class,
                 () -> new PathClassLoader(jar3.getPath(), ClassLoader.getSystemClassLoader()));
     }
+
+    @Test
+    public void testDirectoryAndFakeFilesWithDexSuffix() throws Exception {
+        // Directory with .dex suffix should be preserved and treated as a resource element
+        File tempDir = new File(System.getProperty("java.io.tmpdir"),
+                "test_dir.dex");
+        assertTrue(tempDir.mkdir());
+        try {
+            BaseDexClassLoader loader = new PathClassLoader(tempDir.getPath(),
+                    ClassLoader.getSystemClassLoader());
+            Object[] elements = getDexElements(loader);
+            assertEquals(1, elements.length);
+            assertEquals(tempDir, getElementPath(elements[0]));
+            assertSame(null, getElementDexFile(elements[0]));
+        } finally {
+            assertTrue(tempDir.delete());
+        }
+
+        // Non-existent path with .dex suffix should be skipped
+        File nonExistent = new File(System.getProperty("java.io.tmpdir"),
+                "does_not_exist.dex");
+        BaseDexClassLoader loader2 = new PathClassLoader(nonExistent.getPath(),
+                ClassLoader.getSystemClassLoader());
+        Object[] elements2 = getDexElements(loader2);
+        assertEquals(0, elements2.length);
+
+        // Fake empty file with .dex suffix should fail to load and be skipped
+        File fakeDex = File.createTempFile("fake", ".dex");
+        try {
+            BaseDexClassLoader loader3 = new PathClassLoader(fakeDex.getPath(),
+                    ClassLoader.getSystemClassLoader());
+            Object[] elements3 = getDexElements(loader3);
+            assertEquals(0, elements3.length);
+        } finally {
+            assertTrue(fakeDex.delete());
+        }
+
+        // Fake empty file with .zip suffix should fail to load dex,
+        // but fall back to a resource element
+        File fakeZip = File.createTempFile("fake", ".zip");
+        try {
+            BaseDexClassLoader loader4 = new PathClassLoader(fakeZip.getPath(),
+                    ClassLoader.getSystemClassLoader());
+            Object[] elements4 = getDexElements(loader4);
+            assertEquals(1, elements4.length);
+            assertEquals(fakeZip, getElementPath(elements4[0]));
+            assertSame(null, getElementDexFile(elements4[0]));
+        } finally {
+            assertTrue(fakeZip.delete());
+        }
+    }
+
+    private static Object[] getDexElements(BaseDexClassLoader loader) throws Exception {
+        java.lang.reflect.Field pathListField =
+                BaseDexClassLoader.class.getDeclaredField("pathList");
+        pathListField.setAccessible(true);
+        Object pathList = pathListField.get(loader);
+
+        java.lang.reflect.Field dexElementsField =
+                pathList.getClass().getDeclaredField("dexElements");
+        dexElementsField.setAccessible(true);
+        return (Object[]) dexElementsField.get(pathList);
+    }
+
+    private static File getElementPath(Object element) throws Exception {
+        java.lang.reflect.Field pathField = element.getClass().getDeclaredField("path");
+        pathField.setAccessible(true);
+        return (File) pathField.get(element);
+    }
+
+    private static Object getElementDexFile(Object element) throws Exception {
+        java.lang.reflect.Field dexFileField = element.getClass().getDeclaredField("dexFile");
+        dexFileField.setAccessible(true);
+        return dexFileField.get(element);
+    }
 }
+
