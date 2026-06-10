@@ -23,6 +23,8 @@ import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -36,9 +38,8 @@ import java.lang.annotation.Target;
  * metalava's {@code --show-single-annotation} option and so must be applied at the class level and
  * applied again each member that is to be made part of the API. Members that are not part of the
  * API do not have to be explicitly hidden.
- *
- * @hide
  */
+@Hide
 @IntraCoreApi
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE})
 @Retention(RetentionPolicy.SOURCE)
