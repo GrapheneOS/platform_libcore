@@ -21,7 +21,6 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.invoke.WrongMethodTypeException;
-import java.util.ArrayList;
 import java.util.Arrays;
 
 import junit.framework.TestCase;
@@ -1665,6 +1664,33 @@ public class MethodHandleCombinersTest extends TestCase {
             fail();
         } catch (ClassCastException expected) {
         }
+    }
+
+    private static class A {
+        private int a;
+    }
+    private static class B {
+        private int b;
+    }
+
+    private static void update(A a) {
+        a.a = 42;
+    }
+
+    public static void testInsertArguments_modifyValues() throws Throwable {
+        MethodHandle target = MethodHandles.lookup().findStatic(
+                MethodHandleCombinersTest.class, "update",
+                MethodType.methodType(void.class, A.class));
+
+        A a = new A();
+        B b = new B();
+        Object[] values = { a };
+        MethodHandle adapter = MethodHandles.insertArguments(target, 0, values);
+        values[0] = b;
+        adapter.invokeExact();
+
+        assertEquals(42L, a.a);
+        assertEquals(0, b.b);
     }
 
     public static String foldFilter(char a, char b) {
