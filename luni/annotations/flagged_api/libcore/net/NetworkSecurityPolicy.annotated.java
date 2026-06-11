@@ -25,7 +25,6 @@ public NetworkSecurityPolicy() { throw new RuntimeException("Stub!"); }
 @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_REASON_CT_ENABLED_API)
 public int getCertificateTransparencyVerificationReason(String hostname) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_ECH_API)
 public int getDomainEncryptionMode(String hostname) { throw new RuntimeException("Stub!"); }
 
 public static libcore.net.NetworkSecurityPolicy getInstance() { throw new RuntimeException("Stub!"); }
@@ -50,18 +49,14 @@ public static final int CERTIFICATE_TRANSPARENCY_REASON_SDK_TARGET_DEFAULT_ENABL
 @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_REASON_CT_ENABLED_API)
 public static final int CERTIFICATE_TRANSPARENCY_REASON_UNKNOWN = 0;
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_ECH_API)
 public static final int DOMAIN_ENCRYPTION_MODE_DISABLED = 1;
 
 @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENCRYPTED_CLIENT_HELLO_MODES)
 public static final int DOMAIN_ENCRYPTION_MODE_REQUIRED = 4;
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_ECH_API)
 public static final int DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC = 2;
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_ECH_API)
 public static final int DOMAIN_ENCRYPTION_MODE_ENABLED = 3;
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_NETWORK_SECURITY_POLICY_ECH_API)
 public static final int DOMAIN_ENCRYPTION_MODE_UNKNOWN = 0;
 }
