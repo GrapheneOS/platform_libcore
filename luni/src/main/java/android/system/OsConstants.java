@@ -462,53 +462,29 @@ public final class OsConstants {
     public static final int IP_TOS;
     public static final int IP_TTL;
 
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_NORMAL;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_RANDOM;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_SEQUENTIAL;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_WILLNEED;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_DONTNEED;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_REMOVE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_DONTFORK;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_DOFORK;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_HWPOISON;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_MERGEABLE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_UNMERGEABLE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_SOFT_OFFLINE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_HUGEPAGE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_NOHUGEPAGE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_COLLAPSE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_DONTDUMP;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_DODUMP;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_FREE;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_WIPEONFORK;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_KEEPONFORK;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_COLD;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_PAGEOUT;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_POPULATE_READ;
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_MADVISE_API)
     public static final int MADV_POPULATE_WRITE;
     /**
      * Version constant to be used in {@link StructCapUserHeader} with

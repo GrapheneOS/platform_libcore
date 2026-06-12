@@ -255,6 +255,7 @@ public class ConcurrentCloseTest {
     // It holds on to the Socket connecting to the client so it won't be GCed.
     // Call "close" to close both the server socket and its client connection.
     static class SilentServer {
+        private final Object lock = new Object();
         private final ServerSocket ss;
         private Socket client;
 
@@ -270,7 +271,9 @@ public class ConcurrentCloseTest {
             new Thread(new Runnable() {
                 public void run() {
                     try {
-                        client = ss.accept();
+                        synchronized (lock) {
+                            client = ss.accept();
+                        }
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
@@ -283,8 +286,12 @@ public class ConcurrentCloseTest {
         }
 
         public void close() throws IOException {
-            client.close();
-            ss.close();
+            synchronized (lock) {
+                if (client != null) {
+                    client.close();
+                }
+                ss.close();
+            }
         }
     }
 

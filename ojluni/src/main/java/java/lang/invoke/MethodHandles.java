@@ -3336,7 +3336,8 @@ assert((int)twice.invokeExact(21) == 42);
      */
     public static
     MethodHandle insertArguments(MethodHandle target, int pos, Object... values) {
-        int insCount = values.length;
+        Object[] copiedValues = Arrays.copyOf(values, values.length);
+        int insCount = copiedValues.length;
         Class<?>[] ptypes = insertArgumentsChecks(target, insCount, pos);
         if (insCount == 0)  {
             return target;
@@ -3347,14 +3348,14 @@ assert((int)twice.invokeExact(21) == 42);
         for (int i = 0; i < insCount; i++) {
             final Class<?> ptype = ptypes[pos + i];
             if (!ptype.isPrimitive()) {
-                ptypes[pos + i].cast(values[i]);
+                ptypes[pos + i].cast(copiedValues[i]);
             } else {
                 // Will throw a ClassCastException if something terrible happens.
-                values[i] = Wrapper.forPrimitiveType(ptype).convert(values[i], ptype);
+                copiedValues[i] = Wrapper.forPrimitiveType(ptype).convert(copiedValues[i], ptype);
             }
         }
 
-        return new Transformers.InsertArguments(target, pos, values);
+        return new Transformers.InsertArguments(target, pos, copiedValues);
     }
 
     // Android-changed: insertArgumentPrimitive is unused.
