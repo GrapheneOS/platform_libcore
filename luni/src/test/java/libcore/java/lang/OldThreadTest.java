@@ -25,6 +25,8 @@ import libcore.java.lang.ref.FinalizationTester;
 
 public class OldThreadTest extends junit.framework.TestCase {
 
+    private static final long JOIN_TIMEOUT_MS = 10000;
+
     static class SimpleThread implements Runnable {
         int delay;
 
@@ -276,16 +278,24 @@ public class OldThreadTest extends junit.framework.TestCase {
         }
         Counter countersYeld = new Counter(true);
         try {
-            Thread.sleep(1100);
-        } catch(InterruptedException ie) {}
+            for (int i = 0; i < 10; i++) {
+                countersNotYeld[i].join(JOIN_TIMEOUT_MS);
+                assertFalse("Thread did not finish in 10s", countersNotYeld[i].isAlive());
+            }
+            countersYeld.join(JOIN_TIMEOUT_MS);
+            assertFalse("Thread did not finish in 10s", countersYeld.isAlive());
+        } catch (InterruptedException ie) {
+            fail("Interrupted waiting for threads to join");
+        }
 
         for(Counter c:countersNotYeld) {
-            assertTrue(countersYeld.counter == c.counter);
+            assertEquals(1000, c.counter);
         }
+        assertEquals(1000, countersYeld.counter);
     }
 
     class Counter extends Thread {
-        public int counter = 0;
+        public volatile int counter = 0;
         boolean isDoYield = false;
 
         public Counter(boolean isDoYield) {
@@ -296,7 +306,7 @@ public class OldThreadTest extends junit.framework.TestCase {
         public void run() {
             for(int i = 0; i < 1000; i++) {
                 if(isDoYield)
-                    this.yield();
+                    Thread.yield();
                 counter ++;
             }
         }
