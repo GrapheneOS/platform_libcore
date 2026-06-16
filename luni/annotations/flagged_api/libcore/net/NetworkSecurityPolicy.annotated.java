@@ -54,6 +54,8 @@ public static final int DOMAIN_ENCRYPTION_MODE_DISABLED = 1;
 @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENCRYPTED_CLIENT_HELLO_MODES)
 public static final int DOMAIN_ENCRYPTION_MODE_REQUIRED = 4;
 
+@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENCRYPTED_CLIENT_HELLO_MODES)
+@Deprecated
 public static final int DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC = 2;
 
 public static final int DOMAIN_ENCRYPTION_MODE_ENABLED = 3;

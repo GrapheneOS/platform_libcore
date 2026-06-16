@@ -212,8 +212,7 @@ public abstract class NetworkSecurityPolicy {
     public static final int DOMAIN_ENCRYPTION_MODE_DISABLED = 1;
 
     /**
-     * Domain encryption is in opportunistic mode for the app. ECH will only be enabled when there
-     * is server support, and GREASE will not be used.
+     * @deprecated Use {@link #DOMAIN_ENCRYPTION_MODE_ENABLED} instead.
      */
     @libcore.api.IntraCoreApi
     public static final int DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC = 2;
