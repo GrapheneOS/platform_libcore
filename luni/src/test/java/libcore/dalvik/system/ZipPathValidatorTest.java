@@ -28,6 +28,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 
 import dalvik.system.ZipPathValidator;
@@ -83,13 +84,12 @@ public class ZipPathValidatorTest extends TestCase {
                 zipOutputStream.close();
                 tempFileStream.close();
 
+                reset(mockZipCallback);
                 ZipFile zipFile = new ZipFile(tempFile);
                 Enumeration<? extends ZipEntry> enumer = zipFile.entries();
-                int counter = 0;
                 while (enumer.hasMoreElements()) {
                     enumer.nextElement();
-                    verify(mockZipCallback).onZipEntryAccess(entryNames[counter]);
-                    counter++;
+                    verify(mockZipCallback).onZipEntryAccess(entryName);
                 }
             } finally {
                 tempFile.delete();
