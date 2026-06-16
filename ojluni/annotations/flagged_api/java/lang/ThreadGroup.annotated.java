@@ -41,11 +41,9 @@ public int activeGroupCount() { throw new RuntimeException("Stub!"); }
 @Deprecated
 public boolean allowThreadSuspension(boolean b) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @Deprecated
 public final void checkAccess() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @Deprecated
 public final void destroy() { throw new RuntimeException("Stub!"); }
 
@@ -65,11 +63,9 @@ public final java.lang.ThreadGroup getParent() { throw new RuntimeException("Stu
 
 public final void interrupt() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @Deprecated
 public final boolean isDaemon() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @Deprecated
 public synchronized boolean isDestroyed() { throw new RuntimeException("Stub!"); }
 
@@ -80,7 +76,6 @@ public final boolean parentOf(java.lang.ThreadGroup g) { throw new RuntimeExcept
 @Deprecated
 public final void resume() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @Deprecated
 public final void setDaemon(boolean daemon) { throw new RuntimeException("Stub!"); }
 

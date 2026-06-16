@@ -37,7 +37,6 @@ public default java.util.stream.DoubleStream doubles(long streamSize) { throw ne
 
 public default java.util.stream.DoubleStream doubles(long streamSize, double randomNumberOrigin, double randomNumberBound) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public default java.util.stream.DoubleStream equiDoubles(double left, double right, boolean isLeftIncluded, boolean isRightIncluded) { throw new RuntimeException("Stub!"); }
 
 public static java.util.random.RandomGenerator getDefault() { throw new RuntimeException("Stub!"); }

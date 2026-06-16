@@ -330,7 +330,6 @@ public static final java.lang.Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTE
 static { CJK_UNIFIED_IDEOGRAPHS_EXTENSION_G = null; }
 public static final java.lang.Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H;
 static { CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I;
 static { CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I = null; }
 public static final java.lang.Character.UnicodeBlock COMBINING_DIACRITICAL_MARKS;
@@ -397,7 +396,6 @@ public static final java.lang.Character.UnicodeBlock EARLY_DYNASTIC_CUNEIFORM;
 static { EARLY_DYNASTIC_CUNEIFORM = null; }
 public static final java.lang.Character.UnicodeBlock EGYPTIAN_HIEROGLYPHS;
 static { EGYPTIAN_HIEROGLYPHS = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock EGYPTIAN_HIEROGLYPHS_EXTENDED_A;
 static { EGYPTIAN_HIEROGLYPHS_EXTENDED_A = null; }
 public static final java.lang.Character.UnicodeBlock EGYPTIAN_HIEROGLYPH_FORMAT_CONTROLS;
@@ -426,7 +424,6 @@ public static final java.lang.Character.UnicodeBlock ETHIOPIC_EXTENDED_B;
 static { ETHIOPIC_EXTENDED_B = null; }
 public static final java.lang.Character.UnicodeBlock ETHIOPIC_SUPPLEMENT;
 static { ETHIOPIC_SUPPLEMENT = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock GARAY;
 static { GARAY = null; }
 public static final java.lang.Character.UnicodeBlock GENERAL_PUNCTUATION;
@@ -459,7 +456,6 @@ public static final java.lang.Character.UnicodeBlock GUNJALA_GONDI;
 static { GUNJALA_GONDI = null; }
 public static final java.lang.Character.UnicodeBlock GURMUKHI;
 static { GURMUKHI = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock GURUNG_KHEMA;
 static { GURUNG_KHEMA = null; }
 public static final java.lang.Character.UnicodeBlock HALFWIDTH_AND_FULLWIDTH_FORMS;
@@ -540,7 +536,6 @@ public static final java.lang.Character.UnicodeBlock KHOJKI;
 static { KHOJKI = null; }
 public static final java.lang.Character.UnicodeBlock KHUDAWADI;
 static { KHUDAWADI = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock KIRAT_RAI;
 static { KIRAT_RAI = null; }
 public static final java.lang.Character.UnicodeBlock LAO;
@@ -653,7 +648,6 @@ public static final java.lang.Character.UnicodeBlock MYANMAR_EXTENDED_A;
 static { MYANMAR_EXTENDED_A = null; }
 public static final java.lang.Character.UnicodeBlock MYANMAR_EXTENDED_B;
 static { MYANMAR_EXTENDED_B = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock MYANMAR_EXTENDED_C;
 static { MYANMAR_EXTENDED_C = null; }
 public static final java.lang.Character.UnicodeBlock NABATAEAN;
@@ -696,7 +690,6 @@ public static final java.lang.Character.UnicodeBlock OLD_UYGHUR;
 static { OLD_UYGHUR = null; }
 public static final java.lang.Character.UnicodeBlock OL_CHIKI;
 static { OL_CHIKI = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock OL_ONAL;
 static { OL_ONAL = null; }
 public static final java.lang.Character.UnicodeBlock OPTICAL_CHARACTER_RECOGNITION;
@@ -773,7 +766,6 @@ public static final java.lang.Character.UnicodeBlock SUNDANESE;
 static { SUNDANESE = null; }
 public static final java.lang.Character.UnicodeBlock SUNDANESE_SUPPLEMENT;
 static { SUNDANESE_SUPPLEMENT = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock SUNUWAR;
 static { SUNUWAR = null; }
 public static final java.lang.Character.UnicodeBlock SUPERSCRIPTS_AND_SUBSCRIPTS;
@@ -804,7 +796,6 @@ public static final java.lang.Character.UnicodeBlock SYMBOLS_AND_PICTOGRAPHS_EXT
 static { SYMBOLS_AND_PICTOGRAPHS_EXTENDED_A = null; }
 public static final java.lang.Character.UnicodeBlock SYMBOLS_FOR_LEGACY_COMPUTING;
 static { SYMBOLS_FOR_LEGACY_COMPUTING = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock SYMBOLS_FOR_LEGACY_COMPUTING_SUPPLEMENT;
 static { SYMBOLS_FOR_LEGACY_COMPUTING_SUPPLEMENT = null; }
 public static final java.lang.Character.UnicodeBlock SYRIAC;
@@ -851,14 +842,12 @@ public static final java.lang.Character.UnicodeBlock TIFINAGH;
 static { TIFINAGH = null; }
 public static final java.lang.Character.UnicodeBlock TIRHUTA;
 static { TIRHUTA = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock TODHRI;
 static { TODHRI = null; }
 public static final java.lang.Character.UnicodeBlock TOTO;
 static { TOTO = null; }
 public static final java.lang.Character.UnicodeBlock TRANSPORT_AND_MAP_SYMBOLS;
 static { TRANSPORT_AND_MAP_SYMBOLS = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.lang.Character.UnicodeBlock TULU_TIGALARI;
 static { TULU_TIGALARI = null; }
 public static final java.lang.Character.UnicodeBlock UGARITIC;
@@ -939,7 +928,6 @@ EGYPTIAN_HIEROGLYPHS,
 ELBASAN,
 ELYMAIC,
 ETHIOPIC,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 GARAY,
 GEORGIAN,
 GLAGOLITIC,
@@ -949,7 +937,6 @@ GREEK,
 GUJARATI,
 GUNJALA_GONDI,
 GURMUKHI,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 GURUNG_KHEMA,
 HAN,
 HANGUL,
@@ -973,7 +960,6 @@ KHITAN_SMALL_SCRIPT,
 KHMER,
 KHOJKI,
 KHUDAWADI,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 KIRAT_RAI,
 LAO,
 LATIN,
@@ -1021,7 +1007,6 @@ OLD_SOUTH_ARABIAN,
 OLD_TURKIC,
 OLD_UYGHUR,
 OL_CHIKI,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 OL_ONAL,
 ORIYA,
 OSAGE,
@@ -1045,7 +1030,6 @@ SOGDIAN,
 SORA_SOMPENG,
 SOYOMBO,
 SUNDANESE,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 SUNUWAR,
 SYLOTI_NAGRI,
 SYRIAC,
@@ -1064,10 +1048,8 @@ THAI,
 TIBETAN,
 TIFINAGH,
 TIRHUTA,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 TODHRI,
 TOTO,
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 TULU_TIGALARI,
 UGARITIC,
 UNKNOWN,

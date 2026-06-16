@@ -739,7 +739,6 @@ public final class VMRuntime {
      * @param t the thread being queried
      * @return Linux niceness value for t
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
     public int getThreadNiceness(@NonNull Thread t) {
       return t.getPosixNicenessInternal();
@@ -754,7 +753,6 @@ public final class VMRuntime {
      * @return true on success. Attempts to set niceness on unstarted threads succeed
      *         even if the deferred system call later fails.         .
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     @SystemApi(client = MODULE_LIBRARIES)
     public boolean setThreadNiceness(@NonNull Thread t, int newNiceness) {
       if (newNiceness < -20 || newNiceness > 19) {

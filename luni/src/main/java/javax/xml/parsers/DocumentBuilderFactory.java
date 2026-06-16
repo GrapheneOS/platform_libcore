@@ -56,7 +56,6 @@ public abstract class DocumentBuilderFactory {
      *
      * @since 13
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     public static DocumentBuilderFactory newDefaultNSInstance() {
         return makeNSAware(new DocumentBuilderFactoryImpl());
     }
@@ -75,7 +74,6 @@ public abstract class DocumentBuilderFactory {
      *
      * @since 13
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     public static DocumentBuilderFactory newNSInstance() {
         return makeNSAware(new DocumentBuilderFactoryImpl());
     }
@@ -105,7 +103,6 @@ public abstract class DocumentBuilderFactory {
      *
      * @since 13
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     public static DocumentBuilderFactory newNSInstance(String factoryClassName,
             ClassLoader classLoader) {
             return makeNSAware(newInstance(factoryClassName, classLoader));
@@ -120,7 +117,6 @@ public abstract class DocumentBuilderFactory {
      *
      * @since 9
      */
-    @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     public static DocumentBuilderFactory newDefaultInstance() {
         return new DocumentBuilderFactoryImpl();
     }

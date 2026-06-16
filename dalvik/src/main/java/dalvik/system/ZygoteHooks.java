@@ -270,7 +270,6 @@ public final class ZygoteHooks {
      */
     @Hide
     @libcore.api.IntraCoreApi
-    @FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
     public static boolean isInZygote() {
       return inZygoteProcess;
     }

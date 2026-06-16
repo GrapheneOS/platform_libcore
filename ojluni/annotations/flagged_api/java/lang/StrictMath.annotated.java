@@ -187,10 +187,8 @@ public static float nextUp(float f) { throw new RuntimeException("Stub!"); }
 
 public static native double pow(double a, double b);
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static int powExact(int x, int n) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static long powExact(long x, int n) { throw new RuntimeException("Stub!"); }
 
 public static double random() { throw new RuntimeException("Stub!"); }
@@ -233,21 +231,16 @@ public static double ulp(double d) { throw new RuntimeException("Stub!"); }
 
 public static float ulp(float f) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static int unsignedMultiplyExact(int x, int y) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static long unsignedMultiplyExact(long x, int y) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static long unsignedMultiplyExact(long x, long y) { throw new RuntimeException("Stub!"); }
 
 public static long unsignedMultiplyHigh(long x, long y) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static int unsignedPowExact(int x, int n) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static long unsignedPowExact(long x, int n) { throw new RuntimeException("Stub!"); }
 
 public static final double E = 2.718281828459045;
