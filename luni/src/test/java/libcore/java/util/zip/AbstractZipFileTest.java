@@ -32,6 +32,8 @@ import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import libcore.junit.junit3.TestCaseWithRules;
 import libcore.junit.util.ResourceLeakageDetector;
 import org.junit.Rule;
@@ -590,4 +592,50 @@ public abstract class AbstractZipFileTest extends TestCaseWithRules {
             // expected
         }
     }
+
+    public void testCenCacheUsed() throws Exception {
+        String name = "test_file_name";
+        String modifiedName = "test_file_namx";
+        File f = createTemporaryZipFile();
+
+        // Create a zip file with one entry.
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ZipOutputStream out = createZipOutputStream(baos)) {
+            out.putNextEntry(new ZipEntry(name));
+            out.closeEntry();
+        }
+        writeBytes(f, baos.toByteArray());
+
+        // Open the ZipFile.
+        try (ZipFile zipFile = new ZipFile(f)) {
+            // Verify entry exists.
+            assertNotNull(zipFile.getEntry(name));
+
+            // Modify the file on disk: replace "test_file_name" with "test_file_namx".
+            byte[] nameBytes = name.getBytes(StandardCharsets.UTF_8);
+            byte[] modifiedNameBytes = modifiedName.getBytes(StandardCharsets.UTF_8);
+
+            byte[] fileBytes = Files.readAllBytes(f.toPath());
+            replaceBytes(fileBytes, nameBytes, modifiedNameBytes);
+            // Delete and recreate the file to force a new inode (different fileKey in Key).
+            // This ensures the cache is not reused for the new ZipFile instance.
+            assertTrue(f.delete());
+            try (FileOutputStream fos = new FileOutputStream(f)) {
+                fos.write(fileBytes);
+            }
+
+            // Verify that we can still get the entry by the OLD name (from cache).
+            assertNotNull(zipFile.getEntry(name));
+
+            // Verify that we CANNOT get the entry by the NEW name (since it was not cached).
+            assertNull(zipFile.getEntry(modifiedName));
+
+            // Open a NEW ZipFile on the modified file and verify it sees the new name.
+            try (ZipFile newZipFile = new ZipFile(f)) {
+                assertNull(newZipFile.getEntry(name));
+                assertNotNull(newZipFile.getEntry(modifiedName));
+            }
+        }
+    }
+
 }
