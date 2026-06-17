@@ -254,7 +254,11 @@ public class ZipEntryTest extends junit.framework.TestCase {
 
   public void testCommentAndExtraInSameOrder() throws Exception {
     String comment = makeString(17, "z");
-    byte[] extra = makeString(11, "a").getBytes();
+    // Extra data must follow the Tag-Length-Value format.
+    // Tag: 0x1234 (2 bytes: 0x34, 0x12)
+    // Length: 7 (2 bytes: 0x07, 0x00)
+    // Value: 7 bytes of 'a'
+    byte[] extra = new byte[] { 0x34, 0x12, 0x07, 0x00, 'a', 'a', 'a', 'a', 'a', 'a', 'a' };
 
     File f = createTemporaryZipFile();
     ZipOutputStream out = createZipOutputStream(f);
