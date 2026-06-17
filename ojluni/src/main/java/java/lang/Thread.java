@@ -26,6 +26,8 @@
 
 package java.lang;
 
+import android.annotation.RemovedFromApi;
+
 import dalvik.annotation.optimization.CriticalNative;
 import dalvik.annotation.optimization.FastNative;
 import dalvik.annotation.compat.VersionCodes;
@@ -1667,8 +1669,8 @@ public class Thread implements Runnable {
      *        For more information, see
      *        <a href="{@docRoot}/../technotes/guides/concurrency/threadPrimitiveDeprecation.html">Why
      *        are Thread.stop, Thread.suspend and Thread.resume Deprecated?</a>.
-     * @removed
      */
+    @RemovedFromApi
     @Deprecated
     public final synchronized void stop(Throwable obj) {
         throw new UnsupportedOperationException();
@@ -1836,9 +1838,9 @@ public class Thread implements Runnable {
      *     "frozen" processes. For more information, see
      *     <a href="{@docRoot}/../technotes/guides/concurrency/threadPrimitiveDeprecation.html">
      *     Why are Thread.stop, Thread.suspend and Thread.resume Deprecated?</a>.
-     * @removed
      * @throws UnsupportedOperationException always
      */
+    @RemovedFromApi
     @Deprecated(since="16", forRemoval=true)
     public void destroy() {
         throw new UnsupportedOperationException();
@@ -1891,9 +1893,9 @@ public class Thread implements Runnable {
      *   For more information, see
      *   <a href="{@docRoot}/../technotes/guides/concurrency/threadPrimitiveDeprecation.html">Why
      *   are Thread.stop, Thread.suspend and Thread.resume Deprecated?</a>.
-     * @removed
      * @throws UnsupportedOperationException always
      */
+    @RemovedFromApi
     @Deprecated(since="1.2", forRemoval=true)
     public final void suspend() {
         // Android-changed: Unsupported on Android.
@@ -1912,9 +1914,9 @@ public class Thread implements Runnable {
      *     For more information, see
      *     <a href="{@docRoot}/../technotes/guides/concurrency/threadPrimitiveDeprecation.html">Why
      *     are Thread.stop, Thread.suspend and Thread.resume Deprecated?</a>.
-     * @removed
      * @throws UnsupportedOperationException always
      */
+    @RemovedFromApi
     @Deprecated(since="1.2", forRemoval=true)
     public final void resume() {
         // Android-changed: Unsupported on Android.
@@ -2157,8 +2159,8 @@ public class Thread implements Runnable {
      *             stack frames but the results were never well-defined and it
      *             depended on thread-suspension.
      *             This method is subject to removal in a future version of Java SE.
-     * @removed
      */
+    @RemovedFromApi
     @Deprecated(since="1.2", forRemoval=true)
     // Android-changed: Provide non-native implementation of countStackFrames().
     // public int countStackFrames() {
