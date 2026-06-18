@@ -29,6 +29,7 @@ package java.lang;
 
 import static android.system.OsConstants._SC_NPROCESSORS_CONF;
 
+import android.annotation.RemovedFromApi;
 import android.system.Os;
 
 import com.android.libcore.Flags;
@@ -1176,11 +1177,8 @@ public class Runtime {
      * @see        java.io.InputStream
      * @see        java.io.BufferedReader#BufferedReader(java.io.Reader)
      * @see        java.io.InputStreamReader#InputStreamReader(java.io.InputStream)
-     * @removed As of JDK&nbsp;1.1, the preferred way to translate a byte
-     * stream in the local encoding into a character stream in Unicode is via
-     * the <code>InputStreamReader</code> and <code>BufferedReader</code>
-     * classes.
      */
+    @RemovedFromApi // Use InputStreamReader or BufferedReader.
     @Deprecated
     public InputStream getLocalizedInputStream(InputStream in) {
         return in;
@@ -1197,11 +1195,6 @@ public class Runtime {
      * If the argument is already a localized stream, it may be returned
      * as the result.
      *
-     * @removed As of JDK&nbsp;1.1, the preferred way to translate a
-     * Unicode character stream into a byte stream in the local encoding is via
-     * the <code>OutputStreamWriter</code>, <code>BufferedWriter</code>, and
-     * <code>PrintWriter</code> classes.
-     *
      * @param      out OutputStream to localize
      * @return     a localized output stream
      * @see        java.io.OutputStream
@@ -1209,6 +1202,7 @@ public class Runtime {
      * @see        java.io.OutputStreamWriter#OutputStreamWriter(java.io.OutputStream)
      * @see        java.io.PrintWriter#PrintWriter(java.io.OutputStream)
      */
+    @RemovedFromApi // Use OutputStreamWriter, BufferedWriter or PrintWriter.
     @Deprecated
     public OutputStream getLocalizedOutputStream(OutputStream out) {
         return out;

@@ -1293,9 +1293,38 @@ public class ZipFile implements ZipConstants, Closeable {
         //
         private int[] entries;                  // array of hashed cen entry
 
+        // Android-added: nameEquals helper for inline duplicate check (b/514725100).
+        private boolean nameEquals(int pos1, int pos2) {
+            byte[] cen = this.cen;
+            ZipCoder zc1 = zipCoderForPos(pos1);
+            ZipCoder zc2 = zipCoderForPos(pos2);
+            if (zc1.equals(zc2)) {
+                int nlen1 = CENNAM(cen, pos1);
+                int nlen2 = CENNAM(cen, pos2);
+                if (nlen1 != nlen2) {
+                    return false;
+                }
+                int off1 = pos1 + CENHDR;
+                int off2 = pos2 + CENHDR;
+                for (int i = 0; i < nlen1; i++) {
+                    if (cen[off1 + i] != cen[off2 + i]) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            // Fallback
+            String name1 = zc1.toString(cen, pos1 + CENHDR, CENNAM(cen, pos1));
+            String name2 = zc2.toString(cen, pos2 + CENHDR, CENNAM(cen, pos2));
+            return name1.equals(name2);
+        }
+
         // Checks the entry at offset pos in the CEN, calculates the Entry values as per above,
         // then returns the length of the entry name.
-        private int checkAndAddEntry(int pos, int index)
+        // Android-changed: Use cached entries to prevent TOCTOU, and optimize duplicate check
+        // (b/514725100).
+        //private int checkAndAddEntry(int pos, int index)
+        private void checkAndAddEntry(int pos, int index, int hash, int nlen, ZipCoder zcp, String name)
             throws ZipException
         {
             byte[] cen = this.cen;
@@ -1311,7 +1340,6 @@ public class ZipFile implements ZipConstants, Closeable {
                 zerror("invalid CEN header (bad compression method: " + method + ")");
             }
             int entryPos = pos + CENHDR;
-            int nlen = CENNAM(cen, pos);
             if (entryPos + nlen > cen.length - ENDHDR) {
                 zerror("invalid CEN header (bad header size)");
             }
@@ -1327,19 +1355,37 @@ public class ZipFile implements ZipConstants, Closeable {
 
 
             try {
-                ZipCoder zcp = zipCoderForPos(pos);
-                int hash = zcp.checkedHash(cen, entryPos, nlen);
+                // Android-removed: hash is computed in caller to optimize duplicate check.
                 int hsh = (hash & 0x7fffffff) % tablelen;
                 int next = table[hsh];
+
+                // BEGIN Android-added: duplicate entries are not allowed (CVE-2013-4787).
+                // Duplicate check
+                int curr = next;
+                while (curr != ZIP_ENDCHAIN) {
+                    if (getEntryHash(curr) == hash) {
+                        int currPos = getEntryPos(curr);
+                        if (nameEquals(pos, currPos)) {
+                            String nameForErr = name != null ? name
+                                    : zcp.toString(cen, pos + CENHDR, nlen);
+                            throw new ZipException("Duplicate entry name: " + nameForErr);
+                        }
+                    }
+                    curr = getEntryNext(curr);
+                }
+                // END Android-added: duplicate entries are not allowed (CVE-2013-4787).
+
                 table[hsh] = index;
                 // Record the CEN offset and the name hash in our hash cell.
                 entries[index++] = hash;
                 entries[index++] = next;
                 entries[index  ] = pos;
+            } catch (ZipException e) {
+                // Android-added: preserve duplicate entry exception message.
+                throw e;
             } catch (Exception e) {
                 zerror("invalid CEN header (bad entry name)");
             }
-            return nlen;
         }
 
         /**
@@ -1847,7 +1893,7 @@ public class ZipFile implements ZipConstants, Closeable {
             int limit = cen.length - ENDHDR;
             manifestNum = 0;
             // Android-added: duplicate entries are not allowed. See CVE-2013-4787 and b/8219321
-            Set<String> entriesNames = new HashSet<>();
+            // Android-removed: Set<String> entriesNames = new HashSet<>(); // optimized with inline duplicate check
             while (entryPos <= limit) {
                 if (idx >= entriesLength) {
                     // This will only happen if the zip file has an incorrect
@@ -1857,34 +1903,47 @@ public class ZipFile implements ZipConstants, Closeable {
                     return;
                 }
 
-                // Checks the entry and adds values to entries[idx ... idx+2]
-                int nlen = checkAndAddEntry(pos, idx);
-
-                // BEGIN Android-added: duplicate entries are not allowed. See CVE-2013-4787
-                // and b/8219321.
-                // zipCoderForPos takes USE_UTF8 flag into account.
-                ZipCoder zcp = zipCoderForPos(entryPos);
-                String name = zcp.toString(cen, pos + CENHDR, nlen);
-                if (!entriesNames.add(name)) {
-                    zerror("Duplicate entry name: " + name);
+                // BEGIN Android-changed: Optimize duplicate check and mitigate double-decoding
+                // (b/514725100).
+                int nlen = CENNAM(cen, pos);
+                ZipCoder zcp = zipCoderForPos(pos);
+                int hash = 0;
+                String name = null;
+                boolean hasZipPathValidator =
+                        key.isZipFilePathValidatorEnabled && !ZipPathValidator.isClear();
+                if (hasZipPathValidator) {
+                    try {
+                        name = zcp.toString(cen, pos + CENHDR, nlen);
+                    } catch (IllegalArgumentException e) {
+                        zerror("invalid CEN header (bad entry name)");
+                    }
+                    ZipPathValidator.getInstance().onZipEntryAccess(name);
+                    hash = ZipCoder.hash(name);
+                } else {
+                    try {
+                        hash = zcp.checkedHash(cen, pos + CENHDR, nlen);
+                    } catch (Exception e) {
+                        zerror("invalid CEN header (bad entry name)");
+                    }
                 }
-                // END Android-added: duplicate entries are not allowed. See CVE-2013-4787
-                // and b/8219321
+
+                // Checks the entry and adds values to entries[idx ... idx+2]
+                checkAndAddEntry(pos, idx, hash, nlen, zcp, name);
+                // END Android-changed: Optimize duplicate check and mitigate double-decoding
+                // (b/514725100).
                 // BEGIN Android-added: don't allow NUL in entry names. We can handle it in Java fine,
                 // but it is of questionable utility as a valid pathname can't contain NUL.
                 for (int nameIdx = 0; nameIdx < nlen; ++nameIdx) {
                     byte b = cen[pos + CENHDR + nameIdx];
 
                     if (b == 0) {
+                        if (name == null) {
+                            name = zcp.toString(cen, pos + CENHDR, nlen);
+                        }
                         zerror("Filename contains NUL byte: " + name);
                     }
                 }
                 // END Android-added: don't allow NUL in entry names.
-                // BEGIN Android-changed: validation of zip entry names.
-                if (key.isZipFilePathValidatorEnabled && !ZipPathValidator.isClear()) {
-                    ZipPathValidator.getInstance().onZipEntryAccess(name);
-                }
-                // END Android-changed: validation of zip entry names.
                 idx += 3;
 
                 // Adds name to metanames.

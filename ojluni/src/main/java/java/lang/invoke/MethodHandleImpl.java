@@ -58,8 +58,8 @@ public class MethodHandleImpl extends MethodHandle implements Cloneable {
         // To make sure that we won't operate on uninitialized fields.
         // TODO (b/399619087): make initialization lazy.
         MethodHandleStatics.UNSAFE.ensureClassInitialized(field.getDeclaringClass());
-        this.targetClassOrMethodHandleInfo = getMemberInternal().getDeclaringClass();
         this.field = field;
+        this.targetClassOrMethodHandleInfo = field.getDeclaringClass();
         this.target = resolveTarget(handleKind, field);
     }
 
