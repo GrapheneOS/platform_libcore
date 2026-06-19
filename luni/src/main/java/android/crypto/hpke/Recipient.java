@@ -32,7 +32,6 @@ import java.util.Objects;
  * A class for receiving HPKE messages.
  */
 @SuppressWarnings("NewApi") // Public HPKE classes are always all present together.
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class Recipient {
     private final Hpke hpke;
     private final HpkeSpi spi;
@@ -90,7 +89,6 @@ public class Recipient {
     /**
      * A builder for HPKE Recipient objects.
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
     public static class Builder {
         private final Hpke hpke;
         private final byte[] encapsulated ;

@@ -52,7 +52,6 @@ import java.security.Security;
  * @see AeadParameterSpec
  */
 @SuppressWarnings("NewApi") // Public HPKE classes are always all present together.
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class Hpke {
     private static final String SERVICE_NAME = "ConscryptHpke";
     static final byte[] DEFAULT_PSK = new byte[0];

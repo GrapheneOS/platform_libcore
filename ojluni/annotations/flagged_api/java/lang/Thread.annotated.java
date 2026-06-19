@@ -98,7 +98,6 @@ public final boolean isVirtual() { throw new RuntimeException("Stub!"); }
 
 public final void join() throws java.lang.InterruptedException { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public final boolean join(java.time.Duration duration) throws java.lang.InterruptedException { throw new RuntimeException("Stub!"); }
 
 public final void join(long millis) throws java.lang.InterruptedException { throw new RuntimeException("Stub!"); }
@@ -127,7 +126,6 @@ public final void setPriority(int newPriority) { throw new RuntimeException("Stu
 
 public void setUncaughtExceptionHandler(java.lang.Thread.UncaughtExceptionHandler eh) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static void sleep(java.time.Duration duration) throws java.lang.InterruptedException { throw new RuntimeException("Stub!"); }
 
 public static void sleep(long millis) throws java.lang.InterruptedException { throw new RuntimeException("Stub!"); }

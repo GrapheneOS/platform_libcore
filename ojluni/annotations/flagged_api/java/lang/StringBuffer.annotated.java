@@ -73,9 +73,7 @@ public int lastIndexOf(java.lang.String str) { throw new RuntimeException("Stub!
 public synchronized int lastIndexOf(java.lang.String str, int fromIndex) { throw new RuntimeException("Stub!"); }
 public synchronized int length() { throw new RuntimeException("Stub!"); }
 public synchronized int offsetByCodePoints(int index, int codePointOffset) { throw new RuntimeException("Stub!"); }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public synchronized java.lang.StringBuffer repeat(int codePoint, int count) { throw new RuntimeException("Stub!"); }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public synchronized java.lang.StringBuffer repeat(java.lang.CharSequence cs, int count) { throw new RuntimeException("Stub!"); }
 public synchronized java.lang.StringBuffer replace(int start, int end, java.lang.String str) { throw new RuntimeException("Stub!"); }
 public synchronized java.lang.StringBuffer reverse() { throw new RuntimeException("Stub!"); }

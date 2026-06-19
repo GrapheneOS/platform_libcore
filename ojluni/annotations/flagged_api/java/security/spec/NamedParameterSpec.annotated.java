@@ -31,10 +31,8 @@ public static final java.security.spec.NamedParameterSpec ED25519;
 static { ED25519 = null; }
 public static final java.security.spec.NamedParameterSpec ED448;
 static { ED448 = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.security.spec.NamedParameterSpec ML_DSA_65;
 static { ML_DSA_65 = null; }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public static final java.security.spec.NamedParameterSpec ML_DSA_87;
 static { ML_DSA_87 = null; }
 public static final java.security.spec.NamedParameterSpec X25519;

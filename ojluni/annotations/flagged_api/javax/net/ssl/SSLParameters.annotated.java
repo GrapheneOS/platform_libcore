@@ -32,7 +32,6 @@ public java.security.AlgorithmConstraints getAlgorithmConstraints() { throw new 
 public java.lang.String[] getApplicationProtocols() { throw new RuntimeException("Stub!"); }
 public java.lang.String[] getCipherSuites() { throw new RuntimeException("Stub!"); }
 public java.lang.String getEndpointIdentificationAlgorithm() { throw new RuntimeException("Stub!"); }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS) public java.lang.String[] getNamedGroups() { throw new RuntimeException("Stub!"); }
 public boolean getNeedClientAuth() { throw new RuntimeException("Stub!"); }
 public java.lang.String[] getProtocols() { throw new RuntimeException("Stub!"); }
 public final java.util.Collection<javax.net.ssl.SNIMatcher> getSNIMatchers() { throw new RuntimeException("Stub!"); }
@@ -43,7 +42,6 @@ public void setAlgorithmConstraints(java.security.AlgorithmConstraints constrain
 public void setApplicationProtocols(java.lang.String[] protocols) { throw new RuntimeException("Stub!"); }
 public void setCipherSuites(java.lang.String[] cipherSuites) { throw new RuntimeException("Stub!"); }
 public void setEndpointIdentificationAlgorithm(java.lang.String algorithm) { throw new RuntimeException("Stub!"); }
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS) public void setNamedGroups(java.lang.String[] namedGroups) { throw new RuntimeException("Stub!"); }
 public void setNeedClientAuth(boolean needClientAuth) { throw new RuntimeException("Stub!"); }
 public void setProtocols(java.lang.String[] protocols) { throw new RuntimeException("Stub!"); }
 public final void setSNIMatchers(java.util.Collection<javax.net.ssl.SNIMatcher> matchers) { throw new RuntimeException("Stub!"); }

@@ -20,7 +20,6 @@ import android.annotation.FlaggedApi;
 
 import libcore.util.NonNull;
 
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class Message {
     private final byte[] encapsulated;
     private final byte[] ciphertext;
