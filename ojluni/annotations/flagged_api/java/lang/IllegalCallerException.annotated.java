@@ -25,7 +25,6 @@
 package java.lang;
 
 @SuppressWarnings({"unchecked", "deprecation", "all"})
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public class IllegalCallerException extends java.lang.RuntimeException {
 public IllegalCallerException() { throw new RuntimeException("Stub!"); }
 public IllegalCallerException(java.lang.String s) { throw new RuntimeException("Stub!"); }

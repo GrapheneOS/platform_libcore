@@ -2,13 +2,13 @@
 // - style=java
 package android.crypto.hpke {
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class AeadParameterSpec extends java.security.spec.NamedParameterSpec {
+  public class AeadParameterSpec extends java.security.spec.NamedParameterSpec {
     field public static final android.crypto.hpke.AeadParameterSpec AES_128_GCM;
     field public static final android.crypto.hpke.AeadParameterSpec AES_256_GCM;
     field public static final android.crypto.hpke.AeadParameterSpec CHACHA20POLY1305;
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class Hpke {
+  public class Hpke {
     method @NonNull public static android.crypto.hpke.Hpke getInstance(@NonNull String) throws java.security.NoSuchAlgorithmException;
     method @NonNull public static android.crypto.hpke.Hpke getInstance(@NonNull String, @NonNull String) throws java.security.NoSuchAlgorithmException, java.security.NoSuchProviderException;
     method @NonNull public static android.crypto.hpke.Hpke getInstance(@NonNull String, @NonNull java.security.Provider) throws java.security.NoSuchAlgorithmException, java.security.NoSuchProviderException;
@@ -28,13 +28,13 @@ package android.crypto.hpke {
     method @NonNull public byte[] getEncapsulated();
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class KdfParameterSpec extends java.security.spec.NamedParameterSpec {
+  public class KdfParameterSpec extends java.security.spec.NamedParameterSpec {
     field public static final android.crypto.hpke.KdfParameterSpec HKDF_SHA256;
     field public static final android.crypto.hpke.KdfParameterSpec HKDF_SHA384;
     field public static final android.crypto.hpke.KdfParameterSpec HKDF_SHA512;
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class KemParameterSpec extends java.security.spec.NamedParameterSpec {
+  public class KemParameterSpec extends java.security.spec.NamedParameterSpec {
     field public static final android.crypto.hpke.KemParameterSpec DHKEM_P256_HKDF_SHA256;
     field public static final android.crypto.hpke.KemParameterSpec DHKEM_P384_HKDF_SHA384;
     field public static final android.crypto.hpke.KemParameterSpec DHKEM_P521_HKDF_SHA256;
@@ -42,20 +42,20 @@ package android.crypto.hpke {
     field public static final android.crypto.hpke.KemParameterSpec DHKEM_X448_HKDF_SHA512;
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class Message {
+  public class Message {
     ctor public Message(@NonNull byte[], @NonNull byte[]);
     method @NonNull public byte[] getCiphertext();
     method @NonNull public byte[] getEncapsulated();
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class Recipient {
+  public class Recipient {
     method @NonNull public byte[] export(int, @Nullable byte[]);
     method @NonNull public java.security.Provider getProvider();
     method @NonNull public android.crypto.hpke.HpkeSpi getSpi();
     method @NonNull public byte[] open(@NonNull byte[], @Nullable byte[]) throws java.security.GeneralSecurityException;
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public static class Recipient.Builder {
+  public static class Recipient.Builder {
     ctor public Recipient.Builder(@NonNull android.crypto.hpke.Hpke, @NonNull byte[], @NonNull java.security.PrivateKey);
     method @NonNull public android.crypto.hpke.Recipient build() throws java.security.InvalidKeyException;
     method @NonNull public android.crypto.hpke.Recipient.Builder setApplicationInfo(@NonNull byte[]);
@@ -63,7 +63,7 @@ package android.crypto.hpke {
     method @NonNull public android.crypto.hpke.Recipient.Builder setSenderKey(@NonNull java.security.PublicKey);
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public class Sender {
+  public class Sender {
     method @NonNull public byte[] export(int, @Nullable byte[]);
     method @NonNull public byte[] getEncapsulated();
     method @NonNull public java.security.Provider getProvider();
@@ -71,7 +71,7 @@ package android.crypto.hpke {
     method @NonNull public byte[] seal(@NonNull byte[], @Nullable byte[]);
   }
 
-  @FlaggedApi("com.android.libcore.hpke_public_api") public static class Sender.Builder {
+  public static class Sender.Builder {
     ctor public Sender.Builder(@NonNull android.crypto.hpke.Hpke, @NonNull java.security.PublicKey);
     method @NonNull public android.crypto.hpke.Sender build() throws java.security.InvalidKeyException;
     method @NonNull public android.crypto.hpke.Sender.Builder setApplicationInfo(@NonNull byte[]);
@@ -2528,7 +2528,7 @@ package java.lang {
     method @NonNull public default java.util.stream.IntStream chars();
     method @NonNull public default java.util.stream.IntStream codePoints();
     method public static int compare(@NonNull CharSequence, @NonNull CharSequence);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public default void getChars(int, int, @NonNull char[], int);
+    method public default void getChars(int, int, @NonNull char[], int);
     method public default boolean isEmpty();
     method public int length();
     method @NonNull public CharSequence subSequence(int, int);
@@ -2772,7 +2772,7 @@ package java.lang {
     field public static final Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_F;
     field public static final Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_G;
     field public static final Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I;
+    field public static final Character.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I;
     field public static final Character.UnicodeBlock COMBINING_DIACRITICAL_MARKS;
     field public static final Character.UnicodeBlock COMBINING_DIACRITICAL_MARKS_EXTENDED;
     field public static final Character.UnicodeBlock COMBINING_DIACRITICAL_MARKS_SUPPLEMENT;
@@ -2805,7 +2805,7 @@ package java.lang {
     field public static final Character.UnicodeBlock DUPLOYAN;
     field public static final Character.UnicodeBlock EARLY_DYNASTIC_CUNEIFORM;
     field public static final Character.UnicodeBlock EGYPTIAN_HIEROGLYPHS;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock EGYPTIAN_HIEROGLYPHS_EXTENDED_A;
+    field public static final Character.UnicodeBlock EGYPTIAN_HIEROGLYPHS_EXTENDED_A;
     field public static final Character.UnicodeBlock EGYPTIAN_HIEROGLYPH_FORMAT_CONTROLS;
     field public static final Character.UnicodeBlock ELBASAN;
     field public static final Character.UnicodeBlock ELYMAIC;
@@ -2819,7 +2819,7 @@ package java.lang {
     field public static final Character.UnicodeBlock ETHIOPIC_EXTENDED_A;
     field public static final Character.UnicodeBlock ETHIOPIC_EXTENDED_B;
     field public static final Character.UnicodeBlock ETHIOPIC_SUPPLEMENT;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock GARAY;
+    field public static final Character.UnicodeBlock GARAY;
     field public static final Character.UnicodeBlock GENERAL_PUNCTUATION;
     field public static final Character.UnicodeBlock GEOMETRIC_SHAPES;
     field public static final Character.UnicodeBlock GEOMETRIC_SHAPES_EXTENDED;
@@ -2835,7 +2835,7 @@ package java.lang {
     field public static final Character.UnicodeBlock GUJARATI;
     field public static final Character.UnicodeBlock GUNJALA_GONDI;
     field public static final Character.UnicodeBlock GURMUKHI;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock GURUNG_KHEMA;
+    field public static final Character.UnicodeBlock GURUNG_KHEMA;
     field public static final Character.UnicodeBlock HALFWIDTH_AND_FULLWIDTH_FORMS;
     field public static final Character.UnicodeBlock HANGUL_COMPATIBILITY_JAMO;
     field public static final Character.UnicodeBlock HANGUL_JAMO;
@@ -2875,7 +2875,7 @@ package java.lang {
     field public static final Character.UnicodeBlock KHMER_SYMBOLS;
     field public static final Character.UnicodeBlock KHOJKI;
     field public static final Character.UnicodeBlock KHUDAWADI;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock KIRAT_RAI;
+    field public static final Character.UnicodeBlock KIRAT_RAI;
     field public static final Character.UnicodeBlock LAO;
     field public static final Character.UnicodeBlock LATIN_1_SUPPLEMENT;
     field public static final Character.UnicodeBlock LATIN_EXTENDED_A;
@@ -2931,7 +2931,7 @@ package java.lang {
     field public static final Character.UnicodeBlock MYANMAR;
     field public static final Character.UnicodeBlock MYANMAR_EXTENDED_A;
     field public static final Character.UnicodeBlock MYANMAR_EXTENDED_B;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock MYANMAR_EXTENDED_C;
+    field public static final Character.UnicodeBlock MYANMAR_EXTENDED_C;
     field public static final Character.UnicodeBlock NABATAEAN;
     field public static final Character.UnicodeBlock NAG_MUNDARI;
     field public static final Character.UnicodeBlock NANDINAGARI;
@@ -2952,7 +2952,7 @@ package java.lang {
     field public static final Character.UnicodeBlock OLD_TURKIC;
     field public static final Character.UnicodeBlock OLD_UYGHUR;
     field public static final Character.UnicodeBlock OL_CHIKI;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock OL_ONAL;
+    field public static final Character.UnicodeBlock OL_ONAL;
     field public static final Character.UnicodeBlock OPTICAL_CHARACTER_RECOGNITION;
     field public static final Character.UnicodeBlock ORIYA;
     field public static final Character.UnicodeBlock ORNAMENTAL_DINGBATS;
@@ -2990,7 +2990,7 @@ package java.lang {
     field public static final Character.UnicodeBlock SPECIALS;
     field public static final Character.UnicodeBlock SUNDANESE;
     field public static final Character.UnicodeBlock SUNDANESE_SUPPLEMENT;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock SUNUWAR;
+    field public static final Character.UnicodeBlock SUNUWAR;
     field public static final Character.UnicodeBlock SUPERSCRIPTS_AND_SUBSCRIPTS;
     field public static final Character.UnicodeBlock SUPPLEMENTAL_ARROWS_A;
     field public static final Character.UnicodeBlock SUPPLEMENTAL_ARROWS_B;
@@ -3005,7 +3005,7 @@ package java.lang {
     field public static final Character.UnicodeBlock SYLOTI_NAGRI;
     field public static final Character.UnicodeBlock SYMBOLS_AND_PICTOGRAPHS_EXTENDED_A;
     field public static final Character.UnicodeBlock SYMBOLS_FOR_LEGACY_COMPUTING;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock SYMBOLS_FOR_LEGACY_COMPUTING_SUPPLEMENT;
+    field public static final Character.UnicodeBlock SYMBOLS_FOR_LEGACY_COMPUTING_SUPPLEMENT;
     field public static final Character.UnicodeBlock SYRIAC;
     field public static final Character.UnicodeBlock SYRIAC_SUPPLEMENT;
     field public static final Character.UnicodeBlock TAGALOG;
@@ -3028,10 +3028,10 @@ package java.lang {
     field public static final Character.UnicodeBlock TIBETAN;
     field public static final Character.UnicodeBlock TIFINAGH;
     field public static final Character.UnicodeBlock TIRHUTA;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock TODHRI;
+    field public static final Character.UnicodeBlock TODHRI;
     field public static final Character.UnicodeBlock TOTO;
     field public static final Character.UnicodeBlock TRANSPORT_AND_MAP_SYMBOLS;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeBlock TULU_TIGALARI;
+    field public static final Character.UnicodeBlock TULU_TIGALARI;
     field public static final Character.UnicodeBlock UGARITIC;
     field public static final Character.UnicodeBlock UNIFIED_CANADIAN_ABORIGINAL_SYLLABICS;
     field public static final Character.UnicodeBlock UNIFIED_CANADIAN_ABORIGINAL_SYLLABICS_EXTENDED;
@@ -3094,7 +3094,7 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript ELBASAN;
     enum_constant public static final Character.UnicodeScript ELYMAIC;
     enum_constant public static final Character.UnicodeScript ETHIOPIC;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript GARAY;
+    enum_constant public static final Character.UnicodeScript GARAY;
     enum_constant public static final Character.UnicodeScript GEORGIAN;
     enum_constant public static final Character.UnicodeScript GLAGOLITIC;
     enum_constant public static final Character.UnicodeScript GOTHIC;
@@ -3103,7 +3103,7 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript GUJARATI;
     enum_constant public static final Character.UnicodeScript GUNJALA_GONDI;
     enum_constant public static final Character.UnicodeScript GURMUKHI;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript GURUNG_KHEMA;
+    enum_constant public static final Character.UnicodeScript GURUNG_KHEMA;
     enum_constant public static final Character.UnicodeScript HAN;
     enum_constant public static final Character.UnicodeScript HANGUL;
     enum_constant public static final Character.UnicodeScript HANIFI_ROHINGYA;
@@ -3126,7 +3126,7 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript KHMER;
     enum_constant public static final Character.UnicodeScript KHOJKI;
     enum_constant public static final Character.UnicodeScript KHUDAWADI;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript KIRAT_RAI;
+    enum_constant public static final Character.UnicodeScript KIRAT_RAI;
     enum_constant public static final Character.UnicodeScript LAO;
     enum_constant public static final Character.UnicodeScript LATIN;
     enum_constant public static final Character.UnicodeScript LEPCHA;
@@ -3173,7 +3173,7 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript OLD_TURKIC;
     enum_constant public static final Character.UnicodeScript OLD_UYGHUR;
     enum_constant public static final Character.UnicodeScript OL_CHIKI;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript OL_ONAL;
+    enum_constant public static final Character.UnicodeScript OL_ONAL;
     enum_constant public static final Character.UnicodeScript ORIYA;
     enum_constant public static final Character.UnicodeScript OSAGE;
     enum_constant public static final Character.UnicodeScript OSMANYA;
@@ -3196,7 +3196,7 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript SORA_SOMPENG;
     enum_constant public static final Character.UnicodeScript SOYOMBO;
     enum_constant public static final Character.UnicodeScript SUNDANESE;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript SUNUWAR;
+    enum_constant public static final Character.UnicodeScript SUNUWAR;
     enum_constant public static final Character.UnicodeScript SYLOTI_NAGRI;
     enum_constant public static final Character.UnicodeScript SYRIAC;
     enum_constant public static final Character.UnicodeScript TAGALOG;
@@ -3214,9 +3214,9 @@ package java.lang {
     enum_constant public static final Character.UnicodeScript TIBETAN;
     enum_constant public static final Character.UnicodeScript TIFINAGH;
     enum_constant public static final Character.UnicodeScript TIRHUTA;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript TODHRI;
+    enum_constant public static final Character.UnicodeScript TODHRI;
     enum_constant public static final Character.UnicodeScript TOTO;
-    enum_constant @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final Character.UnicodeScript TULU_TIGALARI;
+    enum_constant public static final Character.UnicodeScript TULU_TIGALARI;
     enum_constant public static final Character.UnicodeScript UGARITIC;
     enum_constant public static final Character.UnicodeScript UNKNOWN;
     enum_constant public static final Character.UnicodeScript VAI;
@@ -3547,7 +3547,7 @@ package java.lang {
     ctor public IllegalArgumentException(Throwable);
   }
 
-  @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public class IllegalCallerException extends RuntimeException {
+  public class IllegalCallerException extends RuntimeException {
     ctor public IllegalCallerException();
     ctor public IllegalCallerException(String);
     ctor public IllegalCallerException(String, Throwable);
@@ -3816,8 +3816,8 @@ package java.lang {
     method public static double nextUp(double);
     method public static float nextUp(float);
     method public static double pow(double, double);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int powExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long powExact(long, int);
+    method public static int powExact(int, int);
+    method public static long powExact(long, int);
     method public static double random();
     method public static double rint(double);
     method public static long round(double);
@@ -3838,12 +3838,12 @@ package java.lang {
     method public static double toRadians(double);
     method public static double ulp(double);
     method public static float ulp(float);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int unsignedMultiplyExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedMultiplyExact(long, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedMultiplyExact(long, long);
+    method public static int unsignedMultiplyExact(int, int);
+    method public static long unsignedMultiplyExact(long, int);
+    method public static long unsignedMultiplyExact(long, long);
     method public static long unsignedMultiplyHigh(long, long);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int unsignedPowExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedPowExact(long, int);
+    method public static int unsignedPowExact(int, int);
+    method public static long unsignedPowExact(long, int);
     field public static final double E = 2.718281828459045;
     field public static final double PI = 3.141592653589793;
     field public static final double TAU = 6.283185307179586;
@@ -4266,8 +4266,8 @@ package java.lang {
     method public static double nextUp(double);
     method public static float nextUp(float);
     method public static double pow(double, double);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int powExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long powExact(long, int);
+    method public static int powExact(int, int);
+    method public static long powExact(long, int);
     method public static double random();
     method public static double rint(double);
     method public static long round(double);
@@ -4288,12 +4288,12 @@ package java.lang {
     method public static double toRadians(double);
     method public static double ulp(double);
     method public static float ulp(float);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int unsignedMultiplyExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedMultiplyExact(long, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedMultiplyExact(long, long);
+    method public static int unsignedMultiplyExact(int, int);
+    method public static long unsignedMultiplyExact(long, int);
+    method public static long unsignedMultiplyExact(long, long);
     method public static long unsignedMultiplyHigh(long, long);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static int unsignedPowExact(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static long unsignedPowExact(long, int);
+    method public static int unsignedPowExact(int, int);
+    method public static long unsignedPowExact(long, int);
     field public static final double E = 2.718281828459045;
     field public static final double PI = 3.141592653589793;
     field public static final double TAU = 6.283185307179586;
@@ -4342,10 +4342,10 @@ package java.lang {
     method @NonNull public String indent(int);
     method public int indexOf(int);
     method public int indexOf(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public int indexOf(int, int, int);
+    method public int indexOf(int, int, int);
     method public int indexOf(@NonNull String);
     method public int indexOf(@NonNull String, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public int indexOf(@NonNull String, int, int);
+    method public int indexOf(@NonNull String, int, int);
     method @NonNull public String intern();
     method public boolean isBlank();
     method public boolean isEmpty();
@@ -4368,7 +4368,7 @@ package java.lang {
     method @NonNull public String replaceFirst(@NonNull String, @NonNull String);
     method @NonNull public String[] split(@NonNull String);
     method @NonNull public String[] split(@NonNull String, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @NonNull public String[] splitWithDelimiters(@NonNull String, int);
+    method @NonNull public String[] splitWithDelimiters(@NonNull String, int);
     method public boolean startsWith(@NonNull String);
     method public boolean startsWith(@NonNull String, int);
     method @NonNull public String strip();
@@ -4447,8 +4447,8 @@ package java.lang {
     method public int lastIndexOf(@NonNull String, int);
     method public int length();
     method public int offsetByCodePoints(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @NonNull public StringBuffer repeat(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @NonNull public StringBuffer repeat(@NonNull CharSequence, int);
+    method @NonNull public StringBuffer repeat(int, int);
+    method @NonNull public StringBuffer repeat(@NonNull CharSequence, int);
     method @NonNull public StringBuffer replace(int, int, @NonNull String);
     method @NonNull public StringBuffer reverse();
     method public void setCharAt(int, char);
@@ -4509,8 +4509,8 @@ package java.lang {
     method public int lastIndexOf(@NonNull String, int);
     method public int length();
     method public int offsetByCodePoints(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @NonNull public StringBuilder repeat(int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @NonNull public StringBuilder repeat(@NonNull CharSequence, int);
+    method @NonNull public StringBuilder repeat(int, int);
+    method @NonNull public StringBuilder repeat(@NonNull CharSequence, int);
     method @NonNull public StringBuilder replace(int, int, @NonNull String);
     method @NonNull public StringBuilder reverse();
     method public void setCharAt(int, char);
@@ -4598,7 +4598,7 @@ package java.lang {
     method public boolean isInterrupted();
     method public final boolean isVirtual();
     method public final void join() throws InterruptedException;
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final boolean join(java.time.Duration) throws InterruptedException;
+    method public final boolean join(java.time.Duration) throws InterruptedException;
     method public final void join(long) throws InterruptedException;
     method public final void join(long, int) throws InterruptedException;
     method @FlaggedApi("com.android.libcore.virtual_thread_api_v1") public static Thread.Builder.OfPlatform ofPlatform();
@@ -4611,7 +4611,7 @@ package java.lang {
     method public final void setName(@NonNull String);
     method public final void setPriority(int);
     method public void setUncaughtExceptionHandler(@Nullable Thread.UncaughtExceptionHandler);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static void sleep(java.time.Duration) throws InterruptedException;
+    method public static void sleep(java.time.Duration) throws InterruptedException;
     method public static void sleep(long) throws InterruptedException;
     method public static void sleep(long, int) throws InterruptedException;
     method public void start();
@@ -4676,8 +4676,8 @@ package java.lang {
     method public int activeCount();
     method public int activeGroupCount();
     method @Deprecated public boolean allowThreadSuspension(boolean);
-    method @Deprecated @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final void checkAccess();
-    method @Deprecated @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final void destroy();
+    method @Deprecated public final void checkAccess();
+    method @Deprecated public final void destroy();
     method public int enumerate(Thread[]);
     method public int enumerate(Thread[], boolean);
     method public int enumerate(ThreadGroup[]);
@@ -4686,12 +4686,12 @@ package java.lang {
     method public final String getName();
     method public final ThreadGroup getParent();
     method public final void interrupt();
-    method @Deprecated @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final boolean isDaemon();
-    method @Deprecated @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public boolean isDestroyed();
+    method @Deprecated public final boolean isDaemon();
+    method @Deprecated public boolean isDestroyed();
     method public void list();
     method public final boolean parentOf(ThreadGroup);
     method @Deprecated public final void resume();
-    method @Deprecated @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final void setDaemon(boolean);
+    method @Deprecated public final void setDaemon(boolean);
     method public final void setMaxPriority(int);
     method @Deprecated public final void stop();
     method @Deprecated public final void suspend();
@@ -4770,7 +4770,7 @@ package java.lang {
     field public static final Class<Void> TYPE;
   }
 
-  @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public final class WrongThreadException extends RuntimeException {
+  public final class WrongThreadException extends RuntimeException {
     ctor public WrongThreadException();
     ctor public WrongThreadException(String);
     ctor public WrongThreadException(String, Throwable);
@@ -6645,7 +6645,7 @@ package java.nio {
     method public abstract char get(int);
     method public java.nio.CharBuffer get(int, char[]);
     method public java.nio.CharBuffer get(int, char[], int, int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public void getChars(int, int, @NonNull char[], int);
+    method public void getChars(int, int, @NonNull char[], int);
     method public final boolean hasArray();
     method public final boolean isEmpty();
     method public final int length();
@@ -9775,8 +9775,8 @@ package java.security.spec {
     method @NonNull public String getName();
     field public static final java.security.spec.NamedParameterSpec ED25519;
     field public static final java.security.spec.NamedParameterSpec ED448;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final java.security.spec.NamedParameterSpec ML_DSA_65;
-    field @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static final java.security.spec.NamedParameterSpec ML_DSA_87;
+    field public static final java.security.spec.NamedParameterSpec ML_DSA_65;
+    field public static final java.security.spec.NamedParameterSpec ML_DSA_87;
     field public static final java.security.spec.NamedParameterSpec X25519;
     field public static final java.security.spec.NamedParameterSpec X448;
   }
@@ -18118,7 +18118,7 @@ package java.util.random {
     method public default java.util.stream.DoubleStream doubles(double, double);
     method public default java.util.stream.DoubleStream doubles(long);
     method public default java.util.stream.DoubleStream doubles(long, double, double);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public default java.util.stream.DoubleStream equiDoubles(double, double, boolean, boolean);
+    method public default java.util.stream.DoubleStream equiDoubles(double, double, boolean, boolean);
     method public static java.util.random.RandomGenerator getDefault();
     method public default java.util.stream.IntStream ints();
     method public default java.util.stream.IntStream ints(int, int);
@@ -19569,7 +19569,7 @@ package javax.net.ssl {
     method public abstract String[] getLocalSupportedSignatureAlgorithms();
     method public abstract String[] getPeerSupportedSignatureAlgorithms();
     method public java.util.List<javax.net.ssl.SNIServerName> getRequestedServerNames();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public java.util.List<byte[]> getStatusResponses();
+    method public java.util.List<byte[]> getStatusResponses();
   }
 
   public class HandshakeCompletedEvent extends java.util.EventObject {
@@ -19781,7 +19781,7 @@ package javax.net.ssl {
     method public String[] getApplicationProtocols();
     method public String[] getCipherSuites();
     method public String getEndpointIdentificationAlgorithm();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public String[] getNamedGroups();
+    method public String[] getNamedGroups();
     method public boolean getNeedClientAuth();
     method public String[] getProtocols();
     method public final java.util.Collection<javax.net.ssl.SNIMatcher> getSNIMatchers();
@@ -19792,7 +19792,7 @@ package javax.net.ssl {
     method public void setApplicationProtocols(String[]);
     method public void setCipherSuites(String[]);
     method public void setEndpointIdentificationAlgorithm(String);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public void setNamedGroups(String[]);
+    method public void setNamedGroups(String[]);
     method public void setNeedClientAuth(boolean);
     method public void setProtocols(String[]);
     method public final void setSNIMatchers(java.util.Collection<javax.net.ssl.SNIMatcher>);
@@ -20601,13 +20601,13 @@ package javax.xml.parsers {
     method public boolean isNamespaceAware();
     method public boolean isValidating();
     method public boolean isXIncludeAware();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static javax.xml.parsers.DocumentBuilderFactory newDefaultInstance();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static javax.xml.parsers.DocumentBuilderFactory newDefaultNSInstance();
+    method public static javax.xml.parsers.DocumentBuilderFactory newDefaultInstance();
+    method public static javax.xml.parsers.DocumentBuilderFactory newDefaultNSInstance();
     method public abstract javax.xml.parsers.DocumentBuilder newDocumentBuilder() throws javax.xml.parsers.ParserConfigurationException;
     method public static javax.xml.parsers.DocumentBuilderFactory newInstance();
     method public static javax.xml.parsers.DocumentBuilderFactory newInstance(String, ClassLoader);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static javax.xml.parsers.DocumentBuilderFactory newNSInstance();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public static javax.xml.parsers.DocumentBuilderFactory newNSInstance(String, ClassLoader);
+    method public static javax.xml.parsers.DocumentBuilderFactory newNSInstance();
+    method public static javax.xml.parsers.DocumentBuilderFactory newNSInstance(String, ClassLoader);
     method public abstract void setAttribute(String, Object) throws IllegalArgumentException;
     method public void setCoalescing(boolean);
     method public void setExpandEntityReferences(boolean);

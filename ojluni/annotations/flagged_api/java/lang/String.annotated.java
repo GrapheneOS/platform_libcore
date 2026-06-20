@@ -74,12 +74,10 @@ public java.lang.String indent(int n) { throw new RuntimeException("Stub!"); }
 public int indexOf(int ch) { throw new RuntimeException("Stub!"); }
 public int indexOf(int ch, int fromIndex) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public int indexOf(int ch, int beginIndex, int endIndex) { throw new RuntimeException("Stub!"); }
 public int indexOf(java.lang.String str) { throw new RuntimeException("Stub!"); }
 public int indexOf(java.lang.String str, int fromIndex) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public int indexOf(java.lang.String str, int beginIndex, int endIndex) { throw new RuntimeException("Stub!"); }
 public native java.lang.String intern();
 public boolean isBlank() { throw new RuntimeException("Stub!"); }
@@ -104,7 +102,6 @@ public java.lang.String replaceFirst(java.lang.String regex, java.lang.String re
 public java.lang.String[] split(java.lang.String regex) { throw new RuntimeException("Stub!"); }
 public java.lang.String[] split(java.lang.String regex, int limit) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public java.lang.String[] splitWithDelimiters(java.lang.String regex, int limit) { throw new RuntimeException("Stub!"); }
 public boolean startsWith(java.lang.String prefix) { throw new RuntimeException("Stub!"); }
 public boolean startsWith(java.lang.String prefix, int toffset) { throw new RuntimeException("Stub!"); }

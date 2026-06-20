@@ -37,7 +37,6 @@ public abstract java.lang.String[] getPeerSupportedSignatureAlgorithms();
 
 public java.util.List<javax.net.ssl.SNIServerName> getRequestedServerNames() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 public java.util.List<byte[]> getStatusResponses() { throw new RuntimeException("Stub!"); }
 }
 

@@ -31,7 +31,6 @@ import java.util.Objects;
  * A class for sending HPKE messages.
  */
 @SuppressWarnings("NewApi") // Public HPKE classes are always all present together.
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class Sender {
     private final Hpke hpke;
     private final HpkeSpi spi;
@@ -98,7 +97,6 @@ public class Sender {
     /**
      * A builder for HPKE Sender objects.
      */
-    @FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
     public static class Builder {
         private final Hpke hpke;
         private final PublicKey recipientKey;

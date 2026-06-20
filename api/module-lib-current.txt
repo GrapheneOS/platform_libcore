@@ -342,7 +342,7 @@ package dalvik.system {
     method public static String getInstructionSet(String);
     method public static dalvik.system.VMRuntime getRuntime();
     method public int getTargetSdkVersion();
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public int getThreadNiceness(@NonNull Thread);
+    method public int getThreadNiceness(@NonNull Thread);
     method public boolean is64Bit();
     method public static boolean is64BitAbi(String);
     method public static boolean is64BitInstructionSet(String);
@@ -371,7 +371,7 @@ package dalvik.system {
     method public static void setProcessDataDirectory(String);
     method public static void setProcessPackageName(String);
     method public void setTargetSdkVersion(int);
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") public boolean setThreadNiceness(@NonNull Thread, int);
+    method public boolean setThreadNiceness(@NonNull Thread, int);
     method public void updateProcessState(int);
     method public String vmInstructionSet();
     method public String vmLibrary();

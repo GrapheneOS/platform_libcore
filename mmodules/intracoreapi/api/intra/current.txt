@@ -78,7 +78,7 @@ package dalvik.system {
   }
 
   @libcore.api.IntraCoreApi public final class ZygoteHooks {
-    method @FlaggedApi("com.android.libcore.openjdk_25_v1_apis") @libcore.api.IntraCoreApi public static boolean isInZygote();
+    method @libcore.api.IntraCoreApi public static boolean isInZygote();
   }
 
 }

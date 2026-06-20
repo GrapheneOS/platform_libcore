@@ -34,7 +34,6 @@ import java.security.spec.NamedParameterSpec;
  * @see <a href="https://www.rfc-editor.org/rfc/rfc9180.html#section-7.1">RFC 9180 Section 7.1</a>
  * @see NamedParameterSpec
  */
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class KemParameterSpec extends NamedParameterSpec {
     /**
      * @see NamedParameterSpec

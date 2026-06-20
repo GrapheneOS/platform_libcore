@@ -26,7 +26,6 @@
 
 package java.lang;
 
-@android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_OPENJDK_25_V1_APIS)
 @SuppressWarnings({"unchecked", "deprecation", "all"})
 public final class WrongThreadException extends java.lang.RuntimeException {
 

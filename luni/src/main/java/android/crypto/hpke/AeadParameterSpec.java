@@ -32,7 +32,6 @@ import java.security.spec.NamedParameterSpec;
  * @see <a href="https://www.rfc-editor.org/rfc/rfc9180.html#section-7.3">RFC 9180 Section 7.3</a>
  * @see NamedParameterSpec
  */
-@FlaggedApi(com.android.libcore.Flags.FLAG_HPKE_PUBLIC_API)
 public class AeadParameterSpec extends NamedParameterSpec {
     /**
      * @see NamedParameterSpec
