@@ -9775,8 +9775,11 @@ package java.security.spec {
     method @NonNull public String getName();
     field public static final java.security.spec.NamedParameterSpec ED25519;
     field public static final java.security.spec.NamedParameterSpec ED448;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final java.security.spec.NamedParameterSpec ML_DSA_44;
     field public static final java.security.spec.NamedParameterSpec ML_DSA_65;
     field public static final java.security.spec.NamedParameterSpec ML_DSA_87;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final java.security.spec.NamedParameterSpec ML_KEM_1024;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final java.security.spec.NamedParameterSpec ML_KEM_768;
     field public static final java.security.spec.NamedParameterSpec X25519;
     field public static final java.security.spec.NamedParameterSpec X448;
   }
