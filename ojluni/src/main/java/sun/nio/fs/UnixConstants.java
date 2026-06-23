@@ -34,6 +34,8 @@ import android.system.OsConstants;
 class UnixConstants {
     private UnixConstants() { }
 
+    static final int O_CLOEXEC = OsConstants.O_CLOEXEC;
+
     static final int O_RDONLY = OsConstants.O_RDONLY;
 
     static final int O_WRONLY = OsConstants.O_WRONLY;
