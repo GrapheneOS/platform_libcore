@@ -434,7 +434,7 @@ public abstract class UnixFileSystemProvider
         int dfd2 = -1;
         long dp = 0L;
         try {
-            dfd1 = open(dir, O_RDONLY, 0);
+            dfd1 = open(dir, O_RDONLY | O_CLOEXEC, 0);
             dfd2 = dup(dfd1);
             dp = fdopendir(dfd1);
         } catch (UnixException x) {
