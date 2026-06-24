@@ -128,11 +128,12 @@ public class ConcurrentCloseTest {
         SilentServer ss = new SilentServer();
         Socket s = new Socket();
         s.connect(ss.getLocalSocketAddress());
+        java.io.InputStream is = s.getInputStream();
         Killer<Socket> killer = new Killer<>(s).startAndWaitForStarted();
         try {
             System.err.println("read...");
             killer.startClose();
-            int i = s.getInputStream().read();
+            int i = is.read();
             fail("read returned: " + i);
         } catch (SocketException expected) {
             assertEquals("Socket closed", expected.getMessage());
@@ -145,6 +146,7 @@ public class ConcurrentCloseTest {
         SilentServer ss = new SilentServer();
         final Socket s = new Socket();
         s.connect(ss.getLocalSocketAddress());
+        final java.io.InputStream is = s.getInputStream();
 
         // We want to test that we unblock *all* the threads blocked on a socket, not just one.
         // We know the implementation uses the same mechanism for all blocking calls, so we just
@@ -160,7 +162,7 @@ public class ConcurrentCloseTest {
                 try {
                     try {
                         System.err.println("read...");
-                        int i1 = s.getInputStream().read();
+                        int i1 = is.read();
                         fail("read returned: " + i1);
                     } catch (SocketException expected) {
                         assertEquals("Socket closed", expected.getMessage());
