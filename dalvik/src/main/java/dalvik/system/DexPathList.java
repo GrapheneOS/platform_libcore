@@ -39,7 +39,6 @@ import libcore.io.IoUtils;
 import libcore.io.Libcore;
 
 import static android.system.OsConstants.S_ISDIR;
-import static android.system.OsConstants.S_ISREG;
 
 /**
  * A pair of lists of entries, associated with a {@code ClassLoader}.
@@ -374,18 +373,29 @@ public final class DexPathList {
        * Open all files and load the (direct or contained) dex files up front.
        */
       for (File file : files) {
-          try {
-              StructStat sb = Libcore.rawOs.stat(file.getPath());
-              if (S_ISREG(sb.st_mode)) {
-                  String name = file.getName();
-                  boolean isDexSuffix = name.endsWith(DEX_SUFFIX);
-                  DexFile dex = null;
+          if (file.isDirectory()) {
+              // We support directories for looking up resources. Looking up resources in
+              // directories is useful for running libcore tests.
+              elements[elementsPos++] = new Element(file);
+          } else if (file.isFile()) {
+              String name = file.getName();
+
+              DexFile dex = null;
+              if (name.endsWith(DEX_SUFFIX)) {
+                  // Raw dex file (not inside a zip/jar).
+                  try {
+                      dex = loadDexFile(file, optimizedDirectory, loader, elements);
+                      if (dex != null) {
+                          elements[elementsPos++] = new Element(dex, null);
+                      }
+                  } catch (IOException suppressed) {
+                      System.logE("Unable to load dex file: " + file, suppressed);
+                      suppressedExceptions.add(suppressed);
+                  }
+              } else {
                   try {
                       dex = loadDexFile(file, optimizedDirectory, loader, elements);
                   } catch (IOException suppressed) {
-                      if (isDexSuffix) {
-                          System.logE("Unable to load dex file: " + file, suppressed);
-                      }
                       /*
                        * IOException might get thrown "legitimately" by the DexFile constructor if
                        * the zip file turns out to be resource-only (that is, no classes.dex file
@@ -395,24 +405,17 @@ public final class DexPathList {
                        */
                       suppressedExceptions.add(suppressed);
                   }
-                  if (dex != null) {
-                      // Maintain original null mapping for raw dex files
-                      elements[elementsPos++] = new Element(dex, isDexSuffix ? null : file);
-                      if (isTrusted) {
-                          dex.setTrusted();
-                      }
-                  } else if (!isDexSuffix) {
-                      // loadDexFile failed (e.g., resource-only zip or proc fd fallback)
+
+                  if (dex == null) {
                       elements[elementsPos++] = new Element(file);
+                  } else {
+                      elements[elementsPos++] = new Element(dex, file);
                   }
-              } else if (S_ISDIR(sb.st_mode)) {
-                  // We support directories for looking up resources. Looking up resources in
-                  // directories is useful for running libcore tests.
-                  elements[elementsPos++] = new Element(file);
-              } else {
-                  System.logW("ClassLoader referenced unknown path: " + file);
               }
-          } catch (ErrnoException e) {
+              if (dex != null && isTrusted) {
+                dex.setTrusted();
+              }
+          } else {
               System.logW("ClassLoader referenced unknown path: " + file);
           }
       }
@@ -501,11 +504,8 @@ public final class DexPathList {
                 File zip = new File(split[0]);
                 String dir = split[1];
                 elements[elementsPos++] = new NativeLibraryElement(zip, dir);
-            } else {
+            } else if (file.isDirectory()) {
                 // We support directories for looking up native libraries.
-                // We defer the isDirectory check to findNativeLibrary to avoid
-
-                // eager I/O on startup.
                 elements[elementsPos++] = new NativeLibraryElement(file);
             }
         }
@@ -817,7 +817,6 @@ public final class DexPathList {
 
         private ClassPathURLStreamHandler urlHandler;
         private boolean initialized;
-        private volatile Boolean isDirCache;
 
         @UnsupportedAppUsage
         public NativeLibraryElement(File dir) {
@@ -881,32 +880,14 @@ public final class DexPathList {
             // See b/35633614.
             initialized = true;
         }
-        private boolean isDirectory() {
-            Boolean isDir = isDirCache;
-            if (isDir == null) {
-                try {
-                    StructStat sb = Libcore.rawOs.stat(path.getPath());
-                    isDir = S_ISDIR(sb.st_mode);
-                } catch (ErrnoException ignored) {
-                    isDir = false;
-                }
-                // Benign race: multiple threads can run stat()
-                // concurrently before the cache is written. This is
-                // harmless because the result is idempotent and we avoid
-                // synchronization/locking overhead.
-                isDirCache = isDir;
-            }
-            return isDir;
-        }
 
         public String findNativeLibrary(String name) {
             maybeInit();
+
             if (zipDir == null) {
-                if (isDirectory()) {
-                    String entryPath = new File(path, name).getPath();
-                    if (IoUtils.canOpenReadOnly(entryPath)) {
-                        return entryPath;
-                    }
+                String entryPath = new File(path, name).getPath();
+                if (IoUtils.canOpenReadOnly(entryPath)) {
+                    return entryPath;
                 }
             } else if (urlHandler != null) {
                 // Having a urlHandler means the element has a zip file.
