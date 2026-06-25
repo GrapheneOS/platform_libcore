@@ -19196,6 +19196,11 @@ package javax.crypto {
     method protected byte[] engineWrap(java.security.Key) throws javax.crypto.IllegalBlockSizeException, java.security.InvalidKeyException;
   }
 
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public class DecapsulateException extends java.security.GeneralSecurityException {
+    ctor public DecapsulateException(String);
+    ctor public DecapsulateException(String, Throwable);
+  }
+
   public class EncryptedPrivateKeyInfo {
     ctor public EncryptedPrivateKeyInfo(byte[]) throws java.io.IOException;
     ctor public EncryptedPrivateKeyInfo(String, byte[]) throws java.security.NoSuchAlgorithmException;
@@ -19245,6 +19250,58 @@ package javax.crypto {
   public class IllegalBlockSizeException extends java.security.GeneralSecurityException {
     ctor public IllegalBlockSizeException();
     ctor public IllegalBlockSizeException(String);
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public final class KEM {
+    method public String getAlgorithm();
+    method public static javax.crypto.KEM getInstance(String) throws java.security.NoSuchAlgorithmException;
+    method public static javax.crypto.KEM getInstance(String, String) throws java.security.NoSuchAlgorithmException, java.security.NoSuchProviderException;
+    method public static javax.crypto.KEM getInstance(String, java.security.Provider) throws java.security.NoSuchAlgorithmException;
+    method public javax.crypto.KEM.Decapsulator newDecapsulator(java.security.PrivateKey) throws java.security.InvalidKeyException;
+    method public javax.crypto.KEM.Decapsulator newDecapsulator(java.security.PrivateKey, java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException, java.security.InvalidKeyException;
+    method public javax.crypto.KEM.Encapsulator newEncapsulator(java.security.PublicKey) throws java.security.InvalidKeyException;
+    method public javax.crypto.KEM.Encapsulator newEncapsulator(java.security.PublicKey, java.security.SecureRandom) throws java.security.InvalidKeyException;
+    method public javax.crypto.KEM.Encapsulator newEncapsulator(java.security.PublicKey, java.security.spec.AlgorithmParameterSpec, java.security.SecureRandom) throws java.security.InvalidAlgorithmParameterException, java.security.InvalidKeyException;
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class KEM.Decapsulator {
+    method public javax.crypto.SecretKey decapsulate(byte[]) throws javax.crypto.DecapsulateException;
+    method public javax.crypto.SecretKey decapsulate(byte[], int, int, String) throws javax.crypto.DecapsulateException;
+    method public int encapsulationSize();
+    method public String providerName();
+    method public int secretSize();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class KEM.Encapsulated {
+    ctor public KEM.Encapsulated(javax.crypto.SecretKey, byte[], byte[]);
+    method public byte[] encapsulation();
+    method public javax.crypto.SecretKey key();
+    method public byte[] params();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class KEM.Encapsulator {
+    method public javax.crypto.KEM.Encapsulated encapsulate();
+    method public javax.crypto.KEM.Encapsulated encapsulate(int, int, String);
+    method public int encapsulationSize();
+    method public String providerName();
+    method public int secretSize();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public interface KEMSpi {
+    method public javax.crypto.KEMSpi.DecapsulatorSpi engineNewDecapsulator(java.security.PrivateKey, java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException, java.security.InvalidKeyException;
+    method public javax.crypto.KEMSpi.EncapsulatorSpi engineNewEncapsulator(java.security.PublicKey, java.security.spec.AlgorithmParameterSpec, java.security.SecureRandom) throws java.security.InvalidAlgorithmParameterException, java.security.InvalidKeyException;
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static interface KEMSpi.DecapsulatorSpi {
+    method public javax.crypto.SecretKey engineDecapsulate(byte[], int, int, String) throws javax.crypto.DecapsulateException;
+    method public int engineEncapsulationSize();
+    method public int engineSecretSize();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static interface KEMSpi.EncapsulatorSpi {
+    method public javax.crypto.KEM.Encapsulated engineEncapsulate(int, int, String);
+    method public int engineEncapsulationSize();
+    method public int engineSecretSize();
   }
 
   public class KeyAgreement {
