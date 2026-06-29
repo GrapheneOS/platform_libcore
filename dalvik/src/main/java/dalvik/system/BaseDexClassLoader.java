@@ -108,7 +108,21 @@ public class BaseDexClassLoader extends ClassLoader {
     @UnsupportedAppUsage
     public BaseDexClassLoader(String dexPath, File optimizedDirectory,
             String librarySearchPath, ClassLoader parent, boolean isTrusted) {
+        // For backwards compatibility, default assumeImmutable to isTrusted.
+        // isTrusted (access to hidden APIs) is only granted by the platform to class loaders
+        // loading from highly trusted, strictly read-only locations (e.g. system server,
+        // boot classpath). Because the platform does not grant hidden API access to code
+        // loaded from writable locations (to prevent privilege escalation), isTrusted=true
+        // guarantees that the underlying files are immutable. Thus, isTrusted => assumeImmutable
+        // is a safe assumption.
         this(dexPath, librarySearchPath, parent, null, null, isTrusted);
+    }
+
+    @Hide
+    public BaseDexClassLoader(String dexPath, File optimizedDirectory,
+            String librarySearchPath, ClassLoader parent, boolean isTrusted,
+            boolean assumeImmutable) {
+        this(dexPath, librarySearchPath, parent, null, null, isTrusted, assumeImmutable);
     }
 
     @Hide
@@ -143,13 +157,30 @@ public class BaseDexClassLoader extends ClassLoader {
             String librarySearchPath, ClassLoader parent, ClassLoader[] sharedLibraryLoaders,
             ClassLoader[] sharedLibraryLoadersAfter,
             boolean isTrusted) {
+        // For backwards compatibility, default assumeImmutable to isTrusted.
+        // isTrusted (access to hidden APIs) is only granted by the platform to class loaders
+        // loading from highly trusted, strictly read-only locations (e.g. system server,
+        // boot classpath). Because the platform does not grant hidden API access to code
+        // loaded from writable locations (to prevent privilege escalation), isTrusted=true
+        // guarantees that the underlying files are immutable. Thus, isTrusted => assumeImmutable
+        // is a safe assumption.
+        this(dexPath, librarySearchPath, parent, sharedLibraryLoaders,
+                sharedLibraryLoadersAfter, isTrusted, isTrusted);
+    }
+
+    @Hide
+    public BaseDexClassLoader(String dexPath,
+            String librarySearchPath, ClassLoader parent, ClassLoader[] sharedLibraryLoaders,
+            ClassLoader[] sharedLibraryLoadersAfter,
+            boolean isTrusted, boolean assumeImmutable) {
         super(parent);
         // Setup shared libraries before creating the path list. ART relies on the class loader
         // hierarchy being finalized before loading dex files.
         this.sharedLibraryLoaders = sharedLibraryLoaders == null
                 ? null
                 : Arrays.copyOf(sharedLibraryLoaders, sharedLibraryLoaders.length);
-        this.pathList = new DexPathList(this, dexPath, librarySearchPath, null, isTrusted);
+        this.pathList = new DexPathList(this, dexPath, librarySearchPath, null,
+                isTrusted, assumeImmutable);
 
         this.sharedLibraryLoadersAfter = sharedLibraryLoadersAfter == null
                 ? null
@@ -269,7 +300,12 @@ public class BaseDexClassLoader extends ClassLoader {
     @Hide
     @UnsupportedAppUsage
     public void addDexPath(String dexPath, boolean isTrusted) {
-        pathList.addDexPath(dexPath, null /*optimizedDirectory*/, isTrusted);
+        addDexPath(dexPath, isTrusted, isTrusted);
+    }
+
+    @Hide
+    public void addDexPath(String dexPath, boolean isTrusted, boolean assumeImmutable) {
+        pathList.addDexPath(dexPath, null /*optimizedDirectory*/, isTrusted, assumeImmutable);
     }
 
     /**
