@@ -28,8 +28,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Vector;
+import java.util.Collection;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import tests.support.DatabaseCreator;
@@ -46,7 +49,6 @@ import org.junit.runners.JUnit4;
 @LargeTest
 @RunWith(JUnit4.class)
 public class StressTest {
-    Vector<Connection> vc = new Vector<Connection>();
 
     private static Connection conn;
 
@@ -58,27 +60,24 @@ public class StressTest {
         conn = Support_SQL.getConnection();
         statement = conn.createStatement();
         createTestTables();
-        vc.clear();
     }
 
     @After
     public void tearDown() throws Exception {
-        closeConnections();
-        statement.close();
-        conn.close();
+        try {
+            dropTestTables();
+        } finally {
+            try {
+                statement.close();
+            } finally {
+                conn.close();
+            }
+        }
     }
 
     private void createTestTables() {
         try {
-            DatabaseMetaData meta = conn.getMetaData();
-            ResultSet userTab = meta.getTables(null, null, null, null);
-
-            while (userTab.next()) {
-                String tableName = userTab.getString("TABLE_NAME");
-                if (tableName.equals(DatabaseCreator.TEST_TABLE2)) {
-                    statement.execute(DatabaseCreator.DROP_TABLE2);
-                }
-            }
+            dropTestTables();
             statement.execute(DatabaseCreator.CREATE_TABLE2);
         } catch (SQLException sql) {
             fail("Unexpected SQLException " + sql.toString());
@@ -86,33 +85,20 @@ public class StressTest {
         return;
     }
 
-    private void dropTestTables() {
+    private void dropTestTables() throws SQLException {
+        DatabaseMetaData meta = conn.getMetaData();
+        ResultSet userTab = meta.getTables(null, null, null, null);
         try {
-            statement.execute(DatabaseCreator.DROP_TABLE2);
-        } catch (SQLException sql) {
-            fail("Unexpected SQLException " + sql.toString());
+            while (userTab.next()) {
+                String tableName = userTab.getString("TABLE_NAME");
+                if (tableName.equals(DatabaseCreator.TEST_TABLE2)) {
+                    statement.execute(DatabaseCreator.DROP_TABLE2);
+                }
+            }
+        } finally {
+            userTab.close();
         }
-        return;
     }
-
-//    /**
-//     * @see junit.framework.TestCase#setUp()
-//     */
-//    @Override
-//    protected void setUp() throws Exception {
-//        super.setUp();
-//        vc.clear();
-//    }
-//
-//    /**
-//     * @see junit.framework.TestCase#tearDown()
-//     */
-//    @Override
-//    protected void tearDown() throws Exception {
-//        closeConnections();
-//        statement.execute("DELETE FROM " + DatabaseCreator.TEST_TABLE2);
-//        super.tearDown();
-//    }
 
     /**
      * StressTest#testManyConnectionsUsingOneThread(). Create many
@@ -120,13 +106,16 @@ public class StressTest {
      */
     @Test
     public void testManyConnectionsUsingOneThread() {
+        Collection<Connection> connections = new ConcurrentLinkedQueue<>();
         try {
             int maxConnections = getConnectionNum();
-            openConnections(maxConnections);
+            openConnections(maxConnections, connections);
             assertEquals("Incorrect number of created connections",
-                    maxConnections, vc.size());
+                    maxConnections, connections.size());
         } catch (Exception e) {
             fail("Unexpected Exception " + e.toString());
+        } finally {
+            closeConnections(connections);
         }
     }
 
@@ -137,26 +126,35 @@ public class StressTest {
     @Test
     public void testManyConnectionsUsingManyThreads() {
         int numTasks = getConnectionNum();
-
+        Collection<Connection> connections = new ConcurrentLinkedQueue<>();
+        Collection<Throwable> failures = new ConcurrentLinkedQueue<>();
         ThreadPool threadPool = new ThreadPool(numTasks);
 
-        // run example tasks
-        for (int i = 0; i < numTasks; i++) {
-            threadPool.runTask(createTask(i));
-        }
-        // close the pool and wait for all tasks to finish.
-        threadPool.join();
-        assertEquals("Unable to create a connection", numTasks, vc.size());
-        if (numTasks != Support_SQL.sqlMaxConnections) {
-            try {
-                // try to create connection n + 1
-                Connection c = Support_SQL.getConnection();
-                c.close();
-                fail("It is possible to create more than " + numTasks
-                        + "connections");
-            } catch (SQLException sql) {
-                // expected
+        try {
+            // run example tasks
+            for (int i = 0; i < numTasks; i++) {
+                threadPool.runTask(createTask(connections, failures));
             }
+            // close the pool and wait for all tasks to finish.
+            threadPool.join();
+
+            // Assert no failures in threads
+            assertTrue("Unexpected failures in threads: " + failures, failures.isEmpty());
+
+            assertEquals("Unable to create a connection", numTasks, connections.size());
+            if (numTasks != Support_SQL.sqlMaxConnections) {
+                try {
+                    // try to create connection n + 1
+                    Connection c = Support_SQL.getConnection();
+                    c.close();
+                    fail("It is possible to create more than " + numTasks
+                            + "connections");
+                } catch (SQLException sql) {
+                    // expected
+                }
+            }
+        } finally {
+            closeConnections(connections);
         }
     }
 
@@ -166,39 +164,42 @@ public class StressTest {
      */
     @Test
     public void testInsertOfManyRowsUsingOneThread() {
-
         Logger.global
                 .info("java.sql stress test: single thread and many operations.");
         int maxConnections = getConnectionNum();
         Logger.global.info("Opening " + maxConnections + " to database "
                 + Support_SQL.getFilename());
-        openConnections(maxConnections);
+        Collection<Connection> connections = new ConcurrentLinkedQueue<>();
 
-        int tasksPerConnection = Support_SQL.sqlMaxTasks / maxConnections;
-        Logger.global.info("TasksPerConnection =  " + Support_SQL.sqlMaxTasks
-                + " by (maxConnections) " + maxConnections + " = "
-                + tasksPerConnection);
-        int pk = 1;
-        for (int i = 0; i < vc.size(); ++i) {
-            Logger.global.info(" creating " + tasksPerConnection
-                    + "tasks for Connection " + i);
-            Connection c = vc.elementAt(i);
-            for (int j = 0; j < tasksPerConnection; ++j) {
-                insertNewRecord(c, pk++, true);
-            }
-        }
         try {
-            ResultSet rs = statement
-                    .executeQuery("SELECT COUNT(*) as counter FROM "
-                            + DatabaseCreator.TEST_TABLE2);
-            assertTrue("RecordSet is empty", rs.next());
-            assertEquals("Incorrect number of records", tasksPerConnection
-                    * maxConnections, rs.getInt("counter"));
-            rs.close();
-        } catch (SQLException sql) {
-            fail("Unexpected SQLException " + sql.toString());
+            openConnections(maxConnections, connections);
+            int tasksPerConnection = Support_SQL.sqlMaxTasks / maxConnections;
+            Logger.global.info("TasksPerConnection =  " + Support_SQL.sqlMaxTasks
+                    + " by (maxConnections) " + maxConnections + " = "
+                    + tasksPerConnection);
+            int pk = 1;
+            int i = 0;
+            for (Connection c : connections) {
+                Logger.global.info(" creating " + tasksPerConnection
+                        + "tasks for Connection " + i++);
+                for (int j = 0; j < tasksPerConnection; ++j) {
+                    insertNewRecord(c, pk++, true);
+                }
+            }
+            try {
+                ResultSet rs = statement
+                        .executeQuery("SELECT COUNT(*) as counter FROM "
+                                + DatabaseCreator.TEST_TABLE2);
+                assertTrue("RecordSet is empty", rs.next());
+                assertEquals("Incorrect number of records", (long) tasksPerConnection
+                        * maxConnections, rs.getInt("counter"));
+                rs.close();
+            } catch (SQLException sql) {
+                fail("Unexpected SQLException " + sql.toString());
+            }
+        } finally {
+            closeConnections(connections);
         }
-
     }
 
     /**
@@ -217,34 +218,61 @@ public class StressTest {
 
         ThreadPool threadPool = new ThreadPool(numConnections);
         AtomicInteger successfulInserts = new AtomicInteger(0);
+        Collection<Connection> connections = new ConcurrentLinkedQueue<>();
+        Collection<Throwable> failures = new ConcurrentLinkedQueue<>();
 
-        for (int i = 0; i < numConnections; ++i) {
-            Logger.global.info(" creating "+tasksPerConnection+ " tasks for Connection "+i);
-            threadPool.runTask(insertTask(numConnections, i, successfulInserts));
-        }
-        // close the pool and wait for all tasks to finish.
-        threadPool.join();
-        Logger.global.info("All threads joined");
-        assertEquals("Unable to create a connection", numConnections, vc.size());
+        // Latches to synchronize connection and start phases
+        CountDownLatch connectionLatch = new CountDownLatch(numConnections);
+        CountDownLatch startLatch = new CountDownLatch(1);
 
         try {
-            ResultSet rs = statement
-                    .executeQuery("SELECT COUNT(*) as counter FROM "
-                            + DatabaseCreator.TEST_TABLE2);
-            assertTrue("RecordSet is empty", rs.next());
-            Logger.global.info("Counting statement returned");
+            for (int i = 0; i < numConnections; ++i) {
+                Logger.global.info(" creating "+tasksPerConnection+ " tasks for Connection "+i);
+                threadPool.runTask(insertTask(numConnections, i, successfulInserts, connectionLatch, startLatch, connections, failures));
+            }
 
-            int expectedMinInserts = (tasksPerConnection * numConnections) / 2;
-            int actualInserts = rs.getInt("counter");
-            assertEquals("Incorrect number of records", successfulInserts.get(), actualInserts);
-            assertTrue("Too many insertions failed", actualInserts >= expectedMinInserts);
-            rs.close();
-            Logger.global.info("ResultSet closed");
-        } catch (SQLException sql) {
-            fail("Unexpected SQLException " + sql.toString());
+            try {
+                // Wait for all threads to finish their connection attempt
+                connectionLatch.await();
+            } catch (InterruptedException e) {
+                fail("Unexpected InterruptedException: " + e.getMessage());
+            }
 
+            // Assert no failures during connection phase
+            assertTrue("Unexpected failures during connection: " + failures, failures.isEmpty());
+
+            // Assert that all connections were successfully created before starting writes
+            assertEquals("Unable to create a connection", numConnections, connections.size());
+
+            // Signal all threads to start inserting
+            startLatch.countDown();
+
+            // close the pool and wait for all tasks to finish.
+            threadPool.join();
+            Logger.global.info("All threads joined");
+
+            // Assert no failures during insertion phase
+            assertTrue("Unexpected failures during insertion: " + failures, failures.isEmpty());
+
+            try {
+                ResultSet rs = statement
+                        .executeQuery("SELECT COUNT(*) as counter FROM "
+                                + DatabaseCreator.TEST_TABLE2);
+                assertTrue("RecordSet is empty", rs.next());
+                Logger.global.info("Counting statement returned");
+
+                int expectedMinInserts = (tasksPerConnection * numConnections) / 2;
+                int actualInserts = rs.getInt("counter");
+                assertEquals("Incorrect number of records", successfulInserts.get(), actualInserts);
+                assertTrue("Too many insertions failed", actualInserts >= expectedMinInserts);
+                rs.close();
+                Logger.global.info("ResultSet closed");
+            } catch (SQLException sql) {
+                fail("Unexpected SQLException " + sql.toString());
+            }
+        } finally {
+            closeConnections(connections);
         }
-
     }
 
     private int getConnectionNum() {
@@ -264,7 +292,7 @@ public class StressTest {
         return num;
     }
 
-    private void openConnections(int maxConnections) {
+    private void openConnections(int maxConnections, Collection<Connection> connections) {
         int i = 0;
         try {
             for (; i < maxConnections; ++i) {
@@ -273,27 +301,28 @@ public class StressTest {
                     assertEquals("Unable to create a connection",
                             maxConnections, i);
                 }
-                vc.add(c);
+                connections.add(c);
             }
         } catch (SQLException sql) {
             assertEquals("Unable to create a connection", maxConnections, i);
         }
-        return;
     }
 
-    private void closeConnections() {
-        int i = 0;
-        try {
-            for (; i < vc.size(); ++i) {
-                vc.elementAt(i).close();
+    private void closeConnections(Collection<Connection> connections) {
+        int failed = 0;
+        for (Connection c : connections) {
+            try {
+                c.close();
+            } catch (SQLException sql) {
+                Logger.global.warning("Failed to close connection: " + sql.getMessage());
+                failed++;
             }
-        } catch (SQLException sql) {
-            assertEquals("Unable to close a connection", vc.size(), i);
         }
-        return;
+        assertEquals("Some connections failed to close", 0, failed);
     }
 
-    private Runnable createTask(final int taskID) {
+    private Runnable createTask(final Collection<Connection> connections,
+                                final Collection<Throwable> failures) {
         return new Runnable() {
             public void run() {
                 try {
@@ -301,28 +330,45 @@ public class StressTest {
                     if (c == null) {
                         return;
                     }
-                    synchronized (this) {
-                        vc.add(c);
-                    }
+                    connections.add(c);
                 } catch (SQLException sql) {
-                    // nothing to do
+                    Logger.global.log(Level.WARNING, "createTask failed to get connection", sql);
+                    failures.add(sql);
                 }
             }
         };
     }
 
-    private Runnable insertTask(final int numConnections, final int taskID, 
-                                final AtomicInteger counter) {
+    private Runnable insertTask(final int numConnections, final int taskID,
+                                final AtomicInteger counter,
+                                final CountDownLatch connectionLatch,
+                                final CountDownLatch startLatch,
+                                final Collection<Connection> connections,
+                                final Collection<Throwable> failures) {
         return new Runnable() {
             public void run() {
+                Connection c = null;
                 try {
-                    Connection c = Support_SQL.getConnection();
+                    c = Support_SQL.getConnection();
                     if (c == null) {
                         return;
                     }
-                    synchronized (this) {
-                        vc.add(c);
-                    }
+                    connections.add(c);
+                } catch (SQLException sql) {
+                    Logger.global.log(Level.WARNING, "insertTask failed to get connection", sql);
+                    failures.add(sql);
+                } finally {
+                    connectionLatch.countDown();
+                }
+
+                if (c == null) {
+                    return;
+                }
+
+                try {
+                    // Wait for the signal to start inserting
+                    startLatch.await();
+
                     int tasksPerConnection = Support_SQL.sqlMaxTasks
                             / numConnections;
                     for (int i = 0; i < tasksPerConnection; ++i) {
@@ -332,8 +378,8 @@ public class StressTest {
                             counter.incrementAndGet();
                         }
                     }
-                } catch (SQLException sql) {
-                    // do nothing
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                 }
             }
         };

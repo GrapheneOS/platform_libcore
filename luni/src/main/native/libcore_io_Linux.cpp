@@ -1232,12 +1232,11 @@ static jstring Linux_android_fdsan_get_tag_type(JNIEnv* env, jclass, jlong tag) 
 #endif
 }
 
-static jlong Linux_android_fdsan_get_tag_value(JNIEnv* env, jclass, jlong tag) {
+static jlong Linux_nativeAndroid_fdsan_get_tag_value(jlong tag) {
 #if defined(__BIONIC__)
-    UNUSED(env);
     return android_fdsan_get_tag_value(tag);
 #else
-    UNUSED(env, tag);
+    UNUSED(tag);
     return 0;
 #endif
 }
@@ -2824,7 +2823,7 @@ static void Linux_tcsendbreak(JNIEnv* env, jobject, jobject javaFd, jint duratio
   throwIfMinusOne(env, "tcsendbreak", TEMP_FAILURE_RETRY(tcsendbreak(fd, duration)));
 }
 
-static jint Linux_umaskImpl(JNIEnv*, jobject, jint mask) {
+static jint Linux_nativeUmaskImpl(jint mask) {
     return umask(mask);
 }
 
@@ -2883,10 +2882,10 @@ static jint Linux_writev(JNIEnv* env, jobject, jobject javaFd, jobjectArray buff
 static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Linux, accept, "(Ljava/io/FileDescriptor;Ljava/net/SocketAddress;)Ljava/io/FileDescriptor;"),
     NATIVE_METHOD(Linux, access, "(Ljava/lang/String;I)Z"),
-    NATIVE_METHOD(Linux, android_fdsan_exchange_owner_tag, "(Ljava/io/FileDescriptor;JJ)V"),
-    NATIVE_METHOD(Linux, android_fdsan_get_owner_tag, "(Ljava/io/FileDescriptor;)J"),
-    NATIVE_METHOD(Linux, android_fdsan_get_tag_type, "(J)Ljava/lang/String;"),
-    NATIVE_METHOD(Linux, android_fdsan_get_tag_value, "(J)J"),
+    FAST_NATIVE_METHOD(Linux, android_fdsan_exchange_owner_tag, "(Ljava/io/FileDescriptor;JJ)V"),
+    FAST_NATIVE_METHOD(Linux, android_fdsan_get_owner_tag, "(Ljava/io/FileDescriptor;)J"),
+    FAST_NATIVE_METHOD(Linux, android_fdsan_get_tag_type, "(J)Ljava/lang/String;"),
+    CRITICAL_NATIVE_METHOD(Linux, nativeAndroid_fdsan_get_tag_value, "(J)J"),
     NATIVE_METHOD(Linux, android_getaddrinfo, "(Ljava/lang/String;Landroid/system/StructAddrinfo;I)[Ljava/net/InetAddress;"),
     NATIVE_METHOD(Linux, bind, "(Ljava/io/FileDescriptor;Ljava/net/InetAddress;I)V"),
     NATIVE_METHOD_OVERLOAD(Linux, bind, "(Ljava/io/FileDescriptor;Ljava/net/SocketAddress;)V", SocketAddress),
@@ -2918,10 +2917,10 @@ static JNINativeMethod gMethods[] = {
     CRITICAL_NATIVE_METHOD(Linux, nativeGetegid, "()I"),
     CRITICAL_NATIVE_METHOD(Linux, nativeGeteuid, "()I"),
     CRITICAL_NATIVE_METHOD(Linux, nativeGetgid, "()I"),
-    NATIVE_METHOD(Linux, getenv, "(Ljava/lang/String;)Ljava/lang/String;"),
+    FAST_NATIVE_METHOD(Linux, getenv, "(Ljava/lang/String;)Ljava/lang/String;"),
     NATIVE_METHOD(Linux, getnameinfo, "(Ljava/net/InetAddress;I)Ljava/lang/String;"),
     NATIVE_METHOD(Linux, getpeername, "(Ljava/io/FileDescriptor;)Ljava/net/SocketAddress;"),
-    NATIVE_METHOD(Linux, getpgid, "(I)I"),
+    FAST_NATIVE_METHOD(Linux, getpgid, "(I)I"),
     CRITICAL_NATIVE_METHOD(Linux, nativeGetpid, "()I"),
     CRITICAL_NATIVE_METHOD(Linux, nativeGetppid, "()I"),
     NATIVE_METHOD(Linux, getpwnam, "(Ljava/lang/String;)Landroid/system/StructPasswd;"),
@@ -2946,8 +2945,8 @@ static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Linux, ioctlInt, "(Ljava/io/FileDescriptor;I)I"),
     NATIVE_METHOD(Linux, ioctlRet, "(Ljava/io/FileDescriptor;I)I"),
     NATIVE_METHOD(Linux, ioctlMTU, "(Ljava/io/FileDescriptor;Ljava/lang/String;)I"),
-    NATIVE_METHOD(Linux, isatty, "(Ljava/io/FileDescriptor;)Z"),
-    NATIVE_METHOD(Linux, kill, "(II)V"),
+    FAST_NATIVE_METHOD(Linux, isatty, "(Ljava/io/FileDescriptor;)Z"),
+    FAST_NATIVE_METHOD(Linux, kill, "(II)V"),
     NATIVE_METHOD(Linux, lchown, "(Ljava/lang/String;II)V"),
     NATIVE_METHOD(Linux, link, "(Ljava/lang/String;Ljava/lang/String;)V"),
     NATIVE_METHOD(Linux, listen, "(Ljava/io/FileDescriptor;I)V"),
@@ -2994,7 +2993,7 @@ static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Linux, setpgid, "(II)V"),
     NATIVE_METHOD(Linux, setregid, "(II)V"),
     NATIVE_METHOD(Linux, setreuid, "(II)V"),
-    NATIVE_METHOD(Linux, setsid, "()I"),
+    FAST_NATIVE_METHOD(Linux, setsid, "()I"),
     NATIVE_METHOD(Linux, setsockoptByte, "(Ljava/io/FileDescriptor;III)V"),
     NATIVE_METHOD(Linux, setsockoptIfreq, "(Ljava/io/FileDescriptor;IILjava/lang/String;)V"),
     NATIVE_METHOD(Linux, setsockoptInt, "(Ljava/io/FileDescriptor;III)V"),
@@ -3010,13 +3009,13 @@ static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Linux, splice, "(Ljava/io/FileDescriptor;Landroid/system/Int64Ref;Ljava/io/FileDescriptor;Landroid/system/Int64Ref;JI)J"),
     NATIVE_METHOD(Linux, stat, "(Ljava/lang/String;)Landroid/system/StructStat;"),
     NATIVE_METHOD(Linux, statvfs, "(Ljava/lang/String;)Landroid/system/StructStatVfs;"),
-    NATIVE_METHOD(Linux, strerror, "(I)Ljava/lang/String;"),
-    NATIVE_METHOD(Linux, strsignal, "(I)Ljava/lang/String;"),
+    FAST_NATIVE_METHOD(Linux, strerror, "(I)Ljava/lang/String;"),
+    FAST_NATIVE_METHOD(Linux, strsignal, "(I)Ljava/lang/String;"),
     NATIVE_METHOD(Linux, symlink, "(Ljava/lang/String;Ljava/lang/String;)V"),
-    NATIVE_METHOD(Linux, sysconf, "(I)J"),
+    FAST_NATIVE_METHOD(Linux, sysconf, "(I)J"),
     NATIVE_METHOD(Linux, tcdrain, "(Ljava/io/FileDescriptor;)V"),
     NATIVE_METHOD(Linux, tcsendbreak, "(Ljava/io/FileDescriptor;I)V"),
-    NATIVE_METHOD(Linux, umaskImpl, "(I)I"),
+    CRITICAL_NATIVE_METHOD(Linux, nativeUmaskImpl, "(I)I"),
     NATIVE_METHOD(Linux, uname, "()Landroid/system/StructUtsname;"),
     NATIVE_METHOD(Linux, unlink, "(Ljava/lang/String;)V"),
     NATIVE_METHOD(Linux, unsetenv, "(Ljava/lang/String;)V"),

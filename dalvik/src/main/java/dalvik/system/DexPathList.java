@@ -136,6 +136,12 @@ public final class DexPathList {
 
     DexPathList(ClassLoader definingContext, String dexPath,
             String librarySearchPath, File optimizedDirectory, boolean isTrusted) {
+        this(definingContext, dexPath, librarySearchPath, optimizedDirectory, isTrusted, isTrusted);
+    }
+
+    DexPathList(ClassLoader definingContext, String dexPath,
+            String librarySearchPath, File optimizedDirectory, boolean isTrusted,
+            boolean assumeImmutable) {
         if (definingContext == null) {
             throw new NullPointerException("definingContext == null");
         }
@@ -164,7 +170,7 @@ public final class DexPathList {
         ArrayList<IOException> suppressedExceptions = new ArrayList<IOException>();
         // save dexPath for BaseDexClassLoader
         this.dexElements = makeDexElements(splitDexPath(dexPath), optimizedDirectory,
-                                           suppressedExceptions, definingContext, isTrusted);
+                suppressedExceptions, definingContext, isTrusted, assumeImmutable);
 
         // Native libraries may exist in both the system and
         // application library paths, and we use this search order:
@@ -216,9 +222,15 @@ public final class DexPathList {
     }
 
     public void addDexPath(String dexPath, File optimizedDirectory, boolean isTrusted) {
+        addDexPath(dexPath, optimizedDirectory, isTrusted, isTrusted);
+    }
+
+    @Hide
+    public void addDexPath(String dexPath, File optimizedDirectory, boolean isTrusted,
+            boolean assumeImmutable) {
         final List<IOException> suppressedExceptionList = new ArrayList<IOException>();
         final Element[] newElements = makeDexElements(splitDexPath(dexPath), optimizedDirectory,
-                suppressedExceptionList, definingContext, isTrusted);
+                suppressedExceptionList, definingContext, isTrusted, assumeImmutable);
 
         if (newElements != null && newElements.length > 0) {
             dexElements = concat(Element.class, dexElements, newElements);
@@ -367,6 +379,13 @@ public final class DexPathList {
 
     private static Element[] makeDexElements(List<File> files, File optimizedDirectory,
             List<IOException> suppressedExceptions, ClassLoader loader, boolean isTrusted) {
+        return makeDexElements(files, optimizedDirectory, suppressedExceptions, loader,
+                isTrusted, isTrusted);
+    }
+
+    private static Element[] makeDexElements(List<File> files, File optimizedDirectory,
+            List<IOException> suppressedExceptions, ClassLoader loader, boolean isTrusted,
+            boolean assumeImmutable) {
       Element[] elements = new Element[files.size()];
       int elementsPos = 0;
       /*
@@ -405,11 +424,10 @@ public final class DexPathList {
                        */
                       suppressedExceptions.add(suppressed);
                   }
-
                   if (dex == null) {
-                      elements[elementsPos++] = new Element(file);
+                      elements[elementsPos++] = new Element(file, assumeImmutable);
                   } else {
-                      elements[elementsPos++] = new Element(dex, file);
+                      elements[elementsPos++] = new Element(dex, file, assumeImmutable);
                   }
               }
               if (dex != null && isTrusted) {
@@ -665,6 +683,7 @@ public final class DexPathList {
 
         private ClassPathURLStreamHandler urlHandler;
         private boolean initialized;
+        private final boolean assumeImmutable;
 
         /**
          * Element encapsulates a dex file. This may be a plain dex file (in which case dexZipPath
@@ -672,6 +691,10 @@ public final class DexPathList {
          */
         @UnsupportedAppUsage
         public Element(DexFile dexFile, File dexZipPath) {
+            this(dexFile, dexZipPath, false);
+        }
+
+        public Element(DexFile dexFile, File dexZipPath, boolean assumeImmutable) {
             if (dexFile == null && dexZipPath == null) {
                 throw new NullPointerException("Either dexFile or path must be non-null");
             }
@@ -679,14 +702,19 @@ public final class DexPathList {
             this.path = dexZipPath;
             // Do any I/O in the constructor so we don't have to do it elsewhere, eg. toString().
             this.pathIsDirectory = (path == null) ? null : path.isDirectory();
+            this.assumeImmutable = assumeImmutable;
         }
 
         public Element(DexFile dexFile) {
-            this(dexFile, null);
+            this(dexFile, null, false);
         }
 
         public Element(File path) {
-            this(null, path);
+            this(null, path, false);
+        }
+
+        public Element(File path, boolean assumeImmutable) {
+            this(null, path, assumeImmutable);
         }
 
         /**
@@ -747,10 +775,14 @@ public final class DexPathList {
             }
 
             try {
-                // Disable zip path validation for loading APKs as it does not pose a risk of the
-                // zip path traversal vulnerability.
+                // Disable zip path validation for loading APKs. Primary APKs are loaded from
+                // system-controlled paths, which does not pose a risk of the zip path traversal
+                // (Zip Slip) vulnerability.
+                // We use the propagated assumeImmutable flag because while primary APKs are
+                // immutable, this class loader can also load secondary dex files from app-writable
+                // directories, which are not immutable.
                 urlHandler = new ClassPathURLStreamHandler(path.getPath(),
-                        /* enableZipPathValidator */ false);
+                        /* enableZipPathValidator */ false, assumeImmutable);
             } catch (IOException ioe) {
                 /*
                  * Note: ZipException (a subclass of IOException)

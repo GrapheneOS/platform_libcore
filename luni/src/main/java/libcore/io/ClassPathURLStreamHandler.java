@@ -30,6 +30,7 @@ import java.net.URLConnection;
 import java.net.URLStreamHandler;
 import java.util.jar.JarFile;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import sun.net.www.ParseUtil;
 import sun.net.www.protocol.jar.Handler;
 
@@ -45,13 +46,20 @@ public class ClassPathURLStreamHandler extends Handler {
   private final JarFile jarFile;
 
   public ClassPathURLStreamHandler(String jarFileName) throws IOException {
-    this(jarFileName, /* enableZipPathValidator */ true);
+    this(jarFileName, /* enableZipPathValidator */ true, /* assumeImmutable= */ false);
   }
 
   @Hide
   public ClassPathURLStreamHandler(String jarFileName, boolean enableZipPathValidator) throws
           IOException {
-    jarFile = new JarFile(jarFileName, enableZipPathValidator, /* verify */ true);
+    this(jarFileName, enableZipPathValidator, /* assumeImmutable= */ false);
+  }
+
+  @Hide
+  public ClassPathURLStreamHandler(String jarFileName, boolean enableZipPathValidator,
+          boolean assumeImmutable) throws IOException {
+    jarFile = new JarFile(new File(jarFileName), enableZipPathValidator,
+            /* verify */ true, ZipFile.OPEN_READ, assumeImmutable);
 
     // File.toURI() is compliant with RFC 1738 in always creating absolute path names. If we
     // construct the URL by concatenating strings, we might end up with illegal URLs for relative
@@ -153,7 +161,9 @@ public class ClassPathURLStreamHandler extends Handler {
       if (useCachedJarFile) {
         connectionJarFile = jarFile;
       } else {
-        connectionJarFile = new JarFile(jarFile.getName());
+        connectionJarFile = new JarFile(new File(jarFile.getName()),
+                /* enableZipPathValidator= */ true, /* verify= */ true,
+                ZipFile.OPEN_READ, jarFile.assumeImmutable());
       }
       return connectionJarFile;
     }
