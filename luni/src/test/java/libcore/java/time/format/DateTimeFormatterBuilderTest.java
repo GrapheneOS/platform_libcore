@@ -27,10 +27,12 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.TextStyle;
 import java.time.temporal.TemporalQueries;
+import java.time.chrono.IsoChronology;
 import java.util.Locale;
 import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.fail;
 
 /**
@@ -115,5 +117,21 @@ public class DateTimeFormatterBuilderTest {
         // "America/Los_Angeles" is expected because the zone is in the preferred set.
         assertEquals(ZoneId.of("America/Los_Angeles"),
                 formatter.parse("Pacific Time").query(TemporalQueries.zoneId()));
+    }
+
+    @Test
+    public void test_appendLocalized() {
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                .appendLocalized("yMd")
+                .toFormatter(Locale.US);
+        LocalDate date = LocalDate.of(2026, 6, 29);
+        assertEquals("6/29/2026", date.format(formatter));
+    }
+
+    @Test
+    public void test_getLocalizedDateTimePattern_String() {
+        String pattern = DateTimeFormatterBuilder.getLocalizedDateTimePattern(
+                "yMd", IsoChronology.INSTANCE, Locale.US);
+        assertEquals("M/d/y", pattern);
     }
 }

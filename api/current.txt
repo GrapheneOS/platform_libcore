@@ -11773,6 +11773,7 @@ package java.time {
     method public java.time.temporal.ValueRange range(java.time.temporal.TemporalField);
     method public long toEpochMilli();
     method public java.time.Instant truncatedTo(java.time.temporal.TemporalUnit);
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") @NonNull public java.time.Duration until(@NonNull java.time.Instant);
     method public long until(java.time.temporal.Temporal, java.time.temporal.TemporalUnit);
     method public java.time.Instant with(java.time.temporal.TemporalAdjuster);
     method public java.time.Instant with(java.time.temporal.TemporalField, long);
@@ -12889,6 +12890,7 @@ package java.time.format {
     method public static java.time.format.DateTimeFormatter ofLocalizedDate(java.time.format.FormatStyle);
     method public static java.time.format.DateTimeFormatter ofLocalizedDateTime(java.time.format.FormatStyle);
     method public static java.time.format.DateTimeFormatter ofLocalizedDateTime(java.time.format.FormatStyle, java.time.format.FormatStyle);
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") @NonNull public static java.time.format.DateTimeFormatter ofLocalizedPattern(@NonNull String);
     method public static java.time.format.DateTimeFormatter ofLocalizedTime(java.time.format.FormatStyle);
     method public static java.time.format.DateTimeFormatter ofPattern(String);
     method public static java.time.format.DateTimeFormatter ofPattern(String, java.util.Locale);
@@ -12937,6 +12939,7 @@ package java.time.format {
     method public java.time.format.DateTimeFormatterBuilder appendInstant(int);
     method public java.time.format.DateTimeFormatterBuilder appendLiteral(char);
     method public java.time.format.DateTimeFormatterBuilder appendLiteral(String);
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") @NonNull public java.time.format.DateTimeFormatterBuilder appendLocalized(@NonNull String);
     method public java.time.format.DateTimeFormatterBuilder appendLocalized(java.time.format.FormatStyle, java.time.format.FormatStyle);
     method public java.time.format.DateTimeFormatterBuilder appendLocalizedOffset(java.time.format.TextStyle);
     method public java.time.format.DateTimeFormatterBuilder appendOffset(String, String);
@@ -12956,6 +12959,7 @@ package java.time.format {
     method public java.time.format.DateTimeFormatterBuilder appendZoneRegionId();
     method public java.time.format.DateTimeFormatterBuilder appendZoneText(java.time.format.TextStyle);
     method public java.time.format.DateTimeFormatterBuilder appendZoneText(java.time.format.TextStyle, java.util.Set<java.time.ZoneId>);
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") @NonNull public static String getLocalizedDateTimePattern(@NonNull String, @NonNull java.time.chrono.Chronology, @NonNull java.util.Locale);
     method public static String getLocalizedDateTimePattern(java.time.format.FormatStyle, java.time.format.FormatStyle, java.time.chrono.Chronology, java.util.Locale);
     method public java.time.format.DateTimeFormatterBuilder optionalEnd();
     method public java.time.format.DateTimeFormatterBuilder optionalStart();
