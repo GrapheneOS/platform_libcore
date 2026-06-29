@@ -38,6 +38,7 @@ import android.system.StructUcred;
 import android.system.StructUtsname;
 
 import dalvik.annotation.optimization.CriticalNative;
+import dalvik.annotation.optimization.FastNative;
 
 import java.io.FileDescriptor;
 import java.io.InterruptedIOException;
@@ -65,10 +66,18 @@ public final class Linux implements Os {
     public native void chown(String path, int uid, int gid) throws ErrnoException;
 
     public native void close(FileDescriptor fd) throws ErrnoException;
+    @FastNative
     public native void android_fdsan_exchange_owner_tag(FileDescriptor fd, long previousOwnerId, long newOwnerId);
+    @FastNative
     public native long android_fdsan_get_owner_tag(FileDescriptor fd);
+    @FastNative
     public native String android_fdsan_get_tag_type(long tag);
-    public native long android_fdsan_get_tag_value(long tag);
+    @CriticalNative
+    private static native long nativeAndroid_fdsan_get_tag_value(long tag);
+    @Override
+    public long android_fdsan_get_tag_value(long tag) {
+        return nativeAndroid_fdsan_get_tag_value(tag);
+    }
 
     public native void connect(FileDescriptor fd, InetAddress address, int port) throws ErrnoException, SocketException;
     public native void connect(FileDescriptor fd, SocketAddress address) throws ErrnoException, SocketException;
@@ -106,10 +115,12 @@ public final class Linux implements Os {
     public int getgid() {
         return nativeGetgid();
     }
+    @FastNative
     public native String getenv(String name);
     public native String getnameinfo(InetAddress address, int flags) throws GaiException;
     public native SocketAddress getpeername(FileDescriptor fd) throws ErrnoException;
 
+    @FastNative
     public native int getpgid(int pid) throws ErrnoException;
     @CriticalNative
     private static native int nativeGetpid();
@@ -155,7 +166,9 @@ public final class Linux implements Os {
     public native int ioctlInt(FileDescriptor fd, int cmd) throws ErrnoException;
     public native int ioctlRet(FileDescriptor fd, int cmd) throws ErrnoException;
     public native int ioctlMTU(FileDescriptor fd, String interfaceName) throws ErrnoException;
+    @FastNative
     public native boolean isatty(FileDescriptor fd);
+    @FastNative
     public native void kill(int pid, int signal) throws ErrnoException;
     public native void lchown(String path, int uid, int gid) throws ErrnoException;
     public native void link(String oldPath, String newPath) throws ErrnoException;
@@ -291,6 +304,7 @@ public final class Linux implements Os {
     public native void setpgid(int pid, int pgid) throws ErrnoException;
     public native void setregid(int rgid, int egid) throws ErrnoException;
     public native void setreuid(int ruid, int euid) throws ErrnoException;
+    @FastNative
     public native int setsid() throws ErrnoException;
     public native void setsockoptByte(FileDescriptor fd, int level, int option, int value) throws ErrnoException;
     public native void setsockoptIfreq(FileDescriptor fd, int level, int option, String value) throws ErrnoException;
@@ -307,20 +321,24 @@ public final class Linux implements Os {
     public native long splice(FileDescriptor fdIn, Int64Ref offIn, FileDescriptor fdOut, Int64Ref offOut, long len, int flags) throws ErrnoException;
     public native StructStat stat(String path) throws ErrnoException;
     public native StructStatVfs statvfs(String path) throws ErrnoException;
+    @FastNative
     public native String strerror(int errno);
+    @FastNative
     public native String strsignal(int signal);
     public native void symlink(String oldPath, String newPath) throws ErrnoException;
 
+    @FastNative
     public native long sysconf(int name); // throws ErrnoException;
     public native void tcdrain(FileDescriptor fd) throws ErrnoException;
     public native void tcsendbreak(FileDescriptor fd, int duration) throws ErrnoException;
+    @CriticalNative
+    private static native int nativeUmaskImpl(int mask);
     public int umask(int mask) {
         if ((mask & 0777) != mask) {
             throw new IllegalArgumentException("Invalid umask: " + mask);
         }
-        return umaskImpl(mask);
+        return nativeUmaskImpl(mask);
     }
-    private native int umaskImpl(int mask);
     public native StructUtsname uname();
     public native void unlink(String pathname) throws ErrnoException;
     public native void unsetenv(String name) throws ErrnoException;
