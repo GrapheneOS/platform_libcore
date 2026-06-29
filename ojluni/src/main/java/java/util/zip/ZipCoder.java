@@ -117,6 +117,8 @@ class ZipCoder {
     // On an error, this function will throw CharacterCodingException while the
     // UTF8ZipCoder override will throw IllegalArgumentException, so we declare
     // throws Exception to keep things simple.
+    // Android-changed: Use hashCharBuffer helper to share hashing logic.
+    /*
     int checkedHash(byte[] a, int off, int len) throws Exception {
         if (len == 0) {
             return 0;
@@ -133,6 +135,46 @@ class ZipCoder {
         }
         if (limit > 0 && decoded[limit - 1] != '/') {
             h = 31 * h + '/';
+        }
+        return h;
+    }
+    */
+    int checkedHash(byte[] a, int off, int len) throws Exception {
+        if (len == 0) {
+            return 0;
+        }
+        return hashCharBuffer(decoder().decode(ByteBuffer.wrap(a, off, len)));
+    }
+
+    // Android-added: overload for DirectByteBuffer to support mmap (b/514725100).
+    int checkedHash(DirectByteBuffer bb, int off, int len) throws Exception {
+        if (len == 0) {
+            return 0;
+        }
+        return hashCharBuffer(decoder().decode(bb.slice(off, len)));
+    }
+
+    // Android-added: hashCharBuffer helper with safety check for non-array backed buffers.
+    private int hashCharBuffer(CharBuffer cb) {
+        int h = 0;
+        int len = cb.remaining();
+        char[] decoded = cb.hasArray() ? cb.array() : null;
+        if (decoded != null) {
+            int offset = cb.arrayOffset() + cb.position();
+            for (int i = 0; i < len; i++) {
+                h = 31 * h + decoded[offset + i];
+            }
+            if (len > 0 && decoded[offset + len - 1] != '/') {
+                h = 31 * h + '/';
+            }
+        } else {
+            int pos = cb.position();
+            for (int i = 0; i < len; i++) {
+                h = 31 * h + cb.get(pos + i);
+            }
+            if (len > 0 && cb.get(pos + len - 1) != '/') {
+                h = 31 * h + '/';
+            }
         }
         return h;
     }
@@ -271,6 +313,36 @@ class ZipCoder {
             }
 
             if (a[end - 1] != '/') {
+                h = 31 * h + '/';
+            }
+            return h;
+        }
+
+        // Android-added: overload for DirectByteBuffer to support mmap (b/514725100).
+        @Override
+        int checkedHash(DirectByteBuffer bb, int off, int len) throws Exception {
+            if (len == 0) {
+                return 0;
+            }
+
+            int end = off + len;
+            int h = 0;
+            int curr = off;
+            while (curr < end) {
+                byte b = bb.get(curr);
+                if (b >= 0) {
+                    // ASCII, keep going
+                    h = 31 * h + b;
+                    curr++;
+                } else {
+                    // Non-ASCII, fall back to decoding a String
+                    byte[] bytes = new byte[len];
+                    bb.get(off, bytes, 0, len);
+                    return hash(new String(bytes, 0, len, StandardCharsets.UTF_8));
+                }
+            }
+
+            if (bb.get(end - 1) != '/') {
                 h = 31 * h + '/';
             }
             return h;

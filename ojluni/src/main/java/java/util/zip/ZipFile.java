@@ -34,7 +34,13 @@ import java.io.File;
 import java.io.RandomAccessFile;
 import java.io.UncheckedIOException;
 import java.lang.ref.Cleaner.Cleanable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.DirectByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel.MapMode;
 import java.nio.charset.Charset;
+import sun.nio.ch.FileChannelImpl;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
@@ -59,6 +65,7 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.TreeSet;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 import java.util.jar.JarEntry;
@@ -261,6 +268,13 @@ public class ZipFile implements ZipConstants, Closeable {
     @android.annotation.Hide
     public ZipFile(File file, int mode, Charset charset, boolean enableZipPathValidator)
             throws IOException {
+        this(file, mode, charset, enableZipPathValidator, /* assumeImmutable= */ false);
+    }
+
+    // Android-added: added constructor with assumeImmutable argument.
+    @android.annotation.Hide
+    public ZipFile(File file, int mode, Charset charset, boolean enableZipPathValidator,
+            boolean assumeImmutable) throws IOException {
         if (((mode & OPEN_READ) == 0) ||
             ((mode & ~(OPEN_READ | OPEN_DELETE)) != 0)) {
             throw new IllegalArgumentException("Illegal mode: 0x"+
@@ -286,11 +300,12 @@ public class ZipFile implements ZipConstants, Closeable {
         // Android-removed: Skip perf counters.
         // long t0 = System.nanoTime();
 
-        // Android-changed: pass isZipPathValidatorEnabled flag.
+        // Android-changed: pass isZipPathValidatorEnabled and assumeImmutable flags.
         // this.res = new CleanableResource(this, ZipCoder.get(charset), file, mode);
         boolean isZipPathValidatorEnabled = enableZipPathValidator && !ZipPathValidator.isClear();
         this.res = new CleanableResource(
-                this, ZipCoder.get(charset), file, mode, isZipPathValidatorEnabled);
+                this, ZipCoder.get(charset), file, mode, isZipPathValidatorEnabled,
+                assumeImmutable);
 
         // Android-removed: Skip perf counters.
         // PerfCounter.getZipFileOpenTime().addElapsedTimeFrom(t0);
@@ -528,6 +543,16 @@ public class ZipFile implements ZipConstants, Closeable {
         return name;
     }
 
+    // Android-added: added assumeImmutable method.
+    /**
+     * Returns true if this ZipFile is assumed to be immutable.
+     */
+    @android.annotation.Hide
+    public boolean assumeImmutable() {
+        CleanableResource res = this.res;
+        return res != null && res.zsrc != null && res.zsrc.assumeImmutable;
+    }
+
     private class ZipEntryIterator<T extends ZipEntry>
             implements Enumeration<T>, Iterator<T> {
 
@@ -644,7 +669,9 @@ public class ZipFile implements ZipConstants, Closeable {
     }
 
     private String getEntryName(int pos) {
-        byte[] cen = res.zsrc.cen;
+        // Android-changed: cen is now DirectByteBuffer.
+        // byte[] cen = res.zsrc.cen;
+        DirectByteBuffer cen = res.zsrc.cen;
         int nlen = CENNAM(cen, pos);
         ZipCoder zc = res.zsrc.zipCoderForPos(pos);
         return zc.toString(cen, pos + CENHDR, nlen);
@@ -691,7 +718,9 @@ public class ZipFile implements ZipConstants, Closeable {
 
     /* Check ensureOpen() before invoking this method */
     private ZipEntry getZipEntry(String name, int pos) {
-        byte[] cen = res.zsrc.cen;
+        // Android-changed: cen is now DirectByteBuffer.
+        // byte[] cen = res.zsrc.cen;
+        DirectByteBuffer cen = res.zsrc.cen;
         int nlen = CENNAM(cen, pos);
         int elen = CENEXT(cen, pos);
         int clen = CENCOM(cen, pos);
@@ -731,7 +760,11 @@ public class ZipFile implements ZipConstants, Closeable {
 
         if (elen != 0) {
             int start = pos + CENHDR + nlen;
-            e.setExtra0(Arrays.copyOfRange(cen, start, start + elen), true, false);
+            // Android-changed: cen is now ByteBuffer.
+            // e.setExtra0(Arrays.copyOfRange(cen, start, start + elen), true, false);
+            byte[] extra = new byte[elen];
+            cen.get(start, extra, 0, elen);
+            e.setExtra0(extra, true, false);
         }
         if (clen != 0) {
             int start = pos + CENHDR + nlen + elen;
@@ -769,20 +802,31 @@ public class ZipFile implements ZipConstants, Closeable {
 
         Source zsrc;
 
+        // Android-changed: Call 6-arg constructor.
         CleanableResource(ZipFile zf, ZipCoder zc, File file, int mode) throws IOException {
-            this(zf, zc, file, mode, false);
+            this(zf, zc, file, mode, false, false);
         }
 
         // Android-added: added extra enableZipPathValidator argument.
         CleanableResource(ZipFile zf, ZipCoder zc, File file,
                 int mode, boolean enableZipPathValidator) throws IOException {
+            this(zf, zc, file, mode, enableZipPathValidator, false);
+        }
+
+        // BEGIN Android-added: added 6-arg constructor with assumeImmutable.
+        CleanableResource(ZipFile zf, ZipCoder zc, File file,
+                int mode, boolean enableZipPathValidator,
+                boolean assumeImmutable) throws IOException {
             this.cleanable = CleanerFactory.cleaner().register(zf, this);
             this.istreams = Collections.newSetFromMap(new WeakHashMap<>());
             this.inflaterCache = new ArrayDeque<>();
-            this.zsrc = Source.get(file, (mode & OPEN_DELETE) != 0, zc, enableZipPathValidator);
+            // Android-changed: pass assumeImmutable flag. Wrap line to keep under 100 chars.
+            this.zsrc = Source.get(file, (mode & OPEN_DELETE) != 0, zc,
+                    enableZipPathValidator, assumeImmutable);
             // Android-added: CloseGuard support.
             this.guard.open("ZipFile.close");
         }
+        // END Android-added: added 6-arg constructor with assumeImmutable.
 
         void clean() {
             cleanable.clean();
@@ -930,8 +974,12 @@ public class ZipFile implements ZipConstants, Closeable {
         private   long startingPos; // Start position for the entry data
         protected long rem;     // number of remaining bytes within entry
         protected long size;    // uncompressed size of this entry
+        private final int cenpos; // Android-added: Store CEN header offset for verification
 
-        ZipFileInputStream(byte[] cen, int cenpos) {
+        // Android-changed: cen is now DirectByteBuffer.
+        // ZipFileInputStream(byte[] cen, int cenpos) {
+        ZipFileInputStream(DirectByteBuffer cen, int cenpos) {
+            this.cenpos = cenpos;
             rem = CENSIZ(cen, cenpos);
             size = CENLEN(cen, cenpos);
             pos = CENOFF(cen, cenpos);
@@ -944,7 +992,9 @@ public class ZipFile implements ZipConstants, Closeable {
             pos = - (pos + ZipFile.this.res.zsrc.locpos);
         }
 
-        private void checkZIP64(byte[] cen, int cenpos) {
+        // Android-changed: cen is now DirectByteBuffer.
+        // private void checkZIP64(byte[] cen, int cenpos) {
+        private void checkZIP64(DirectByteBuffer cen, int cenpos) {
             int off = cenpos + CENHDR + CENNAM(cen, cenpos);
             int end = off + CENEXT(cen, cenpos);
             while (off + 4 < end) {
@@ -989,16 +1039,55 @@ public class ZipFile implements ZipConstants, Closeable {
          */
         private long initDataOffset() throws IOException {
             if (pos <= 0) {
-                byte[] loc = new byte[LOCHDR];
                 pos = -pos;
-                int len = ZipFile.this.res.zsrc.readFullyAt(loc, 0, loc.length, pos);
+                Source zsrc = ZipFile.this.res.zsrc;
+                if (!zsrc.assumeImmutable) {
+                    Long cachedOffset = zsrc.locDataOffsets.get(cenpos);
+                    if (cachedOffset != null) {
+                        pos = cachedOffset;
+                        startingPos = pos;
+                        return pos;
+                    }
+                }
+
+                byte[] loc = new byte[LOCHDR];
+                int len = zsrc.readFullyAt(loc, 0, loc.length, pos);
                 if (len != LOCHDR) {
                     throw new ZipException("ZipFile error reading zip file");
                 }
                 if (LOCSIG(loc) != LOCSIG) {
                     throw new ZipException("ZipFile invalid LOC header (bad signature)");
                 }
+
+                // BEGIN Android-added: Verify LOC header matches CEN for unsafe paths
+                // (b/514725100).
+                if (!zsrc.assumeImmutable) {
+                    DirectByteBuffer cen = zsrc.cen;
+                    int expectedNameLen = CENNAM(cen, cenpos);
+                    int locNameLen = LOCNAM(loc);
+                    if (locNameLen != expectedNameLen) {
+                        throw new ZipException(
+                                "ZipFile invalid LOC header (inconsistent name length)");
+                    }
+                    // Verify name bytes match
+                    byte[] locName = new byte[locNameLen];
+                    if (zsrc.readFullyAt(locName, 0, locName.length, pos + LOCHDR) != locNameLen) {
+                        throw new ZipException("ZipFile error reading LOC name");
+                    }
+                    for (int i = 0; i < locNameLen; i++) {
+                        if (locName[i] != cen.get(cenpos + CENHDR + i)) {
+                            throw new ZipException(
+                                    "ZipFile invalid LOC header (inconsistent name)");
+                        }
+                    }
+                }
+                // END Android-added: Verify LOC header matches CEN for unsafe paths (b/514725100).
+
                 pos += LOCHDR + LOCNAM(loc) + LOCEXT(loc);
+
+                if (!zsrc.assumeImmutable) {
+                    zsrc.locDataOffsets.put(cenpos, pos);
+                }
                 startingPos = pos; // Save starting position for the entry
             }
             return pos;
@@ -1259,11 +1348,16 @@ public class ZipFile implements ZipConstants, Closeable {
 
         private final Key key;               // the key in files
         private final @Stable ZipCoder zc;   // zip coder used to decode/encode
+        private final boolean assumeImmutable; // Android-added: true if file is in trusted path
+        // Android-added: Cache resolved data offsets for untrusted paths to prevent TOCTOU.
+        private final ConcurrentHashMap<Integer, Long> locDataOffsets;
 
         private int refs = 1;
 
         private RandomAccessFile zfile;      // zfile of the underlying zip file
-        private byte[] cen;                  // CEN & ENDHDR
+        // Android-changed: cen is now DirectByteBuffer
+        // private byte[] cen;
+        private DirectByteBuffer cen;        // CEN & ENDHDR
         private long locpos;                 // position of first LOC header (usually 0)
         private byte[] comment;              // zip file comment
                                              // list of meta entries in META-INF dir
@@ -1295,7 +1389,9 @@ public class ZipFile implements ZipConstants, Closeable {
 
         // Android-added: nameEquals helper for inline duplicate check (b/514725100).
         private boolean nameEquals(int pos1, int pos2) {
-            byte[] cen = this.cen;
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] cen = this.cen;
+            DirectByteBuffer cen = this.cen;
             ZipCoder zc1 = zipCoderForPos(pos1);
             ZipCoder zc2 = zipCoderForPos(pos2);
             if (zc1.equals(zc2)) {
@@ -1307,7 +1403,7 @@ public class ZipFile implements ZipConstants, Closeable {
                 int off1 = pos1 + CENHDR;
                 int off2 = pos2 + CENHDR;
                 for (int i = 0; i < nlen1; i++) {
-                    if (cen[off1 + i] != cen[off2 + i]) {
+                    if (cen.get(off1 + i) != cen.get(off2 + i)) {
                         return false;
                     }
                 }
@@ -1318,7 +1414,6 @@ public class ZipFile implements ZipConstants, Closeable {
             String name2 = zc2.toString(cen, pos2 + CENHDR, CENNAM(cen, pos2));
             return name1.equals(name2);
         }
-
         // Checks the entry at offset pos in the CEN, calculates the Entry values as per above,
         // then returns the length of the entry name.
         // Android-changed: Use cached entries to prevent TOCTOU, and optimize duplicate check
@@ -1327,7 +1422,9 @@ public class ZipFile implements ZipConstants, Closeable {
         private void checkAndAddEntry(int pos, int index, int hash, int nlen, ZipCoder zcp, String name)
             throws ZipException
         {
-            byte[] cen = this.cen;
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] cen = this.cen;
+            DirectByteBuffer cen = this.cen;
             if (CENSIG(cen, pos) != CENSIG) {
                 zerror("invalid CEN header (bad signature)");
             }
@@ -1340,7 +1437,9 @@ public class ZipFile implements ZipConstants, Closeable {
                 zerror("invalid CEN header (bad compression method: " + method + ")");
             }
             int entryPos = pos + CENHDR;
-            if (entryPos + nlen > cen.length - ENDHDR) {
+            // Android-changed: cen is now DirectByteBuffer, use limit() instead of length.
+            // if (entryPos + nlen > cen.length - ENDHDR) {
+            if (entryPos + nlen > cen.limit() - ENDHDR) {
                 zerror("invalid CEN header (bad header size)");
             }
             int elen = CENEXT(cen, pos);
@@ -1404,7 +1503,9 @@ public class ZipFile implements ZipConstants, Closeable {
             }
             // CEN Offset where this Extra field ends
             int extraEndOffset = startingOffset + extraFieldLen;
-            if (extraEndOffset > cen.length) {
+            // Android-changed: cen is now DirectByteBuffer, use limit() instead of length.
+            // if (extraEndOffset > cen.length) {
+            if (extraEndOffset > cen.limit()) {
                 zerror("Invalid CEN header (extra data field size too long)");
             }
             int currentOffset = startingOffset;
@@ -1456,7 +1557,9 @@ public class ZipFile implements ZipConstants, Closeable {
         private void checkZip64ExtraFieldValues(int off, int blockSize, long csize,
                                                 long size)
                 throws ZipException {
-            byte[] cen = this.cen;
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] cen = this.cen;
+            DirectByteBuffer cen = this.cen;
             // if ZIP64_EXTID blocksize == 0, which may occur with some older
             // versions of Apache Ant and Commons Compress, validate csize and size
             // to make sure neither field == ZIP64_MAGICVAL
@@ -1528,36 +1631,48 @@ public class ZipFile implements ZipConstants, Closeable {
         private int[] table;                 // Hash chain heads: indexes into entries
         private int tablelen;                // number of hash heads
 
-        // Android-changed: isZipFilePathValidatorEnabled added as Key part. Key is used as key in
-        // files HashMap, so not including it could lead to opening ZipFile w/o entry names
-        // validation.
+        // Android-changed: isZipFilePathValidatorEnabled and assumeImmutable added as Key part.
+        // Key is used as key in files HashMap, so not including them could lead to opening
+        // ZipFile w/o entry names validation or with incorrect sharing.
         private static class Key {
             final BasicFileAttributes attrs;
             File file;
             final boolean utf8;
-            // Android-added: isZipFilePathValidatorEnabled added as Key part.
             final boolean isZipFilePathValidatorEnabled;
+            // Android-added: assumeImmutable added as Key part.
+            final boolean assumeImmutable;
 
             public Key(File file, BasicFileAttributes attrs, ZipCoder zc) {
-                this(file, attrs, zc, /* isZipFilePathValidatorEnabled= */ false);
+                this(file, attrs, zc, /* isZipFilePathValidatorEnabled= */ false,
+                        /* assumeImmutable= */ false);
             }
 
             // Android-added: added constructor with isZipFilePathValidatorEnabled argument.
             public Key(File file, BasicFileAttributes attrs, ZipCoder zc,
                     boolean isZipFilePathValidatorEnabled) {
+                this(file, attrs, zc, isZipFilePathValidatorEnabled, /* assumeImmutable= */ false);
+            }
+
+            // Android-added: added constructor with isZipFilePathValidatorEnabled and
+            // assumeImmutable arguments.
+            public Key(File file, BasicFileAttributes attrs, ZipCoder zc,
+                    boolean isZipFilePathValidatorEnabled, boolean assumeImmutable) {
                 this.attrs = attrs;
                 this.file = file;
                 this.utf8 = zc.isUTF8();
                 this.isZipFilePathValidatorEnabled = isZipFilePathValidatorEnabled;
+                this.assumeImmutable = assumeImmutable;
             }
 
             public int hashCode() {
                 long t = utf8 ? 0 : Long.MAX_VALUE;
                 t += attrs.lastModifiedTime().toMillis();
-                // Android-changed: include izZipFilePathValidatorEnabled in hash computation.
+                // Android-changed: include isZipFilePathValidatorEnabled and assumeImmutable
+                // in hash computation.
                 // return ((int)(t ^ (t >>> 32))) + file.hashCode();
                 return ((int)(t ^ (t >>> 32))) + file.hashCode()
-                        + Boolean.hashCode(isZipFilePathValidatorEnabled);
+                        + Boolean.hashCode(isZipFilePathValidatorEnabled)
+                        + Boolean.hashCode(assumeImmutable);
             }
 
             public boolean equals(Object obj) {
@@ -1570,6 +1685,10 @@ public class ZipFile implements ZipConstants, Closeable {
                     }
                     // Android-added: include isZipFilePathValidatorEnabled as equality part.
                     if (key.isZipFilePathValidatorEnabled != isZipFilePathValidatorEnabled) {
+                        return false;
+                    }
+                    // Android-added: include assumeImmutable as equality part.
+                    if (key.assumeImmutable != assumeImmutable) {
                         return false;
                     }
                     Object fk = attrs.fileKey();
@@ -1588,17 +1707,16 @@ public class ZipFile implements ZipConstants, Closeable {
          * issues when the VM is configured to use a custom file system provider.
          */
         private static final java.nio.file.FileSystem builtInFS =
-        // Android-changed: Temporary patch until DefaultFileSystemProvider is updated to 17.
-        //         DefaultFileSystemProvider.theFileSystem();
-                FileSystems.getDefault();
+                DefaultFileSystemProvider.theFileSystem();
 
-        // Android-changed: pass izZipFilePathValidatorEnabled argument.
+        // Android-changed: pass isZipPathValidatorEnabled and assumeImmutable arguments.
         // static Source get(File file, boolean toDelete, ZipCoder zc) throws IOException {
         static Source get(File file, boolean toDelete, ZipCoder zc,
-                boolean isZipPathValidatorEnabled) throws IOException {
+                boolean isZipPathValidatorEnabled, boolean assumeImmutable) throws IOException {
             final Key key;
             try {
-                // BEGIN Android-changed: isZipFilePathValidatorEnabled passed as part of Key.
+                // BEGIN Android-changed: pass isZipPathValidatorEnabled and assumeImmutable
+                // as part of Key.
                 /*
                 key = new Key(file,
                         Files.readAttributes(builtInFS.getPath(file.getPath()),
@@ -1606,8 +1724,10 @@ public class ZipFile implements ZipConstants, Closeable {
                 */
                 key = new Key(file,
                         Files.readAttributes(builtInFS.getPath(file.getPath()),
-                                BasicFileAttributes.class), zc, isZipPathValidatorEnabled);
-                // END Android-changed: isZipFilePathValidatorEnabled passed as part of Key.
+                                BasicFileAttributes.class),
+                        zc, isZipPathValidatorEnabled, assumeImmutable);
+                // END Android-changed: pass isZipPathValidatorEnabled and assumeImmutable
+                // as part of Key.
             } catch (InvalidPathException ipe) {
                 throw new IOException(ipe);
             }
@@ -1645,6 +1765,13 @@ public class ZipFile implements ZipConstants, Closeable {
         private Source(Key key, boolean toDelete, ZipCoder zc) throws IOException {
             this.zc = zc;
             this.key = key;
+            // Android-added: Store assumeImmutable from key.
+            this.assumeImmutable = key.assumeImmutable;
+            if (!this.assumeImmutable) {
+                this.locDataOffsets = new ConcurrentHashMap<>();
+            } else {
+                this.locDataOffsets = null;
+            }
             if (toDelete) {
                 // BEGIN Android-changed: we are not targeting Windows, keep else branch only. Also
                 // open file with O_CLOEXEC flag set.
@@ -1837,7 +1964,9 @@ public class ZipFile implements ZipConstants, Closeable {
         // Reads zip file central directory.
         private void initCEN(int knownTotal) throws IOException {
             // Prefer locals for better performance during startup
-            byte[] cen;
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] cen;
+            DirectByteBuffer cen;
             if (knownTotal == -1) {
                 End end = findEND();
                 if (end.endpos == 0) {
@@ -1860,10 +1989,41 @@ public class ZipFile implements ZipConstants, Closeable {
                 if (end.cenlen + ENDHDR >= Integer.MAX_VALUE) {
                     zerror("invalid END header (central directory size too large)");
                 }
-                cen = this.cen = new byte[(int)(end.cenlen + ENDHDR)];
-                if (readFullyAt(cen, 0, cen.length, cenpos) != end.cenlen + ENDHDR) {
-                    zerror("read CEN tables failed");
+                int cenlen = (int) (end.cenlen + ENDHDR);
+                // BEGIN Android-changed: Dual-path CEN access (mmap for trusted,
+                // heap-copy to direct buffer for untrusted) (b/514725100).
+                // cen = this.cen = new byte[(int)(end.cenlen + ENDHDR)];
+                // if (readFullyAt(cen, 0, cen.length, cenpos) != end.cenlen + ENDHDR) {
+                //     zerror("read CEN tables failed");
+                // }
+                if (assumeImmutable) {
+                    FileChannelImpl channel = (FileChannelImpl) zfile.getChannel();
+                    channel.setUninterruptible();
+                    MappedByteBuffer cenBuf = channel.map(MapMode.READ_ONLY, cenpos, cenlen);
+                    cenBuf.order(ByteOrder.LITTLE_ENDIAN);
+                    this.cen = (DirectByteBuffer) cenBuf;
+                } else {
+                    DirectByteBuffer directBuf =
+                            (DirectByteBuffer) ByteBuffer.allocateDirect(cenlen);
+                    byte[] buf = new byte[BUF_SIZE];
+                    long p = cenpos;
+                    int remaining = cenlen;
+                    while (remaining > 0) {
+                        int chunk = Math.min(BUF_SIZE, remaining);
+                        if (readFullyAt(buf, 0, chunk, p) != chunk) {
+                            zerror("read CEN tables failed");
+                        }
+                        directBuf.put(buf, 0, chunk);
+                        p += chunk;
+                        remaining -= chunk;
+                    }
+                    directBuf.rewind();
+                    directBuf.order(ByteOrder.LITTLE_ENDIAN);
+                    this.cen = directBuf;
                 }
+                // END Android-changed: Dual-path CEN access (mmap for trusted,
+                // heap-copy to direct buffer for untrusted) (b/514725100).
+                cen = this.cen;
                 this.total = end.centot;
             } else {
                 cen = this.cen;
@@ -1890,7 +2050,9 @@ public class ZipFile implements ZipConstants, Closeable {
             int idx = 0; // Index into the entries array
             int pos = 0;
             int entryPos = CENHDR;
-            int limit = cen.length - ENDHDR;
+            // Android-changed: cen is now DirectByteBuffer, use limit() instead of length.
+            // int limit = cen.length - ENDHDR;
+            int limit = cen.limit() - ENDHDR;
             manifestNum = 0;
             // Android-added: duplicate entries are not allowed. See CVE-2013-4787 and b/8219321
             // Android-removed: Set<String> entriesNames = new HashSet<>(); // optimized with inline duplicate check
@@ -1934,7 +2096,7 @@ public class ZipFile implements ZipConstants, Closeable {
                 // BEGIN Android-added: don't allow NUL in entry names. We can handle it in Java fine,
                 // but it is of questionable utility as a valid pathname can't contain NUL.
                 for (int nameIdx = 0; nameIdx < nlen; ++nameIdx) {
-                    byte b = cen[pos + CENHDR + nameIdx];
+                    byte b = cen.get(pos + CENHDR + nameIdx);
 
                     if (b == 0) {
                         if (name == null) {
@@ -1994,7 +2156,9 @@ public class ZipFile implements ZipConstants, Closeable {
             } else {
                 metaVersions = EMPTY_META_VERSIONS;
             }
-            if (pos + ENDHDR != cen.length) {
+            // Android-changed: cen is now DirectByteBuffer, use limit() instead of length.
+            // if (pos + ENDHDR != cen.length) {
+            if (pos + ENDHDR != cen.limit()) {
                 zerror("invalid CEN header (bad header size)");
             }
         }
@@ -2070,39 +2234,43 @@ public class ZipFile implements ZipConstants, Closeable {
          * Returns true if the bytes represent a non-directory name
          * beginning with "META-INF/", disregarding ASCII case.
          */
-        private static boolean isMetaName(byte[] name, int off, int len) {
+        // Android-changed: name is now DirectByteBuffer.
+        // private static boolean isMetaName(byte[] name, int off, int len) {
+        private static boolean isMetaName(DirectByteBuffer name, int off, int len) {
             // Use the "oldest ASCII trick in the book":
             // ch | 0x20 == Character.toLowerCase(ch)
             return len > META_INF_LEN       // "META-INF/".length()
-                && name[off + len - 1] != '/'  // non-directory
-                && (name[off++] | 0x20) == 'm'
-                && (name[off++] | 0x20) == 'e'
-                && (name[off++] | 0x20) == 't'
-                && (name[off++] | 0x20) == 'a'
-                && (name[off++]       ) == '-'
-                && (name[off++] | 0x20) == 'i'
-                && (name[off++] | 0x20) == 'n'
-                && (name[off++] | 0x20) == 'f'
-                && (name[off]         ) == '/';
+                && name.get(off + len - 1) != '/'  // non-directory
+                && (name.get(off++) | 0x20) == 'm'
+                && (name.get(off++) | 0x20) == 'e'
+                && (name.get(off++) | 0x20) == 't'
+                && (name.get(off++) | 0x20) == 'a'
+                && (name.get(off++)       ) == '-'
+                && (name.get(off++) | 0x20) == 'i'
+                && (name.get(off++) | 0x20) == 'n'
+                && (name.get(off++) | 0x20) == 'f'
+                && (name.get(off)         ) == '/';
         }
 
         /*
          * Check if the bytes represents a name equals to MANIFEST.MF
          */
+        // Android-changed: cen is now DirectByteBuffer.
         private boolean isManifestName(int off, int len) {
-            byte[] name = cen;
+            // byte[] name = cen;
+            DirectByteBuffer name = cen;
             return (len == 11 // "MANIFEST.MF".length()
-                    && (name[off++] | 0x20) == 'm'
-                    && (name[off++] | 0x20) == 'a'
-                    && (name[off++] | 0x20) == 'n'
-                    && (name[off++] | 0x20) == 'i'
-                    && (name[off++] | 0x20) == 'f'
-                    && (name[off++] | 0x20) == 'e'
-                    && (name[off++] | 0x20) == 's'
-                    && (name[off++] | 0x20) == 't'
-                    && (name[off++]       ) == '.'
-                    && (name[off++] | 0x20) == 'm'
-                    && (name[off]   | 0x20) == 'f');
+                    && (name.get(off++) | 0x20) == 'm'
+                    && (name.get(off++) | 0x20) == 'a'
+                    && (name.get(off++) | 0x20) == 'n'
+                    && (name.get(off++) | 0x20) == 'i'
+                    && (name.get(off++) | 0x20) == 'f'
+                    && (name.get(off++) | 0x20) == 'e'
+                    && (name.get(off++) | 0x20) == 's'
+                    && (name.get(off++) | 0x20) == 't'
+                    && (name.get(off++)       ) == '.'
+                    && (name.get(off++) | 0x20) == 'm'
+                    && (name.get(off)   | 0x20) == 'f');
         }
 
         private boolean isSignatureRelated(int off, int len) {
@@ -2110,28 +2278,36 @@ public class ZipFile implements ZipConstants, Closeable {
             // len is at least META_INF_LENGTH
             // assert isMetaName(name, off, len)
             boolean signatureRelated = false;
-            byte[] name = cen;
-            if (name[off + len - 3] == '.') {
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] name = cen;
+            DirectByteBuffer name = cen;
+            if (name.get(off + len - 3) == '.') {
                 // Check if entry ends with .EC and .SF
-                int b1 = name[off + len - 2] | 0x20;
-                int b2 = name[off + len - 1] | 0x20;
+                int b1 = name.get(off + len - 2) | 0x20;
+                int b2 = name.get(off + len - 1) | 0x20;
                 if ((b1 == 'e' && b2 == 'c') || (b1 == 's' && b2 == 'f')) {
                     signatureRelated = true;
                 }
-            } else if (name[off + len - 4] == '.') {
+            } else if (name.get(off + len - 4) == '.') {
                 // Check if entry ends with .DSA and .RSA
-                int b1 = name[off + len - 3] | 0x20;
-                int b2 = name[off + len - 2] | 0x20;
-                int b3 = name[off + len - 1] | 0x20;
+                int b1 = name.get(off + len - 3) | 0x20;
+                int b2 = name.get(off + len - 2) | 0x20;
+                int b3 = name.get(off + len - 1) | 0x20;
                 if ((b1 == 'r' || b1 == 'd') && b2 == 's' && b3 == 'a') {
                     signatureRelated = true;
                 }
             }
             // Above logic must match SignatureFileVerifier.isBlockOrSF
+            // Android-changed: cen is now DirectByteBuffer, copy to heap bytes for String.
+            // assert(signatureRelated == SignatureFileVerifier
+            //     // Android-changed: use StandardCharsets.
+            //     // .isBlockOrSF(new String(name, off, len, UTF_8.INSTANCE)
+            //     .isBlockOrSF(new String(name, off, len, StandardCharsets.UTF_8)
+            //         .toUpperCase(Locale.ENGLISH)));
+            byte[] bytes = new byte[len];
+            name.get(off, bytes, 0, len);
             assert(signatureRelated == SignatureFileVerifier
-                // Android-changed: use StandardCharsets.
-                // .isBlockOrSF(new String(name, off, len, UTF_8.INSTANCE)
-                .isBlockOrSF(new String(name, off, len, StandardCharsets.UTF_8)
+                .isBlockOrSF(new String(bytes, 0, len, StandardCharsets.UTF_8)
                     .toUpperCase(Locale.ENGLISH)));
             return signatureRelated;
         }
@@ -2143,24 +2319,26 @@ public class ZipFile implements ZipConstants, Closeable {
          * Otherwise, return 0
          */
         private int getMetaVersion(int off, int len) {
-            byte[] name = cen;
+            // Android-changed: cen is now DirectByteBuffer.
+            // byte[] name = cen;
+            DirectByteBuffer name = cen;
             int nend = off + len;
             if (!(len > 10                         // "versions//".length()
-                    && name[off + len - 1] != '/'  // non-directory
-                    && (name[off++] | 0x20) == 'v'
-                    && (name[off++] | 0x20) == 'e'
-                    && (name[off++] | 0x20) == 'r'
-                    && (name[off++] | 0x20) == 's'
-                    && (name[off++] | 0x20) == 'i'
-                    && (name[off++] | 0x20) == 'o'
-                    && (name[off++] | 0x20) == 'n'
-                    && (name[off++] | 0x20) == 's'
-                    && (name[off++]       ) == '/')) {
+                    && name.get(off + len - 1) != '/'  // non-directory
+                    && (name.get(off++) | 0x20) == 'v'
+                    && (name.get(off++) | 0x20) == 'e'
+                    && (name.get(off++) | 0x20) == 'r'
+                    && (name.get(off++) | 0x20) == 's'
+                    && (name.get(off++) | 0x20) == 'i'
+                    && (name.get(off++) | 0x20) == 'o'
+                    && (name.get(off++) | 0x20) == 'n'
+                    && (name.get(off++) | 0x20) == 's'
+                    && (name.get(off++)       ) == '/')) {
                 return 0;
             }
             int version = 0;
             while (off < nend) {
-                final byte c = name[off++];
+                final byte c = name.get(off++);
                 if (c == '/') {
                     return version;
                 }
@@ -2183,7 +2361,9 @@ public class ZipFile implements ZipConstants, Closeable {
          * @param cen copy of the bytes in a zip file's central directory
          * @param size number of bytes in central directory
          */
-        private static int countCENHeaders(byte[] cen, int size) {
+        // Android-changed: cen is now DirectByteBuffer.
+        // private static int countCENHeaders(byte[] cen, int size) {
+        private static int countCENHeaders(DirectByteBuffer cen, int size) {
             int count = 0;
             for (int p = 0;
                  p + CENHDR <= size;

@@ -287,9 +287,13 @@ class ZipUtils {
     // central directory header (CEN) fields
     // BEGIN Android-changed: don't keep CEN bytes in heap memory after initialization.
     static final long CENSIG(byte[] b, int pos) { return LG(b, pos + 0); }
+    static final long CENSIG(DirectByteBuffer b, int pos) { return get32(b, pos + 0); }
     static final int  CENVEM(byte[] b, int pos) { return SH(b, pos + 4); }
     static final int  CENVEM_FA(byte[] b, int pos) { return CH(b, pos + 5); } // file attribute compatibility
-    static final int  CENVEM_FA(DirectByteBuffer b, int pos) { return b.get(pos + 5); } // file attribute compatibility
+    // file attribute compatibility
+    static final int  CENVEM_FA(DirectByteBuffer b, int pos) {
+        return b.get(pos + 5) & 0xff;
+    }
     static final int  CENVER(byte[] b, int pos) { return SH(b, pos + 6); }
     static final int  CENFLG(byte[] b, int pos) { return SH(b, pos + 8); }
     static final int  CENFLG(DirectByteBuffer b, int pos) { return get16(b, pos + 8); }

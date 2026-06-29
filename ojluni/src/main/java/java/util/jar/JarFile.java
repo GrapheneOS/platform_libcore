@@ -32,6 +32,7 @@ import java.util.*;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import java.util.zip.*;
+import java.nio.charset.StandardCharsets;
 import java.security.CodeSigner;
 import java.security.cert.Certificate;
 import java.security.AccessController;
@@ -182,7 +183,14 @@ class JarFile extends ZipFile {
     @android.annotation.Hide
     public JarFile(File file, boolean enableZipPathValidator, boolean verify, int mode) throws
             IOException {
-        super(file, mode, enableZipPathValidator);
+        this(file, enableZipPathValidator, verify, mode, /* assumeImmutable= */ false);
+    }
+
+    // Android-added: New hidden constructor with assumeImmutable parameter.
+    @android.annotation.Hide
+    public JarFile(File file, boolean enableZipPathValidator, boolean verify, int mode,
+            boolean assumeImmutable) throws IOException {
+        super(file, mode, StandardCharsets.UTF_8, enableZipPathValidator, assumeImmutable);
         this.verify = verify;
     }
 
