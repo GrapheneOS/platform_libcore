@@ -48,6 +48,7 @@ import java.util.TimeZone;
  * libcore.util.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class ZoneInfo extends TimeZone {
     private static final long MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
     private static final long MILLISECONDS_PER_400_YEARS =

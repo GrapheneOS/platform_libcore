@@ -26,6 +26,7 @@ import java.util.Map;
  * android.util.LruCache} where that is available.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class BasicLruCache<K, V> {
     @UnsupportedAppUsage
     private final LinkedHashMap<K, V> map;

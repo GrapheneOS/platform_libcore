@@ -21,6 +21,7 @@ import android.annotation.Hide;
  * A wrapper around StatsLog for Libcore.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class LibcoreStatsLog {
     // The atom ID comes from frameworks/proto_logging/stats/atoms.proto
     public static final int RUNTIME_UNSAFE_DCL_REPORTED = 1179;

@@ -21,6 +21,7 @@ import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 
 import java.util.Objects;
 import libcore.util.NonNull;
@@ -36,6 +37,7 @@ import libcore.util.NonNull;
  * Note that this is all best-effort to catch most accidental mistakes and isn't
  * intended to be a perfect mechanism, nor provide any sort of security.
  */
+@RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
 public final class BlockGuard {

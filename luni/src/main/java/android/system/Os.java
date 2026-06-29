@@ -41,6 +41,7 @@ import java.nio.ByteBuffer;
  *
  * <p>The corresponding constants can be found in {@link OsConstants}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class Os {
     private Os() {}
 

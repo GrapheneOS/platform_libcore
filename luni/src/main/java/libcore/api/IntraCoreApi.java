@@ -42,5 +42,6 @@ import java.lang.annotation.Target;
 @IntraCoreApi // @IntraCoreApi is itself part of the intra-core API
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE})
 @Retention(RetentionPolicy.SOURCE)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public @interface IntraCoreApi {
 }

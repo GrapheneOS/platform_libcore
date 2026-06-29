@@ -17,6 +17,7 @@
 package libcore.internal;
 
 import android.annotation.Hide;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 
 /**
  * A pool of string instances. Unlike the {@link String#intern() VM's
@@ -24,6 +25,7 @@ import android.annotation.Hide;
  * It is intended only to save allocations. This class is not thread safe.
  */
 @Hide
+@RavenwoodKeepWholeClass
 public final class StringPool {
 
     private final String[] pool = new String[512];

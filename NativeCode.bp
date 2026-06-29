@@ -79,6 +79,43 @@ cc_library_shared {
     version_script: "libjavacore.map",
 }
 
+// Ravenwood version of libjavacore to make sure the linkage of dependencies are correct.
+// Also define certain flags to workaround ART vs. host JVM differences.
+cc_library_host_shared {
+    name: "libjavacore-ravenwood",
+    visibility: [
+        "//frameworks/base/ravenwood",
+    ],
+    defaults: [
+        "core_native_default_flags",
+        // We don't use core_native_default_libs here because we need to
+        // link libnativehelper_jvm instead of device side libnativehelper.
+    ],
+    cflags: [
+        // Enable this flag so that ScopedUtfChars emulates the ART unicode decoding
+        // behavior on the host JVM. For more info, check the comments in
+        // libnativehelper/header_only_include/nativehelper/scoped_utf_chars.h
+        "-DNATIVE_HELPER_EMULATE_ART_UTF_CHARS=1",
+        // Toggle certain behavior that is only specific to Ravenwood
+        "-DRAVENWOOD",
+    ],
+    srcs: [
+        ":luni_native_srcs",
+        ":libandroidio_srcs",
+    ],
+    shared_libs: [
+        "libbase",
+        "libicu",
+        "liblog",
+    ],
+    static_libs: [
+        "libcrypto_static",
+        "libexpat",
+        "libziparchive",
+        "libnativehelper_jvm",
+    ],
+}
+
 cc_library_shared {
     name: "libandroidio",
     visibility: [

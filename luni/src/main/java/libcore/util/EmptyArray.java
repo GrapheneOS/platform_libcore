@@ -29,6 +29,7 @@ import java.lang.annotation.Annotation;
  * Empty array is immutable. Use a shared empty array to avoid allocation.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class EmptyArray {
     private EmptyArray() {}
 

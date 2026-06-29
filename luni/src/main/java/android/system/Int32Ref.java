@@ -26,6 +26,7 @@ import android.compat.annotation.UnsupportedAppUsage;
  * A signed 32bit integer reference suitable for passing to lower-level system calls.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class Int32Ref {
     @UnsupportedAppUsage
     public int value;

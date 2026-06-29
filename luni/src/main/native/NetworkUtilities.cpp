@@ -91,6 +91,7 @@ jobject sockaddrToInetAddress(JNIEnv* env, const sockaddr* sa, jint* port) {
             reinterpret_cast<const jbyte*>(rawAddress));
 
     jclass inetAddressClass = JniConstants::GetInetAddressClass(env);
+#ifndef RAVENWOOD
     jmethodID getByAddressMethod =
         env->GetStaticMethodID(inetAddressClass,
                                "getByAddress",
@@ -100,6 +101,17 @@ jobject sockaddrToInetAddress(JNIEnv* env, const sockaddr* sa, jint* port) {
                                        /*host*/ NULL,
                                        /*addr*/ byteArray.get(),
                                        /*scopeId*/ scope_id);
+#else
+    (void) scope_id;
+    jmethodID getByAddressMethod =
+        env->GetStaticMethodID(inetAddressClass,
+                               "getByAddress",
+                               "(Ljava/lang/String;[B)Ljava/net/InetAddress;");
+    return env->CallStaticObjectMethod(inetAddressClass,
+                                       getByAddressMethod,
+                                       /*host*/ NULL,
+                                       /*addr*/ byteArray.get());
+#endif  // !RAVENWOOD
 }
 
 static bool inetAddressToSockaddr(JNIEnv* env, jobject inetAddress, int port, sockaddr_storage& ss, socklen_t& sa_len, bool map) {
@@ -123,6 +135,14 @@ static bool inetAddressToSockaddr(JNIEnv* env, jobject inetAddress, int port, so
         return false;
     }
     ss.ss_family = env->GetIntField(holder.get(), familyFid);
+#ifdef RAVENWOOD
+    // Map host JVM family values to OS constants
+    if (ss.ss_family == 1) {
+        ss.ss_family = AF_INET;
+    } else if (ss.ss_family == 2) {
+        ss.ss_family = AF_INET6;
+    }
+#endif
     if (ss.ss_family == AF_UNSPEC) {
         sa_len = sizeof(ss.ss_family);
         return true; // Job done!

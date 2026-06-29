@@ -43,6 +43,7 @@ import java.lang.annotation.Target;
 @IntraCoreApi
 @Target({TYPE, FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE})
 @Retention(RetentionPolicy.SOURCE)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public @interface CorePlatformApi {
 
     /** Enumeration of the possible statuses of the API in the core/platform API surface. */

@@ -37,4 +37,5 @@ import java.lang.annotation.Target;
 @Retention(SOURCE)
 @Target({FIELD, METHOD, PARAMETER, TYPE_USE})
 @libcore.api.IntraCoreApi
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public @interface Nullable {}

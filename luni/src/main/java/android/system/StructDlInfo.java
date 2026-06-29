@@ -21,6 +21,7 @@ import libcore.util.Objects;
 /**
  * Corresponds to C's {@code struct Dl_info}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructDlInfo {
     /** Pathname of shared object that contains address */
     public final String dli_fname;

@@ -27,6 +27,7 @@ import libcore.io.Libcore;
  * callers need to adjust their behavior based on the exact failure.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class GaiException extends RuntimeException {
     private final String functionName;
 

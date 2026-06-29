@@ -89,6 +89,7 @@ import android.annotation.SystemApi;
  */
 
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class FP16 {
     /**
      * The number of bits used to represent a half-precision float value.

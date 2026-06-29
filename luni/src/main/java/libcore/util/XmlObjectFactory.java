@@ -31,6 +31,7 @@ import org.xmlpull.v1.XmlSerializer;
  * An internal class for creating platform-default XML parsers and related objects.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class XmlObjectFactory {
 
     private XmlObjectFactory() {}

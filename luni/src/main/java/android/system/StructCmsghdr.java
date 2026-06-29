@@ -25,6 +25,7 @@ import java.nio.ByteOrder;
  * Corresponds to C's {@code struct cmsghdr}.
  *
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructCmsghdr {
     /** Originating protocol */
     public final int cmsg_level;

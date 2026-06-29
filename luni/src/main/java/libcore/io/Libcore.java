@@ -18,9 +18,12 @@ package libcore.io;
 
 import android.annotation.Hide;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
+
 import java.util.Objects;
 
 @Hide
+@RavenwoodKeepWholeClass
 public final class Libcore {
     private Libcore() { }
 

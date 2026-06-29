@@ -28,6 +28,7 @@ import libcore.util.Objects;
  * TODO: we currently only _take_ a StructAddrinfo; getaddrinfo returns an InetAddress[].
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructAddrinfo {
     /** Flags describing the kind of lookup to be done. (Such as AI_ADDRCONFIG.) */
     public int ai_flags;
