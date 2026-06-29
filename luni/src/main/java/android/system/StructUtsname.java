@@ -22,6 +22,7 @@ import libcore.util.Objects;
  * Information returned by {@link Os#uname}.
  * Corresponds to C's {@code struct utsname} from {@code <sys/utsname.h>}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructUtsname {
     /** The OS name, such as "Linux". */
     public final String sysname;

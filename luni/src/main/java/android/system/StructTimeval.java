@@ -22,6 +22,7 @@ import libcore.util.Objects;
 /**
  * Corresponds to C's {@code struct timeval} from {@code sys/time.h}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructTimeval {
     /** Seconds. */
     public final long tv_sec;

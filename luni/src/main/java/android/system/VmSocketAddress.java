@@ -35,6 +35,7 @@ import java.net.SocketAddress;
  *
  * @see <a href="https://man7.org/linux/man-pages/man7/vsock.7.html">vsock(7)</a>
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class VmSocketAddress extends SocketAddress {
     /**
       * sockaddr_vm::svmPort, see {@code struct sockaddr_vm} in

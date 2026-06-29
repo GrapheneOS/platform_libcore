@@ -36,6 +36,7 @@ import libcore.util.Nullable;
 /**
  * Maps from MIME types to file extensions and back.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public final class MimeMap {
 

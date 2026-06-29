@@ -31,6 +31,7 @@ import libcore.util.Objects;
  * See <a href="https://man7.org/linux/man-pages/man2/capget.2.html">capget(2)</a>.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructCapUserData {
     /**
      * Effective capability mask.

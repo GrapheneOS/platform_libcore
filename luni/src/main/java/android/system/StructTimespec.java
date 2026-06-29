@@ -21,6 +21,7 @@ import libcore.util.Objects;;
 /**
  * Corresponds to C's {@code struct timespec} from {@code <time.h>}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructTimespec implements Comparable<StructTimespec> {
     /** Seconds part of time of last data modification. */
     public final long tv_sec; /*time_t*/

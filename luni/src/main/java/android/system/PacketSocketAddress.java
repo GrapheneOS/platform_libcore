@@ -33,6 +33,7 @@ import libcore.util.Objects;
  * See <a href="https://man7.org/linux/man-pages/man7/packet.7.html">packet(7)</a>.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class PacketSocketAddress extends SocketAddress {
 
     /**

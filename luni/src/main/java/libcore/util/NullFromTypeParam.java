@@ -33,6 +33,7 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(SOURCE)
 @Target({TYPE_USE})
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public @interface NullFromTypeParam {
    /**
     * Min Android API level (inclusive) to which this annotation is applied.

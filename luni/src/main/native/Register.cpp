@@ -24,14 +24,7 @@
 
 #include "JniConstants.h"
 
-// DalvikVM calls this on startup, so we can statically register all our native methods.
-jint JNI_OnLoad(JavaVM* vm, void*) {
-    JNIEnv* env;
-    if (vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK) {
-        ALOGE("JavaVM::GetEnv() failed");
-        abort();
-    }
-
+void register_libjavacore(JNIEnv* env) {
     ScopedLocalFrame localFrame(env);
 
 #define REGISTER(FN) extern void FN(JNIEnv*); FN(env)
@@ -48,6 +41,20 @@ jint JNI_OnLoad(JavaVM* vm, void*) {
 #undef REGISTER
 
     JniConstants::Initialize(env);
+}
+
+// This library is included as a static library on Ravenwood, so
+// it cannot have its own JNI_OnLoad.
+#ifndef RAVENWOOD
+
+// DalvikVM calls this on startup, so we can statically register all our native methods.
+jint JNI_OnLoad(JavaVM* vm, void*) {
+    JNIEnv* env;
+    if (vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK) {
+        ALOGE("JavaVM::GetEnv() failed");
+        abort();
+    }
+    register_libjavacore(env);
     return JNI_VERSION_1_6;
 }
 
@@ -63,3 +70,5 @@ void JNI_OnUnload(JavaVM*, void*) {
     JniConstants::Invalidate();
     jniUninitializeConstants();
 }
+
+#endif  // !RAVENWOOD

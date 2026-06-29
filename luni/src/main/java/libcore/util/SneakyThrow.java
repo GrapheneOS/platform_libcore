@@ -28,6 +28,7 @@ import android.annotation.SystemApi;
  * http://www.mail-archive.com/javaposse@googlegroups.com/msg05984.html
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class SneakyThrow {
 
     private SneakyThrow() {

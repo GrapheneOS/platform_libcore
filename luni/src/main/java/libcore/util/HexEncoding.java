@@ -24,6 +24,7 @@ import android.annotation.SystemApi;
  * Hexadecimal encoding where each byte is represented by two hexadecimal digits.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class HexEncoding {
 
     private static final char[] LOWER_CASE_DIGITS = {

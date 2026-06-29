@@ -26,6 +26,7 @@ import java.lang.reflect.Method;
  */
 @Hide
 
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class OptionalMethod {
     private final Method cachedMethod;
 

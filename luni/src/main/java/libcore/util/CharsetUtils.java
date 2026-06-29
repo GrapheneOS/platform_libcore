@@ -24,6 +24,7 @@ import dalvik.annotation.optimization.FastNative;
  * Various special-case charset conversions (for performance).
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class CharsetUtils {
     /**
      * Returns a new byte array containing the bytes corresponding to the characters in the given

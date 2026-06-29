@@ -21,6 +21,7 @@ import libcore.util.Objects;
 /**
  * File information returned by {@link Os#fstatvfs} and {@link Os#statvfs}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructStatVfs {
     /** File system block size (used for block counts). */
     public final long f_bsize; /*unsigned long*/

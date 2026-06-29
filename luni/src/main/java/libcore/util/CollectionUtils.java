@@ -23,6 +23,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class CollectionUtils {
     private CollectionUtils() {}
 

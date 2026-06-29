@@ -21,6 +21,7 @@ import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.ChangeId;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 
 import libcore.api.IntraCoreApi;
 
@@ -37,6 +38,7 @@ import libcore.util.NonNull;
  */
 @SystemApi(client = MODULE_LIBRARIES)
 @IntraCoreApi
+@RavenwoodKeepWholeClass
 public final class Compatibility {
 
     private Compatibility() {}

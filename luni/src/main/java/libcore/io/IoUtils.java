@@ -21,6 +21,9 @@ import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodIgnore;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
+import android.ravenwood.annotation.RavenwoodReplace;
 import android.system.ErrnoException;
 import android.system.StructStat;
 
@@ -43,6 +46,7 @@ import static android.system.OsConstants.O_NONBLOCK;
 import static android.system.OsConstants.O_RDONLY;
 
 @SystemApi(client = MODULE_LIBRARIES)
+@RavenwoodKeepWholeClass
 public final class IoUtils {
     private IoUtils() {
     }
@@ -62,6 +66,7 @@ public final class IoUtils {
      * @throws NullPointerException if fd is null
      */
     @SystemApi(client = MODULE_LIBRARIES)
+    @RavenwoodReplace(reason = "Ravenwood does not support fd owners")
     public static int acquireRawFd(@NonNull FileDescriptor fd) {
         Objects.requireNonNull(fd);
 
@@ -75,6 +80,13 @@ public final class IoUtils {
           Libcore.os.android_fdsan_exchange_owner_tag(copy, previousOwnerId,
                                                       FileDescriptor.NO_OWNER);
         }
+        return rawFd;
+    }
+
+    @SuppressWarnings("UnusedMethod")
+    private static int acquireRawFd$ravenwood(@NonNull FileDescriptor fd) {
+        int rawFd = fd.getInt$();
+        fd.setInt$(-1);
         return rawFd;
     }
 
@@ -145,6 +157,7 @@ public final class IoUtils {
      * @throws IllegalStateException if {@code fd} is already owned
      */
     @SystemApi(client = MODULE_LIBRARIES)
+    @RavenwoodIgnore(reason = "Ravenwood does not support fd owners")
     public static void setFdOwner(@NonNull FileDescriptor fd, @NonNull Object owner) {
         Objects.requireNonNull(fd);
         Objects.requireNonNull(owner);

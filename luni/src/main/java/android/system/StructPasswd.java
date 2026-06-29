@@ -25,6 +25,7 @@ import libcore.util.Objects;
  * {@code struct passwd} from {@code <pwd.h>}.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructPasswd {
     public final String pw_name;
     public final int pw_uid;

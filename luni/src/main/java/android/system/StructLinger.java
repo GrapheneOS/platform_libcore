@@ -40,6 +40,7 @@ import libcore.util.Objects;
  * @see OsConstants#SO_LINGER
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructLinger {
 
     /**

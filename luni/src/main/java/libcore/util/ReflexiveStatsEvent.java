@@ -21,6 +21,7 @@ import android.annotation.Hide;
  * Reflection wrapper around android.util.StatsEvent.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class ReflexiveStatsEvent {
 
     private final Object statsEvent;

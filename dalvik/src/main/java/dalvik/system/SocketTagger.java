@@ -20,6 +20,8 @@ import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
+
 import java.io.FileDescriptor;
 import java.net.DatagramSocket;
 import java.net.Socket;
@@ -28,6 +30,7 @@ import java.net.SocketException;
 /**
  * Callbacks for socket assignment and reassignment.
  */
+@RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public abstract class SocketTagger {
 

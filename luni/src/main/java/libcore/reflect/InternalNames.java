@@ -21,6 +21,7 @@ import java.lang.reflect.Array;
 /**
  * Work with a type's internal name like "V" or "Ljava/lang/String;".
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class InternalNames {
     private InternalNames() {
     }

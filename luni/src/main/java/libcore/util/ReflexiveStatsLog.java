@@ -21,6 +21,7 @@ import android.annotation.Hide;
  * Reflection wrapper around android.util.StatsLog.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class ReflexiveStatsLog {
     // Holder class to defer initialization and avoid deadlocks involving ART and class loading.
     private static class Holder {

@@ -34,6 +34,7 @@ import static android.system.OsConstants.AI_NUMERICHOST;
  * Android specific utility methods for {@link InetAddress} instances.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class InetAddressUtils {
 
     private static final int NETID_UNSET = 0;

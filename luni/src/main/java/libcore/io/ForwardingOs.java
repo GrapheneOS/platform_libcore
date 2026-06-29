@@ -19,6 +19,7 @@ package libcore.io;
 import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 
 import android.annotation.Hide;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int32Ref;
@@ -57,6 +58,7 @@ import libcore.util.Nullable;
 /**
  * Subclass this if you want to override some {@link Os} methods but otherwise delegate.
  */
+@RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public class ForwardingOs implements Os {
     @UnsupportedAppUsage

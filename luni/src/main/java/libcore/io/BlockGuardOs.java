@@ -17,6 +17,7 @@
 package libcore.io;
 
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int64Ref;
@@ -44,6 +45,7 @@ import static android.system.OsConstants.*;
 /**
  * Informs BlockGuard of any activity it should be aware of.
  */
+@RavenwoodKeepWholeClass
 public class BlockGuardOs extends ForwardingOs {
     @UnsupportedAppUsage
     public BlockGuardOs(Os os) {
