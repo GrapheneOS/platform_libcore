@@ -273,6 +273,13 @@ public class OsTest {
     }
 
     @Test
+    public void test_strerror() {
+        String msg = Os.strerror(OsConstants.EINVAL);
+        assertNotNull(msg);
+        assertFalse("strerror should return a non-empty string", msg.isEmpty());
+    }
+
+    @Test
     public void test_byteBufferPositions_write_pwrite() throws Exception {
         FileOutputStream fos = new FileOutputStream(new File("/dev/null"));
         FileDescriptor fd = fos.getFD();
@@ -2019,6 +2026,12 @@ public class OsTest {
         assertTrue(rlimit.rlim_max > 0);
     }
 
+    @Test
+    public void test_sysconf() throws Exception {
+        long pageSize = Os.sysconf(OsConstants._SC_PAGESIZE);
+        assertTrue("Page size should be > 0", pageSize > 0);
+    }
+
     // http://b/65051835
     @Test
     public void test_pipe2_errno() {
@@ -2472,6 +2485,56 @@ public class OsTest {
 
         expectException(() -> Os.unsetenv("a=b"), ErrnoException.class, EINVAL,
             "unsetenv(\"a=b\")");
+    }
+
+    @Test
+    public void test_getpgid() throws Exception {
+        int pgid = Os.getpgid(0);
+        assertTrue("Process group ID should be >= 0", pgid >= 0);
+    }
+
+    @Test
+    public void test_isatty() throws Exception {
+        File f = File.createTempFile("not_a_tty", "txt");
+        try {
+            FileDescriptor fd = Os.open(f.getAbsolutePath(), O_RDONLY, 0);
+            try {
+                assertFalse("A regular file should not be a tty", Os.isatty(fd));
+            } finally {
+                Os.close(fd);
+            }
+        } finally {
+            f.delete();
+        }
+    }
+
+    @Test
+    public void test_kill() throws Exception {
+        // Signal 0 does not kill the process, it only checks for existence and permission.
+        Os.kill(Os.getpid(), 0);
+    }
+
+    @Test
+    public void test_umask() throws Exception {
+        int initialMask = Os.umask(0022);
+        try {
+            int returnedMask = Os.umask(0077);
+            assertEquals(0022, returnedMask);
+            assertEquals(0077, Os.umask(0077));
+
+            File temp = File.createTempFile("test_umask", ".txt");
+            temp.delete();
+            FileDescriptor fd = Os.open(temp.getAbsolutePath(), O_CREAT | O_RDWR, 0777);
+            try {
+                StructStat stat = Os.stat(temp.getAbsolutePath());
+                assertEquals(0700, stat.st_mode & 0777);
+            } finally {
+                Os.close(fd);
+                temp.delete();
+            }
+        } finally {
+            Os.umask(initialMask);
+        }
     }
 
     @Test
