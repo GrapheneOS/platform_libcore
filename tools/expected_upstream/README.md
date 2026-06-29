@@ -52,8 +52,8 @@ and then run `git commit` to finalize the commit.
 You can build and test the change. If you need to import more files,
 ```shell
 ojluni_modify_expectation ...
-# -a imports more files into the last merge commit instead of a new commit
-ojluni_merge_to_main -a
+# -s imports more files into the last merge commit instead of a new commit
+ojluni_merge_to_main -s
 ```
 
 ### Bash Autocompletion
@@ -73,8 +73,8 @@ The process is similar to the above commands, but needs to run
 For example, add a test for `String.isEmpty()` method:
 ```shell
 ojluni_modify_expectation add jdk8u/jdk8u121-b13 java.lang.String.IsEmpty
-# -a imports more files into the last merge commit instead of a new commit
-ojluni_merge_to_main -a
+# -s imports more files into the last merge commit instead of a new commit
+ojluni_merge_to_main -s
 ```
 Note: `java.lang.String.IsEmpty` is a test class in the upstream repository.
 

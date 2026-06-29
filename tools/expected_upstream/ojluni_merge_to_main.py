@@ -408,7 +408,7 @@ def compute_absorbed_diff_entries(
 def main_run(
     repo: Repo, expected_upstream_base: str,
     bug_id: str, use_rerere: bool, is_absorbed: bool,
-    discard_working_tree: bool) -> None:
+    discard_working_tree: bool, is_absorb_and_restore: bool = False) -> None:
   """Create the commits importing files according to the EXPECTED_UPSTREAM.
 
   Args:
@@ -419,10 +419,12 @@ def main_run(
     is_absorbed: Absorb the new changes from EXPECTED_UPSTREAM into the
       existing commits created by this script
     discard_working_tree: discard working tree flag.
+    is_absorb_and_restore: Restore conflict resolutions and edits from current commit.
   """
   last_master_commit = repo.head.commit
   last_master_change_id = None
   last_expected_change_id = None
+  current_commit = repo.head.commit
   if is_absorbed:
     head = repo.head
     if len(head.commit.parents) != 2:
@@ -469,6 +471,17 @@ def main_run(
                                                  base_expected_branch_commit)
   if not diff_entries and not removed_paths:
     return
+
+  restored_file_set = set()
+  if is_absorb_and_restore:
+    set_b = {e.dst_path for e in diff_entries}
+    prev_uf = ExpectedUpstreamFile(last_master_commit.tree["EXPECTED_UPSTREAM"].data_stream.read())
+    curr_uf = ExpectedUpstreamFile(current_commit.tree["EXPECTED_UPSTREAM"].data_stream.read())
+    set_a = {e.dst_path for e in prev_uf.get_new_or_modified_entries(curr_uf)}
+    for diff in last_master_commit.diff(current_commit):
+      if diff.b_path:
+        set_a.add(diff.b_path)
+    restored_file_set = set_a - set_b - {"EXPECTED_UPSTREAM", "./EXPECTED_UPSTREAM"}
 
   if is_absorbed:
     diff_entries, removed_paths = compute_absorbed_diff_entries(
@@ -530,6 +543,15 @@ def main_run(
   except GitCommandError as err:
     print(f"Error: {err}", file=sys.stderr)
 
+  if is_absorb_and_restore and restored_file_set:
+    files_to_restore = sorted([f for f in restored_file_set if has_file_in_tree(f, current_commit.tree)])
+    if files_to_restore:
+      print(f"Restoring {len(files_to_restore)} files from {current_commit.hexsha[:8]}...")
+      try:
+        repo.git.execute(["git", "checkout", current_commit.hexsha, "--"] + files_to_restore)
+      except GitCommandError as err:
+        print(f"Error restoring files: {err}", file=sys.stderr)
+
   insert_package_name_to_tests(test_dst_paths)
 
 
@@ -577,6 +599,9 @@ def main(argv: Sequence[str]) -> None:
       help="Discard the current working tree. Experimental flag to "
            "support file removal from ojluni/.")
   arg_parser.add_argument(
+      "-s", "--absorb-and-restore", action="store_true",
+      help="Perform absorption (-a) and restore previous conflict resolutions and edits.")
+  arg_parser.add_argument(
       "-b", "--bug", nargs="?",
       help="Buganizer Id")
   arg_parser.add_argument(
@@ -588,7 +613,8 @@ def main(argv: Sequence[str]) -> None:
   bug_id = args.bug
   expected_upstream_base = args.expected_upstream_base
   use_rerere = not args.disable_rerere
-  is_absorbed = args.absorbed_to_last_merge
+  is_absorb_and_restore = args.absorb_and_restore
+  is_absorbed = args.absorbed_to_last_merge or is_absorb_and_restore
   discard_working_tree = args.reset
   if is_absorbed and expected_upstream_base is not None:
     print("Error: -a and -e options can't be used together.", file=sys.stderr)
@@ -597,7 +623,7 @@ def main(argv: Sequence[str]) -> None:
   repo = Repo(LIBCORE_DIR.as_posix())
   try:
     main_run(repo, expected_upstream_base, bug_id, use_rerere, is_absorbed,
-             discard_working_tree)
+             discard_working_tree, is_absorb_and_restore)
   finally:
     repo.close()
 
