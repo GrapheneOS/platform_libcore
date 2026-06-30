@@ -16,6 +16,8 @@
 
 package libcore.dalvik.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import dalvik.system.BlockGuard;
 import dalvik.system.PathClassLoader;
 
@@ -34,6 +36,7 @@ import java.util.zip.ZipFile;
 
 import tests.support.resource.Support_Resources;
 
+@DisabledOnRavenwood(blockedBy = PathClassLoader.class)
 public final class PathClassLoaderTest extends TestCase {
 
     /**

@@ -23,6 +23,7 @@ import android.annotation.Hide;
  * (the first field of that class).
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 final class OsConstantsHolder {
 
     static int AI_ADDRCONFIG;
@@ -153,9 +154,5 @@ final class OsConstantsHolder {
     static int _SC_XOPEN_VERSION;
     static int _SC_XOPEN_XCU_VERSION;
 
-    private static native void initConstants();
-
-    static {
-        initConstants();
-    }
+    static native void initConstants();
 }

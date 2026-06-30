@@ -230,13 +230,9 @@ cc_library_shared {
     ],
 }
 
-// Test JNI library.
-cc_library_shared {
-    name: "libjavacoretests",
-    visibility: [
-        "//art/build/sdk",
-        "//cts/tests/libcore/luni",
-    ],
+cc_library_static {
+    name: "libjavacoretests.impl",
+    visibility: ["//visibility:private"],
     defaults: ["core_native_default_flags"],
     host_supported: true,
 
@@ -255,8 +251,52 @@ cc_library_shared {
     shared_libs: [
         "liblog",
         "libnativehelper",
+        "libbase",
+    ],
+}
+
+// Test JNI library.
+cc_library_shared {
+    name: "libjavacoretests",
+    visibility: [
+        "//art/build/sdk",
+        "//cts/tests/libcore/luni",
+    ],
+    defaults: ["core_native_default_flags"],
+    host_supported: true,
+    whole_static_libs: [
+        "libjavacoretests.impl",
+    ],
+    shared_libs: [
+        "liblog",
+        "libnativehelper",
     ],
     static_libs: [
+        "libbase",
+    ],
+}
+
+// We need a Ravenwood specific version of this library because:
+// 1. We need to make sure libbase is not statically linked. Ravenwood rely on weak symbol
+//    resolution in libbase to override some behavior at runtime.
+// 2. Make sure to use libnativehelper_jvm instead of the default libnativehelper
+//    implementation because several JNI binding are different on host JVM vs. ART.
+cc_library_host_shared {
+    name: "libjavacoretests-ravenwood",
+    defaults: ["core_native_default_flags"],
+    visibility: [
+        "//cts/tests/libcore/luni",
+    ],
+    stem: "libjavacoretests",
+    installable: false,
+    static_libs: [
+        "libnativehelper_jvm",
+    ],
+    whole_static_libs: [
+        "libjavacoretests.impl",
+    ],
+    shared_libs: [
+        "liblog",
         "libbase",
     ],
 }

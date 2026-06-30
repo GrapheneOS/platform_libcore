@@ -32,9 +32,11 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 
 import dalvik.system.ZipPathValidator;
+import android.platform.test.annotations.DisabledOnRavenwood;
 
 import junit.framework.TestCase;
 
+@DisabledOnRavenwood(blockedBy = ZipPathValidator.class)
 public class ZipPathValidatorTest extends TestCase {
 
     private ZipPathValidator.Callback mockZipCallback = mock(ZipPathValidator.Callback.class);

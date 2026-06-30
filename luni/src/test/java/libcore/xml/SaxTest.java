@@ -196,6 +196,9 @@ public final class SaxTest extends TestCase {
             @Override public void endElement(String uri, String localName, String qName) {
                 assertEquals("foo", qName);
             }
+            @Override public void skippedEntity(String name) {
+                // Expected on some parsers (like host JRE's Xerces) when external entities are disabled
+            }
         });
         reader.parse(new InputSource(new StringReader(xml)));
     }

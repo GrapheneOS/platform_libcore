@@ -18,6 +18,7 @@ package libcore.libcore.io;
 
 import junit.framework.TestCase;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
 import android.system.ErrnoException;
 import android.system.OsConstants;
 
@@ -32,6 +33,7 @@ import libcore.io.BufferIterator;
 import libcore.io.MemoryMappedFile;
 import libcore.testing.io.TestIoUtils;
 
+@DisabledOnRavenwood(blockedBy = MemoryMappedFile.class)
 public class MemoryMappedFileTest extends TestCase {
 
     private File tempDir;

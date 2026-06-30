@@ -16,11 +16,12 @@
 
 package libcore.dalvik.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import java.lang.reflect.Method;
 import java.io.File;
 import java.io.InputStream;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 
@@ -32,6 +33,7 @@ import dalvik.system.DexClassLoader;
 /**
  * Tests for the class {@link DexClassLoader}.
  */
+@DisabledOnRavenwood(blockedBy = DexClassLoader.class)
 public class DexClassLoaderTest extends TestCase {
 
     private File dex1;

@@ -581,13 +581,12 @@ class ExpatParser {
      */
     private static native void releaseParser(long pointer);
 
-    /**
-     * Initialize static resources.
-     */
-    private static native void staticInitialize(String emptyString);
-
     static {
-        staticInitialize("");
+        JniInitializer.staticInitialize("");
+    }
+
+    private static class JniInitializer {
+        private static native void staticInitialize(String emptyString);
     }
 
     /**

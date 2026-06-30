@@ -23,6 +23,8 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeTrue;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import dalvik.system.BaseDexClassLoader;
 import dalvik.system.DelegateLastClassLoader;
 import dalvik.system.DexFile;
@@ -54,6 +56,7 @@ import java.util.List;
 import java.util.Map;
 
 @RunWith(JUnit4.class)
+@DisabledOnRavenwood(blockedBy = BaseDexClassLoader.class)
 public final class BaseDexClassLoaderTest {
     private static class Reporter implements BaseDexClassLoader.Reporter {
         public final Map<String, String> loadedDexMapping = new HashMap<String, String>();
