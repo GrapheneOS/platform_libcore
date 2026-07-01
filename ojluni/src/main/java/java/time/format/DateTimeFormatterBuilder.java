@@ -1508,15 +1508,9 @@ public final class DateTimeFormatterBuilder {
         Objects.requireNonNull(style, "style");
         switch (style) {
             // Stand-alone is not applicable. Convert to standard text style
-            case FULL_STANDALONE:
-                style = TextStyle.FULL;
-                break;
-            case SHORT_STANDALONE:
-                style = TextStyle.SHORT;
-                break;
-            case NARROW_STANDALONE:
-                style = TextStyle.NARROW;
-                break;
+            case FULL_STANDALONE -> style = TextStyle.FULL;
+            case SHORT_STANDALONE -> style = TextStyle.SHORT;
+            case NARROW_STANDALONE -> style = TextStyle.NARROW;
         }
         appendInternal(new DayPeriodPrinterParser(style));
         return this;
@@ -1890,17 +1884,10 @@ public final class DateTimeFormatterBuilder {
                 /*
                 } else if (cur == 'B') {
                     switch (count) {
-                        case 1:
-                            appendDayPeriodText(TextStyle.SHORT);
-                            break;
-                        case 4:
-                            appendDayPeriodText(TextStyle.FULL);
-                            break;
-                        case 5:
-                            appendDayPeriodText(TextStyle.NARROW);
-                            break;
-                        default:
-                            throw new IllegalArgumentException("Wrong number of pattern letters: " + cur);
+                        case 1 -> appendDayPeriodText(TextStyle.SHORT);
+                        case 4 -> appendDayPeriodText(TextStyle.FULL);
+                        case 5 -> appendDayPeriodText(TextStyle.NARROW);
+                        default -> throw new IllegalArgumentException("Wrong number of pattern letters: " + cur);
                     }
                 */
                 // END Android-removed: Remove day period support.
@@ -2015,19 +2002,10 @@ public final class DateTimeFormatterBuilder {
                 break;
             case 'G':
                 switch (count) {
-                    case 1:
-                    case 2:
-                    case 3:
-                        appendText(field, TextStyle.SHORT);
-                        break;
-                    case 4:
-                        appendText(field, TextStyle.FULL);
-                        break;
-                    case 5:
-                        appendText(field, TextStyle.NARROW);
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Too many pattern letters: " + cur);
+                    case 1, 2, 3 -> appendText(field, TextStyle.SHORT);
+                    case 4 -> appendText(field, TextStyle.FULL);
+                    case 5 -> appendText(field, TextStyle.NARROW);
+                    default -> throw new IllegalArgumentException("Too many pattern letters: " + cur);
                 }
                 break;
             case 'S':
