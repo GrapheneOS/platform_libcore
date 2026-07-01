@@ -27,6 +27,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * A singleton used to dispatch network events to registered listeners.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public final class NetworkEventDispatcher {
 

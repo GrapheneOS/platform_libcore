@@ -34,6 +34,7 @@ import libcore.util.NonNull;
  * basis. The per-factory configuration is <b>optional</b>; if not set, global configuration or
  * default behavior is used.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public class HttpURLConnectionFactory {
     private final com.android.okhttp.internalandroidapi.HttpURLConnectionFactory mFactory;

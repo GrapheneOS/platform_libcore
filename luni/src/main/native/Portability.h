@@ -25,8 +25,68 @@
 #if defined(__BIONIC__)
 extern "C" int android_getaddrinfofornet(const char*, const char*, const struct addrinfo*, unsigned, unsigned, struct addrinfo**);
 #else
+
+// The following workarounds are required to pass InetAddressUtilsTest on the host side.
+// Verify with `atest CtsLibcoreTestCasesRavenwood:libcore.libcore.net.InetAddressUtilsTest`.
+
+#include <arpa/inet.h>
+#include <string>
+// Helper to normalize IPv4-like strings by removing leading zeros from decimal octets.
+// On Android, leading zeros are treated as decimal (e.g., "0177.0.0.1" -> "177.0.0.1"),
+// whereas host C libraries (like glibc) treat them as octal (e.g., "0177.0.0.1" -> "127.0.0.1").
+// We normalize the string to decimal format to:
+// 1. Allow strict validation with `inet_pton` (which rejects leading zeros).
+// 2. Prevent the host resolver from misinterpreting decimal leading zeros as octal.
+static inline std::string normalize_ipv4(const std::string& ip) {
+  // Skip empty strings, trailing dots, or IPv6 addresses.
+  if (ip.empty() || ip.back() == '.' || ip.find(':') != std::string::npos) {
+    return ip;
+  }
+  std::string result;
+  size_t start = 0;
+  for (int i = 0; i < 4; ++i) {
+    size_t end = ip.find('.', start);
+    // Enforce exactly 4 parts.
+    if ((i < 3 && end == std::string::npos) || (i == 3 && end != std::string::npos)) {
+      return ip;
+    }
+    std::string part = ip.substr(start, (i < 3) ? (end - start) : std::string::npos);
+    if (part.empty()) {
+      return ip; // Reject consecutive dots like "1..2.3"
+    }
+    // Strip leading zeros unless it's a hex prefix (0x or 0X).
+    if (part.size() > 1 && part[0] == '0' && part[1] != 'x' && part[1] != 'X') {
+      size_t first_non_zero = part.find_first_not_of('0');
+      part = (first_non_zero == std::string::npos) ? "0" : part.substr(first_non_zero);
+    }
+    result += part;
+    if (i < 3) {
+      result += ".";
+    }
+    start = end + 1;
+  }
+  return result;
+}
+
+// Host implementation of android_getaddrinfofornet.
+// We intercept calls with AI_NUMERICHOST to enforce Android's strict numeric IP parsing rules.
+// Host C libraries (glibc) are historically too lenient (e.g., accepting hex formats like "0x7f.0.0.1"
+// and octal formats like "0177.0.0.1" as loopback), which violates Android's API expectations.
+// We use `inet_pton` for strict validation, and pass the normalized hostname to the host resolver.
 static inline int android_getaddrinfofornet(const char* hostname, const char* servname,
     const struct addrinfo* hints, unsigned /*netid*/, unsigned /*mark*/, struct addrinfo** res) {
+  if (hostname && hints && (hints->ai_flags & AI_NUMERICHOST)) {
+    std::string normalized_hostname = normalize_ipv4(hostname);
+    struct in_addr ipv4_addr;
+    struct in6_addr ipv6_addr;
+    // inet_pton strictly validates dotted-decimal IPv4 and standard IPv6, rejecting hex/octal.
+    if (inet_pton(AF_INET, normalized_hostname.c_str(), &ipv4_addr) != 1 &&
+        inet_pton(AF_INET6, hostname, &ipv6_addr) != 1) {
+      return EAI_NONAME;
+    }
+    // Pass the normalized hostname (without leading zeros) to prevent host glibc from parsing it as octal.
+    return getaddrinfo(normalized_hostname.c_str(), servname, hints, res);
+  }
   return getaddrinfo(hostname, servname, hints, res);
 }
 #endif
