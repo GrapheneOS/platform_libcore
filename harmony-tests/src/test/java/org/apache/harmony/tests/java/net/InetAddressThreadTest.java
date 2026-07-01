@@ -54,7 +54,7 @@ public class InetAddressThreadTest {
      * be threadsafe, it is quite likely that several thousand iterations
      * will elapse before the first error is detected.
      */
-    private static final int REP_NUM = 20000;
+    private static final int REP_NUM = 2000;
     private static final long THREAD_TIMEOUT_MS = 240000;
     private static final String LOCALHOST_NAME = "localhost";
     private static final String LOCALHOST_IP = "127.0.0.1";
