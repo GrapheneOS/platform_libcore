@@ -51,6 +51,7 @@ import libcore.util.Objects;
  * the groups it wishes to send to.
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class NetlinkSocketAddress extends SocketAddress {
 
     /**

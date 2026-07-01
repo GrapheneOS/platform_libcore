@@ -1,0 +1,11 @@
+# XML and JSON parsers
+package org.apache.harmony.xml keepclass  # no-pta
+package org.json keepclass  # no-pta
+package org.w3c keepclass  # no-pta
+package org.xml keepclass  # no-pta
+package org.xmlpull keepclass  # no-pta
+package javax.xml keepclass  # no-pta
+
+# jarjar-ed classes
+package com.android.org.kxml2 keepclass  # no-pta
+package com.android.i18n keepclass  # no-pta

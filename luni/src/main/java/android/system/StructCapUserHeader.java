@@ -31,6 +31,7 @@ import libcore.util.Objects;
  * Capabilities defined in <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">capabilities(7)</a>
  */
 @SystemApi(client = MODULE_LIBRARIES)
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructCapUserHeader {
 
     /**

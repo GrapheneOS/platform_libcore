@@ -30,6 +30,7 @@ import java.net.SocketAddress;
  * methods like {@link Os#sendto(FileDescriptor, byte[], int, int, int, SocketAddress)}.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class IcmpHeaders {
 
     private IcmpHeaders() {}

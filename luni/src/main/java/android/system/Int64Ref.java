@@ -21,6 +21,7 @@ import libcore.util.Objects;
 /**
  * A signed 64bit integer reference suitable for passing to lower-level system calls.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class Int64Ref {
     public long value;
 

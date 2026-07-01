@@ -498,6 +498,7 @@ java_library {
         "//external/robolectric",
         "//external/robolectric-shadows",
         "//frameworks/base",
+        "//frameworks/base/ravenwood",
         "//frameworks/layoutlib",
     ],
     static_libs: [
@@ -505,6 +506,12 @@ java_library {
     ],
     sdk_version: "none",
     system_modules: "none",
+}
+
+filegroup {
+    name: "core-libart-ravenwood-policies",
+    srcs: ["ravenwood-core-libart-policies.txt"],
+    visibility: ["//frameworks/base/ravenwood"],
 }
 
 // Provided solely to contribute information about which hidden parts of the
@@ -690,6 +697,7 @@ java_library_static {
     ],
     hostdex: true,
     srcs: [
+        ":ravenwood-test-annotations",
         "test-utils/src/main/**/*.java",
     ],
     libs: [

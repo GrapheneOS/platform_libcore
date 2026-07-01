@@ -19,6 +19,7 @@ package libcore.io;
 import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 import android.system.ErrnoException;
 import android.system.StructGroupReq;
 import android.system.StructLinger;
@@ -93,6 +94,7 @@ import static android.system.OsConstants.*;
  * All these errors require handling, and this class contains some wrapper methods that handle most
  * common cases, making usage of system calls more user friendly.
  */
+@RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 public final class IoBridge {
 

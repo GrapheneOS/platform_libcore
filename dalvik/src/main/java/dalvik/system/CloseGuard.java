@@ -21,6 +21,7 @@ import static android.annotation.SystemApi.Client.MODULE_LIBRARIES;
 import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 
 /**
  * CloseGuard is a mechanism for flagging implicit finalizer cleanup of
@@ -112,6 +113,7 @@ import android.compat.annotation.UnsupportedAppUsage;
  * If missing cleanup() calls are expected, additional @ReachabilitySensitive
  * annotations or reachabilityFence() calls may be required.
  */
+@RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
 public final class CloseGuard {

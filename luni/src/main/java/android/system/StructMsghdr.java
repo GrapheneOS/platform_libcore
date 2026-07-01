@@ -26,6 +26,7 @@ import java.nio.ByteBuffer;
  * Corresponds to C's {@code struct msghdr}
  *
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructMsghdr{
     /**
      * Optional address.

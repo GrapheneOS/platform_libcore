@@ -24,6 +24,7 @@ import libcore.util.Objects;
  * Corresponds to C's {@code struct ucred}.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructUcred {
     /** The peer's process id. */
     public final int pid;

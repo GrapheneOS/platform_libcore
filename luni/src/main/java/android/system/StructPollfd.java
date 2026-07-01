@@ -23,6 +23,7 @@ import libcore.util.Objects;
  * Used as an in/out parameter to {@link Os#poll}.
  * Corresponds to C's {@code struct pollfd} from {@code <poll.h>}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructPollfd {
     /** The file descriptor to poll. */
     public FileDescriptor fd;

@@ -18,6 +18,7 @@ package libcore.util;
 import android.annotation.Hide;
 
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class ArrayUtils {
     private ArrayUtils() {}
 

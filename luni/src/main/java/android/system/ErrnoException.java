@@ -26,6 +26,7 @@ import libcore.util.NonNull;
  * errno value, for comparison against the constants in {@link OsConstants}, should sophisticated
  * callers need to adjust their behavior based on the exact failure.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class ErrnoException extends Exception {
     private final String functionName;
 

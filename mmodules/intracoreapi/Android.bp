@@ -66,9 +66,6 @@ java_sdk_library {
         ":art_module_api_files",
         ":app-compat-annotations-source",
     ],
-    stub_only_libs: [
-        "stub-annotations",
-    ],
     libs: [
         // Put framework-api-annotations into libs to avoid exposing the definition of framework's
         // annotations from libcore (wrong place) instead of framework (correct place).

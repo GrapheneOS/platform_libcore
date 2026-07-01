@@ -16,6 +16,7 @@
 
 package libcore.io;
 
+import android.ravenwood.annotation.RavenwoodKeepWholeClass;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int32Ref;
@@ -49,6 +50,7 @@ import java.net.SocketException;
 import java.nio.ByteBuffer;
 import java.nio.NioUtils;
 
+@RavenwoodKeepWholeClass
 public final class Linux implements Os {
     Linux() { }
 

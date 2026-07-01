@@ -27,6 +27,7 @@ import java.net.InetAddress;
  * {@code struct ifaddrs} from {@code <ifaddrs.h>}.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructIfaddrs {
     public final String ifa_name;
     public final int ifa_flags;

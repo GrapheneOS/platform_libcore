@@ -22,6 +22,7 @@ import libcore.util.Objects;
  * File information returned by {@link Os#fstat}, {@link Os#lstat}, and {@link Os#stat}.
  * Corresponds to C's {@code struct stat} from {@code <stat.h>}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructStat {
     /** Device ID of device containing file. */
     public final long st_dev; /*dev_t*/

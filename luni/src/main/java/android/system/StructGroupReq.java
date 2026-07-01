@@ -25,6 +25,7 @@ import libcore.util.Objects;
  * Corresponds to C's {@code struct group_req}.
  */
 @Hide
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class StructGroupReq {
     public final int gr_interface;
     public final InetAddress gr_group;
