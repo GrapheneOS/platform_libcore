@@ -373,6 +373,7 @@ java_library {
     sdk_version: "none",
     system_modules: "core-all-system-modules",
     patch_module: "java.base",
+    jarjar_rules: "core-oj-jarjar-rules.txt",
 
     optimize: {
         exclude: "r8_exclude_classes.txt",
