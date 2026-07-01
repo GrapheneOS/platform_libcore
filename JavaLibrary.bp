@@ -245,6 +245,12 @@ java_defaults {
         proguard_flags_files: [
             ":framework-sdk-proguard-rules",
         ],
+
+        // Strip API annotations (e.g. @Hide, @RemovedFromApi) during dex compilation.
+        // This is needed for core libraries because shrinking is disabled (shrink: false),
+        // and without this pre-dex stripping, Proguard/R8 will not remove those annotation attributes
+        // from the final dex files on device.
+        strip_api_annotations: true,
     },
 
     dxflags: [
@@ -373,7 +379,6 @@ java_library {
     sdk_version: "none",
     system_modules: "core-all-system-modules",
     patch_module: "java.base",
-    jarjar_rules: "core-oj-jarjar-rules.txt",
 
     optimize: {
         exclude: "r8_exclude_classes.txt",
