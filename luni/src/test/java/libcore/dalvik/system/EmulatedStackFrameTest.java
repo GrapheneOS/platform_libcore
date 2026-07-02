@@ -21,7 +21,9 @@ import junit.framework.TestCase;
 import java.lang.invoke.MethodType;
 
 import dalvik.system.EmulatedStackFrame;
+import android.platform.test.annotations.DisabledOnRavenwood;
 
+@DisabledOnRavenwood(blockedBy = EmulatedStackFrame.class)
 public class EmulatedStackFrameTest extends TestCase {
 
     public void testReaderWriter_allParamTypes() {

@@ -889,15 +889,9 @@ filegroup {
     exclude_srcs: ["ojluni/src/test/java/**/*.java"],
 }
 
-// Builds the core-tests library.
-java_test {
-    name: "core-tests",
-    visibility: [
-        "//art/build/sdk",
-        "//cts/tests/libcore/luni",
-    ],
+java_defaults {
+    name: "core_test_defaults",
     defaults: ["libcore_java_defaults"],
-    hostdex: true,
     // enable_static_aconfig_pb: true is needed to generate the "aconfig.pb" file for reading
     // aconfig flags in this test module. See go/android-ts-flag-annotation#prerequisites
     enable_static_aconfig_pb: true,
@@ -945,22 +939,14 @@ java_test {
     ],
 
     static_libs: [
-        "apache-xml-tests",
         "core-compat-test-rules",
-        "core-java-9-compatibility-tests",
-        "core-java-9-language-tests",
-        "core-java-11-language-tests",
-        "core-java-17-language-tests",
-        "core-java-21-language-tests",
         "core-test-rules",
         "core-test-utils",
         "core-tests-support",
         "junit-params",
-        "libcore-crypto-tests",
         "mockftpserver",
         "mockito-target",
         "mockwebserver",
-        "nist-pkix-tests",
         "slf4j-jdk14",
         "sqlite-jdbc",
     ],
@@ -995,8 +981,83 @@ java_test {
             "-Xep:InvalidPatternSyntax:OFF",
         ],
     },
+}
 
+// Builds the core-tests library.
+java_test {
+    name: "core-tests",
+    visibility: [
+        "//art/build/sdk",
+        "//cts/tests/libcore/luni",
+    ],
+    defaults: ["core_test_defaults"],
+    hostdex: true,
+    static_libs: [
+        "apache-xml-tests",
+        "core-java-9-compatibility-tests",
+        "core-java-9-language-tests",
+        "core-java-11-language-tests",
+        "core-java-17-language-tests",
+        "core-java-21-language-tests",
+        "libcore-crypto-tests",
+        "nist-pkix-tests",
+    ],
     test_config: "AndroidTest-core-tests.xml",
+}
+
+// Files that are needed in core-tests-ravenwood but excluded in wildcards.
+filegroup {
+    name: "core-tests-ravenwood-sources",
+    srcs: [
+        // Other utility classes
+        "luni/src/test/java/libcore/java/nio/charset/SettableCharsetProvider.java",
+    ],
+    visibility: ["//visibility:private"],
+}
+
+java_test {
+    name: "core-tests-ravenwood",
+    visibility: [
+        "//cts/tests/libcore/luni",
+    ],
+    defaults: ["core_test_defaults"],
+    srcs: [
+        ":core-tests-ravenwood-sources",
+    ],
+    exclude_srcs: [
+        // Ignore tests running against JRE runtime classes
+        "luni/src/test/java/tests/java/**/*.java",
+        "luni/src/test/java/tests/javax/**/*.java",
+        "luni/src/test/java/libcore/java/**/*.java",
+        "luni/src/test/java/libcore/javax/**/*.java",
+        "luni/src/test/java/libcore/jdk/**/*.java",
+        "luni/src/test/java/libcore/sun/**/*.java",
+
+        // Apache Harmony tests also run against JRE runtime classes
+        "harmony-tests/src/test/java/**/*.java",
+        "luni/src/test/java/org/apache/harmony/**/*.java",
+
+        // Tests that are irrelevant on Ravenwood
+        "dalvik/src/test/java/libcore/org/apache/harmony/**/*.java",
+        "luni/src/test/java/crossvmtest/**/*.java",
+        "luni/src/test/java/libcore/highmemorytest/**/*.java",
+
+        // Unsupported APIs on Ravenwood
+        "luni/src/test/java/libcore/android/crypto/**/*.java",
+        "luni/src/test/java/libcore/libcore/icu/**/*.java",
+        "luni/src/test/java/libcore/libcore/net/**/*.java",
+        "luni/src/test/java/tests/com/android/org/bouncycastle/**/*.java",
+        "luni/src/test/java/tests/security/**/*.java",
+        "luni/src/test/java/tests/targets/**/*.java",
+    ],
+    exclude_java_resources: [
+        // Exclude all dex files or else Ravenizer will complain
+        "**/*.dex",
+        ":core-tests-smali-dex",
+    ],
+    static_libs: [
+        "apache-xml-tests",
+    ],
 }
 
 java_test {

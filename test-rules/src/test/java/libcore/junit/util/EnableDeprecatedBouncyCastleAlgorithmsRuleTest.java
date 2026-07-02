@@ -24,12 +24,14 @@ import org.junit.rules.TestRule;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 import sun.security.jca.Providers;
+import android.platform.test.annotations.DisabledOnRavenwood;
 
 import static org.junit.Assert.assertEquals;
 
 /**
  * Tests for {@link EnableDeprecatedBouncyCastleAlgorithmsRule}.
  */
+@DisabledOnRavenwood(reason = "Uses Android-specific sun.security.jca.Providers APIs")
 @RunWith(JUnit4.class)
 public class EnableDeprecatedBouncyCastleAlgorithmsRuleTest {
 

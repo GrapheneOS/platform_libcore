@@ -25,6 +25,7 @@ import android.compat.annotation.UnsupportedAppUsage;
 /**
  * Constants and helper functions for use with {@link Os}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class OsConstants {
     @UnsupportedAppUsage
     private OsConstants() {
@@ -152,13 +153,13 @@ public final class OsConstants {
      */
     public static final int AF_VSOCK;
     public static final int AF_UNSPEC;
-    public static final int AI_ADDRCONFIG = OsConstantsHolder.AI_ADDRCONFIG;
-    public static final int AI_ALL = OsConstantsHolder.AI_ALL;
-    public static final int AI_CANONNAME = OsConstantsHolder.AI_CANONNAME;
-    public static final int AI_NUMERICHOST = OsConstantsHolder.AI_NUMERICHOST;
-    public static final int AI_NUMERICSERV = OsConstantsHolder.AI_NUMERICSERV;
-    public static final int AI_PASSIVE = OsConstantsHolder.AI_PASSIVE;
-    public static final int AI_V4MAPPED = OsConstantsHolder.AI_V4MAPPED;
+    public static final int AI_ADDRCONFIG;
+    public static final int AI_ALL;
+    public static final int AI_CANONNAME;
+    public static final int AI_NUMERICHOST;
+    public static final int AI_NUMERICSERV;
+    public static final int AI_PASSIVE;
+    public static final int AI_V4MAPPED;
     public static final int ARPHRD_ETHER;
 
     /**
@@ -243,17 +244,17 @@ public final class OsConstants {
     public static final int CAP_SYS_TIME;
     public static final int CAP_SYS_TTY_CONFIG;
     public static final int CAP_WAKE_ALARM;
-    public static final int EAI_AGAIN = OsConstantsHolder.EAI_AGAIN;
-    public static final int EAI_BADFLAGS = OsConstantsHolder.EAI_BADFLAGS;
-    public static final int EAI_FAIL = OsConstantsHolder.EAI_FAIL;
-    public static final int EAI_FAMILY = OsConstantsHolder.EAI_FAMILY;
-    public static final int EAI_MEMORY = OsConstantsHolder.EAI_MEMORY;
-    public static final int EAI_NODATA = OsConstantsHolder.EAI_NODATA;
-    public static final int EAI_NONAME = OsConstantsHolder.EAI_NONAME;
-    public static final int EAI_OVERFLOW = OsConstantsHolder.EAI_OVERFLOW;
-    public static final int EAI_SERVICE = OsConstantsHolder.EAI_SERVICE;
-    public static final int EAI_SOCKTYPE = OsConstantsHolder.EAI_SOCKTYPE;
-    public static final int EAI_SYSTEM = OsConstantsHolder.EAI_SYSTEM;
+    public static final int EAI_AGAIN;
+    public static final int EAI_BADFLAGS;
+    public static final int EAI_FAIL;
+    public static final int EAI_FAMILY;
+    public static final int EAI_MEMORY;
+    public static final int EAI_NODATA;
+    public static final int EAI_NONAME;
+    public static final int EAI_OVERFLOW;
+    public static final int EAI_SERVICE;
+    public static final int EAI_SOCKTYPE;
+    public static final int EAI_SYSTEM;
     public static final int E2BIG;
     public static final int EACCES;
     public static final int EADDRINUSE;
@@ -374,17 +375,17 @@ public final class OsConstants {
     @android.annotation.FlaggedApi(com.android.libcore.Flags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
     public static final int F_SEAL_FUTURE_WRITE;
 
-    public static final int F_GETLK = OsConstantsHolder.F_GETLK;
-    public static final int F_GETLK64 = OsConstantsHolder.F_GETLK64;
+    public static final int F_GETLK;
+    public static final int F_GETLK64;
     public static final int F_GETOWN;
     public static final int F_OK;
     public static final int F_RDLCK;
     public static final int F_SETFD;
     public static final int F_SETFL;
-    public static final int F_SETLK = OsConstantsHolder.F_SETLK;
-    public static final int F_SETLK64 = OsConstantsHolder.F_SETLK64;
-    public static final int F_SETLKW = OsConstantsHolder.F_SETLKW;
-    public static final int F_SETLKW64 = OsConstantsHolder.F_SETLKW64;
+    public static final int F_SETLK;
+    public static final int F_SETLK64;
+    public static final int F_SETLKW;
+    public static final int F_SETLKW64;
     public static final int F_SETOWN;
     public static final int F_UNLCK;
     public static final int F_WRLCK;
@@ -542,10 +543,10 @@ public final class OsConstants {
     public static final int NETLINK_XFRM;
 
     public static final int NI_DGRAM;
-    public static final int NI_NAMEREQD = OsConstantsHolder.NI_NAMEREQD;
-    public static final int NI_NOFQDN = OsConstantsHolder.NI_NOFQDN;
-    public static final int NI_NUMERICHOST = OsConstantsHolder.NI_NUMERICHOST;
-    public static final int NI_NUMERICSERV = OsConstantsHolder.NI_NUMERICSERV;
+    public static final int NI_NAMEREQD;
+    public static final int NI_NOFQDN;
+    public static final int NI_NUMERICHOST;
+    public static final int NI_NUMERICSERV;
     public static final int O_ACCMODE;
     public static final int O_APPEND;
     public static final int O_CLOEXEC;
@@ -567,10 +568,10 @@ public final class OsConstants {
      */
     @UnsupportedAppUsage
     @SystemApi(client = MODULE_LIBRARIES)
-    public static final int O_DIRECT = OsConstantsHolder.O_DIRECT;
+    public static final int O_DIRECT;
     public static final int O_EXCL;
     public static final int O_NOCTTY;
-    public static final int O_NOFOLLOW = OsConstantsHolder.O_NOFOLLOW;
+    public static final int O_NOFOLLOW;
     public static final int O_NONBLOCK;
     public static final int O_RDONLY;
     public static final int O_RDWR;
@@ -712,7 +713,7 @@ public final class OsConstants {
     public static final int SIGPWR;
     public static final int SIGQUIT;
     public static final int SIGRTMAX;
-    public static final int SIGRTMIN = OsConstantsHolder.SIGRTMIN;
+    public static final int SIGRTMIN;
     public static final int SIGSEGV;
     public static final int SIGSTKFLT;
     public static final int SIGSTOP;
@@ -915,96 +916,96 @@ public final class OsConstants {
     @SystemApi(client = MODULE_LIBRARIES)
     public static final int XATTR_REPLACE;
     public static final int X_OK;
-    public static final int _SC_2_CHAR_TERM = OsConstantsHolder._SC_2_CHAR_TERM;
-    public static final int _SC_2_C_BIND = OsConstantsHolder._SC_2_C_BIND;
-    public static final int _SC_2_C_DEV = OsConstantsHolder._SC_2_C_DEV;
-    public static final int _SC_2_C_VERSION = OsConstantsHolder._SC_2_C_VERSION;
-    public static final int _SC_2_FORT_DEV = OsConstantsHolder._SC_2_FORT_DEV;
-    public static final int _SC_2_FORT_RUN = OsConstantsHolder._SC_2_FORT_RUN;
-    public static final int _SC_2_LOCALEDEF = OsConstantsHolder._SC_2_LOCALEDEF;
-    public static final int _SC_2_SW_DEV = OsConstantsHolder._SC_2_SW_DEV;
-    public static final int _SC_2_UPE = OsConstantsHolder._SC_2_UPE;
-    public static final int _SC_2_VERSION = OsConstantsHolder._SC_2_VERSION;
-    public static final int _SC_AIO_LISTIO_MAX = OsConstantsHolder._SC_AIO_LISTIO_MAX;
-    public static final int _SC_AIO_MAX = OsConstantsHolder._SC_AIO_MAX;
-    public static final int _SC_AIO_PRIO_DELTA_MAX = OsConstantsHolder._SC_AIO_PRIO_DELTA_MAX;
-    public static final int _SC_ARG_MAX = OsConstantsHolder._SC_ARG_MAX;
-    public static final int _SC_ASYNCHRONOUS_IO = OsConstantsHolder._SC_ASYNCHRONOUS_IO;
-    public static final int _SC_ATEXIT_MAX = OsConstantsHolder._SC_ATEXIT_MAX;
-    public static final int _SC_AVPHYS_PAGES = OsConstantsHolder._SC_AVPHYS_PAGES;
-    public static final int _SC_BC_BASE_MAX = OsConstantsHolder._SC_BC_BASE_MAX;
-    public static final int _SC_BC_DIM_MAX = OsConstantsHolder._SC_BC_DIM_MAX;
-    public static final int _SC_BC_SCALE_MAX = OsConstantsHolder._SC_BC_SCALE_MAX;
-    public static final int _SC_BC_STRING_MAX = OsConstantsHolder._SC_BC_STRING_MAX;
-    public static final int _SC_CHILD_MAX = OsConstantsHolder._SC_CHILD_MAX;
-    public static final int _SC_CLK_TCK = OsConstantsHolder._SC_CLK_TCK;
-    public static final int _SC_COLL_WEIGHTS_MAX = OsConstantsHolder._SC_COLL_WEIGHTS_MAX;
-    public static final int _SC_DELAYTIMER_MAX = OsConstantsHolder._SC_DELAYTIMER_MAX;
-    public static final int _SC_EXPR_NEST_MAX = OsConstantsHolder._SC_EXPR_NEST_MAX;
-    public static final int _SC_FSYNC = OsConstantsHolder._SC_FSYNC;
-    public static final int _SC_GETGR_R_SIZE_MAX = OsConstantsHolder._SC_GETGR_R_SIZE_MAX;
-    public static final int _SC_GETPW_R_SIZE_MAX = OsConstantsHolder._SC_GETPW_R_SIZE_MAX;
-    public static final int _SC_IOV_MAX = OsConstantsHolder._SC_IOV_MAX;
-    public static final int _SC_JOB_CONTROL = OsConstantsHolder._SC_JOB_CONTROL;
-    public static final int _SC_LINE_MAX = OsConstantsHolder._SC_LINE_MAX;
-    public static final int _SC_LOGIN_NAME_MAX = OsConstantsHolder._SC_LOGIN_NAME_MAX;
-    public static final int _SC_MAPPED_FILES = OsConstantsHolder._SC_MAPPED_FILES;
-    public static final int _SC_MEMLOCK = OsConstantsHolder._SC_MEMLOCK;
-    public static final int _SC_MEMLOCK_RANGE = OsConstantsHolder._SC_MEMLOCK_RANGE;
-    public static final int _SC_MEMORY_PROTECTION = OsConstantsHolder._SC_MEMORY_PROTECTION;
-    public static final int _SC_MESSAGE_PASSING = OsConstantsHolder._SC_MESSAGE_PASSING;
-    public static final int _SC_MQ_OPEN_MAX = OsConstantsHolder._SC_MQ_OPEN_MAX;
-    public static final int _SC_MQ_PRIO_MAX = OsConstantsHolder._SC_MQ_PRIO_MAX;
-    public static final int _SC_NGROUPS_MAX = OsConstantsHolder._SC_NGROUPS_MAX;
-    public static final int _SC_NPROCESSORS_CONF = OsConstantsHolder._SC_NPROCESSORS_CONF;
-    public static final int _SC_NPROCESSORS_ONLN = OsConstantsHolder._SC_NPROCESSORS_ONLN;
-    public static final int _SC_OPEN_MAX = OsConstantsHolder._SC_OPEN_MAX;
-    public static final int _SC_PAGESIZE = OsConstantsHolder._SC_PAGESIZE;
-    public static final int _SC_PAGE_SIZE = OsConstantsHolder._SC_PAGE_SIZE;
-    public static final int _SC_PASS_MAX = OsConstantsHolder._SC_PASS_MAX;
-    public static final int _SC_PHYS_PAGES = OsConstantsHolder._SC_PHYS_PAGES;
-    public static final int _SC_PRIORITIZED_IO = OsConstantsHolder._SC_PRIORITIZED_IO;
-    public static final int _SC_PRIORITY_SCHEDULING = OsConstantsHolder._SC_PRIORITY_SCHEDULING;
-    public static final int _SC_REALTIME_SIGNALS = OsConstantsHolder._SC_REALTIME_SIGNALS;
-    public static final int _SC_RE_DUP_MAX = OsConstantsHolder._SC_RE_DUP_MAX;
-    public static final int _SC_RTSIG_MAX = OsConstantsHolder._SC_RTSIG_MAX;
-    public static final int _SC_SAVED_IDS = OsConstantsHolder._SC_SAVED_IDS;
-    public static final int _SC_SEMAPHORES = OsConstantsHolder._SC_SEMAPHORES;
-    public static final int _SC_SEM_NSEMS_MAX = OsConstantsHolder._SC_SEM_NSEMS_MAX;
-    public static final int _SC_SEM_VALUE_MAX = OsConstantsHolder._SC_SEM_VALUE_MAX;
-    public static final int _SC_SHARED_MEMORY_OBJECTS = OsConstantsHolder._SC_SHARED_MEMORY_OBJECTS;
-    public static final int _SC_SIGQUEUE_MAX = OsConstantsHolder._SC_SIGQUEUE_MAX;
-    public static final int _SC_STREAM_MAX = OsConstantsHolder._SC_STREAM_MAX;
-    public static final int _SC_SYNCHRONIZED_IO = OsConstantsHolder._SC_SYNCHRONIZED_IO;
-    public static final int _SC_THREADS = OsConstantsHolder._SC_THREADS;
-    public static final int _SC_THREAD_ATTR_STACKADDR = OsConstantsHolder._SC_THREAD_ATTR_STACKADDR;
-    public static final int _SC_THREAD_ATTR_STACKSIZE = OsConstantsHolder._SC_THREAD_ATTR_STACKSIZE;
-    public static final int _SC_THREAD_DESTRUCTOR_ITERATIONS = OsConstantsHolder._SC_THREAD_DESTRUCTOR_ITERATIONS;
-    public static final int _SC_THREAD_KEYS_MAX = OsConstantsHolder._SC_THREAD_KEYS_MAX;
-    public static final int _SC_THREAD_PRIORITY_SCHEDULING = OsConstantsHolder._SC_THREAD_PRIORITY_SCHEDULING;
-    public static final int _SC_THREAD_PRIO_INHERIT = OsConstantsHolder._SC_THREAD_PRIO_INHERIT;
-    public static final int _SC_THREAD_PRIO_PROTECT = OsConstantsHolder._SC_THREAD_PRIO_PROTECT;
-    public static final int _SC_THREAD_SAFE_FUNCTIONS = OsConstantsHolder._SC_THREAD_SAFE_FUNCTIONS;
-    public static final int _SC_THREAD_STACK_MIN = OsConstantsHolder._SC_THREAD_STACK_MIN;
-    public static final int _SC_THREAD_THREADS_MAX = OsConstantsHolder._SC_THREAD_THREADS_MAX;
-    public static final int _SC_TIMERS = OsConstantsHolder._SC_TIMERS;
-    public static final int _SC_TIMER_MAX = OsConstantsHolder._SC_TIMER_MAX;
-    public static final int _SC_TTY_NAME_MAX = OsConstantsHolder._SC_TTY_NAME_MAX;
-    public static final int _SC_TZNAME_MAX = OsConstantsHolder._SC_TZNAME_MAX;
-    public static final int _SC_VERSION = OsConstantsHolder._SC_VERSION;
-    public static final int _SC_XBS5_ILP32_OFF32 = OsConstantsHolder._SC_XBS5_ILP32_OFF32;
-    public static final int _SC_XBS5_ILP32_OFFBIG = OsConstantsHolder._SC_XBS5_ILP32_OFFBIG;
-    public static final int _SC_XBS5_LP64_OFF64 = OsConstantsHolder._SC_XBS5_LP64_OFF64;
-    public static final int _SC_XBS5_LPBIG_OFFBIG = OsConstantsHolder._SC_XBS5_LPBIG_OFFBIG;
-    public static final int _SC_XOPEN_CRYPT = OsConstantsHolder._SC_XOPEN_CRYPT;
-    public static final int _SC_XOPEN_ENH_I18N = OsConstantsHolder._SC_XOPEN_ENH_I18N;
-    public static final int _SC_XOPEN_LEGACY = OsConstantsHolder._SC_XOPEN_LEGACY;
-    public static final int _SC_XOPEN_REALTIME = OsConstantsHolder._SC_XOPEN_REALTIME;
-    public static final int _SC_XOPEN_REALTIME_THREADS = OsConstantsHolder._SC_XOPEN_REALTIME_THREADS;
-    public static final int _SC_XOPEN_SHM = OsConstantsHolder._SC_XOPEN_SHM;
-    public static final int _SC_XOPEN_UNIX = OsConstantsHolder._SC_XOPEN_UNIX;
-    public static final int _SC_XOPEN_VERSION = OsConstantsHolder._SC_XOPEN_VERSION;
-    public static final int _SC_XOPEN_XCU_VERSION = OsConstantsHolder._SC_XOPEN_XCU_VERSION;
+    public static final int _SC_2_CHAR_TERM;
+    public static final int _SC_2_C_BIND;
+    public static final int _SC_2_C_DEV;
+    public static final int _SC_2_C_VERSION;
+    public static final int _SC_2_FORT_DEV;
+    public static final int _SC_2_FORT_RUN;
+    public static final int _SC_2_LOCALEDEF;
+    public static final int _SC_2_SW_DEV;
+    public static final int _SC_2_UPE;
+    public static final int _SC_2_VERSION;
+    public static final int _SC_AIO_LISTIO_MAX;
+    public static final int _SC_AIO_MAX;
+    public static final int _SC_AIO_PRIO_DELTA_MAX;
+    public static final int _SC_ARG_MAX;
+    public static final int _SC_ASYNCHRONOUS_IO;
+    public static final int _SC_ATEXIT_MAX;
+    public static final int _SC_AVPHYS_PAGES;
+    public static final int _SC_BC_BASE_MAX;
+    public static final int _SC_BC_DIM_MAX;
+    public static final int _SC_BC_SCALE_MAX;
+    public static final int _SC_BC_STRING_MAX;
+    public static final int _SC_CHILD_MAX;
+    public static final int _SC_CLK_TCK;
+    public static final int _SC_COLL_WEIGHTS_MAX;
+    public static final int _SC_DELAYTIMER_MAX;
+    public static final int _SC_EXPR_NEST_MAX;
+    public static final int _SC_FSYNC;
+    public static final int _SC_GETGR_R_SIZE_MAX;
+    public static final int _SC_GETPW_R_SIZE_MAX;
+    public static final int _SC_IOV_MAX;
+    public static final int _SC_JOB_CONTROL;
+    public static final int _SC_LINE_MAX;
+    public static final int _SC_LOGIN_NAME_MAX;
+    public static final int _SC_MAPPED_FILES;
+    public static final int _SC_MEMLOCK;
+    public static final int _SC_MEMLOCK_RANGE;
+    public static final int _SC_MEMORY_PROTECTION;
+    public static final int _SC_MESSAGE_PASSING;
+    public static final int _SC_MQ_OPEN_MAX;
+    public static final int _SC_MQ_PRIO_MAX;
+    public static final int _SC_NGROUPS_MAX;
+    public static final int _SC_NPROCESSORS_CONF;
+    public static final int _SC_NPROCESSORS_ONLN;
+    public static final int _SC_OPEN_MAX;
+    public static final int _SC_PAGESIZE;
+    public static final int _SC_PAGE_SIZE;
+    public static final int _SC_PASS_MAX;
+    public static final int _SC_PHYS_PAGES;
+    public static final int _SC_PRIORITIZED_IO;
+    public static final int _SC_PRIORITY_SCHEDULING;
+    public static final int _SC_REALTIME_SIGNALS;
+    public static final int _SC_RE_DUP_MAX;
+    public static final int _SC_RTSIG_MAX;
+    public static final int _SC_SAVED_IDS;
+    public static final int _SC_SEMAPHORES;
+    public static final int _SC_SEM_NSEMS_MAX;
+    public static final int _SC_SEM_VALUE_MAX;
+    public static final int _SC_SHARED_MEMORY_OBJECTS;
+    public static final int _SC_SIGQUEUE_MAX;
+    public static final int _SC_STREAM_MAX;
+    public static final int _SC_SYNCHRONIZED_IO;
+    public static final int _SC_THREADS;
+    public static final int _SC_THREAD_ATTR_STACKADDR;
+    public static final int _SC_THREAD_ATTR_STACKSIZE;
+    public static final int _SC_THREAD_DESTRUCTOR_ITERATIONS;
+    public static final int _SC_THREAD_KEYS_MAX;
+    public static final int _SC_THREAD_PRIORITY_SCHEDULING;
+    public static final int _SC_THREAD_PRIO_INHERIT;
+    public static final int _SC_THREAD_PRIO_PROTECT;
+    public static final int _SC_THREAD_SAFE_FUNCTIONS;
+    public static final int _SC_THREAD_STACK_MIN;
+    public static final int _SC_THREAD_THREADS_MAX;
+    public static final int _SC_TIMERS;
+    public static final int _SC_TIMER_MAX;
+    public static final int _SC_TTY_NAME_MAX;
+    public static final int _SC_TZNAME_MAX;
+    public static final int _SC_VERSION;
+    public static final int _SC_XBS5_ILP32_OFF32;
+    public static final int _SC_XBS5_ILP32_OFFBIG;
+    public static final int _SC_XBS5_LP64_OFF64;
+    public static final int _SC_XBS5_LPBIG_OFFBIG;
+    public static final int _SC_XOPEN_CRYPT;
+    public static final int _SC_XOPEN_ENH_I18N;
+    public static final int _SC_XOPEN_LEGACY;
+    public static final int _SC_XOPEN_REALTIME;
+    public static final int _SC_XOPEN_REALTIME_THREADS;
+    public static final int _SC_XOPEN_SHM;
+    public static final int _SC_XOPEN_UNIX;
+    public static final int _SC_XOPEN_VERSION;
+    public static final int _SC_XOPEN_XCU_VERSION;
 
     /**
      * Returns the string name of a getaddrinfo(3) error value.
@@ -1060,6 +1061,8 @@ public final class OsConstants {
     }
 
     static {
+        OsConstantsHolder.initConstants();
+
         // Setting values of these fields at their definition site will make metalava expose them
         // in the APIs. A sensible Linux port is unlikely to change values of these constants.
         // However, on macOS AF_INET6 is 30. macOS support was dropped, but I am using that as an
@@ -1073,7 +1076,13 @@ public final class OsConstants {
         AF_UNIX = 1;
         AF_VSOCK = 40;
         AF_UNSPEC = 0;
-
+        AI_ADDRCONFIG = OsConstantsHolder.AI_ADDRCONFIG;
+        AI_ALL = OsConstantsHolder.AI_ALL;
+        AI_CANONNAME = OsConstantsHolder.AI_CANONNAME;
+        AI_NUMERICHOST = OsConstantsHolder.AI_NUMERICHOST;
+        AI_NUMERICSERV = OsConstantsHolder.AI_NUMERICSERV;
+        AI_PASSIVE = OsConstantsHolder.AI_PASSIVE;
+        AI_V4MAPPED = OsConstantsHolder.AI_V4MAPPED;
         ARPHRD_ETHER = 1;
         ARPHRD_LOOPBACK = 772;
         ASHMEM_GET_PROT_MASK = 30470;
@@ -1122,6 +1131,18 @@ public final class OsConstants {
         CAP_SYS_TTY_CONFIG = 26;
         CAP_WAKE_ALARM = 35;
         _LINUX_CAPABILITY_VERSION_3 = 0x20080522;
+
+        EAI_AGAIN = OsConstantsHolder.EAI_AGAIN;
+        EAI_BADFLAGS = OsConstantsHolder.EAI_BADFLAGS;
+        EAI_FAIL = OsConstantsHolder.EAI_FAIL;
+        EAI_FAMILY = OsConstantsHolder.EAI_FAMILY;
+        EAI_MEMORY = OsConstantsHolder.EAI_MEMORY;
+        EAI_NODATA = OsConstantsHolder.EAI_NODATA;
+        EAI_NONAME = OsConstantsHolder.EAI_NONAME;
+        EAI_OVERFLOW = OsConstantsHolder.EAI_OVERFLOW;
+        EAI_SERVICE = OsConstantsHolder.EAI_SERVICE;
+        EAI_SOCKTYPE = OsConstantsHolder.EAI_SOCKTYPE;
+        EAI_SYSTEM = OsConstantsHolder.EAI_SYSTEM;
 
         // Defined in POSIX: https://pubs.opengroup.org/onlinepubs/9799919799/functions/stdin.html
         STDIN_FILENO = 0;
@@ -1227,6 +1248,8 @@ public final class OsConstants {
         F_DUPFD_CLOEXEC = 1030;
         F_GETFD = 1;
         F_GETFL = 3;
+        F_GETLK = OsConstantsHolder.F_GETLK;
+        F_GETLK64 = OsConstantsHolder.F_GETLK64;
         F_GETOWN = 9;
         F_GET_SEALS = 1034;
         F_SEAL_WRITE = 8;
@@ -1236,6 +1259,10 @@ public final class OsConstants {
         F_RDLCK = 0;
         F_SETFD = 2;
         F_SETFL = 4;
+        F_SETLK = OsConstantsHolder.F_SETLK;
+        F_SETLK64 = OsConstantsHolder.F_SETLK64;
+        F_SETLKW = OsConstantsHolder.F_SETLKW;
+        F_SETLKW64 = OsConstantsHolder.F_SETLKW64;
         F_SETOWN = 8;
         F_UNLCK = 2;
         F_WRLCK = 1;
@@ -1366,13 +1393,19 @@ public final class OsConstants {
         NETLINK_XFRM = 6;
 
         NI_DGRAM = 16;
+        NI_NAMEREQD = OsConstantsHolder.NI_NAMEREQD;
+        NI_NOFQDN = OsConstantsHolder.NI_NOFQDN;
+        NI_NUMERICHOST = OsConstantsHolder.NI_NUMERICHOST;
+        NI_NUMERICSERV = OsConstantsHolder.NI_NUMERICSERV;
 
         O_ACCMODE = 3;
         O_APPEND = 1024;
         O_CLOEXEC = 524288;
         O_CREAT = 64;
+        O_DIRECT = OsConstantsHolder.O_DIRECT;
         O_EXCL = 128;
         O_NOCTTY = 256;
+        O_NOFOLLOW = OsConstantsHolder.O_NOFOLLOW;
         O_NONBLOCK = 2048;
         O_RDONLY = 0;
         O_RDWR = 2;
@@ -1450,6 +1483,7 @@ public final class OsConstants {
         SIGPWR = 30;
         SIGQUIT = 3;
         SIGRTMAX = 64;
+        SIGRTMIN = OsConstantsHolder.SIGRTMIN;
         SIGSEGV = 11;
         SIGSTKFLT = 16;
         SIGSTOP = 19;
@@ -1570,6 +1604,97 @@ public final class OsConstants {
         XATTR_CREATE = 1;
         XATTR_REPLACE = 2;
         X_OK = 1;
+
+        _SC_2_CHAR_TERM = OsConstantsHolder._SC_2_CHAR_TERM;
+        _SC_2_C_BIND = OsConstantsHolder._SC_2_C_BIND;
+        _SC_2_C_DEV = OsConstantsHolder._SC_2_C_DEV;
+        _SC_2_C_VERSION = OsConstantsHolder._SC_2_C_VERSION;
+        _SC_2_FORT_DEV = OsConstantsHolder._SC_2_FORT_DEV;
+        _SC_2_FORT_RUN = OsConstantsHolder._SC_2_FORT_RUN;
+        _SC_2_LOCALEDEF = OsConstantsHolder._SC_2_LOCALEDEF;
+        _SC_2_SW_DEV = OsConstantsHolder._SC_2_SW_DEV;
+        _SC_2_UPE = OsConstantsHolder._SC_2_UPE;
+        _SC_2_VERSION = OsConstantsHolder._SC_2_VERSION;
+        _SC_AIO_LISTIO_MAX = OsConstantsHolder._SC_AIO_LISTIO_MAX;
+        _SC_AIO_MAX = OsConstantsHolder._SC_AIO_MAX;
+        _SC_AIO_PRIO_DELTA_MAX = OsConstantsHolder._SC_AIO_PRIO_DELTA_MAX;
+        _SC_ARG_MAX = OsConstantsHolder._SC_ARG_MAX;
+        _SC_ASYNCHRONOUS_IO = OsConstantsHolder._SC_ASYNCHRONOUS_IO;
+        _SC_ATEXIT_MAX = OsConstantsHolder._SC_ATEXIT_MAX;
+        _SC_AVPHYS_PAGES = OsConstantsHolder._SC_AVPHYS_PAGES;
+        _SC_BC_BASE_MAX = OsConstantsHolder._SC_BC_BASE_MAX;
+        _SC_BC_DIM_MAX = OsConstantsHolder._SC_BC_DIM_MAX;
+        _SC_BC_SCALE_MAX = OsConstantsHolder._SC_BC_SCALE_MAX;
+        _SC_BC_STRING_MAX = OsConstantsHolder._SC_BC_STRING_MAX;
+        _SC_CHILD_MAX = OsConstantsHolder._SC_CHILD_MAX;
+        _SC_CLK_TCK = OsConstantsHolder._SC_CLK_TCK;
+        _SC_COLL_WEIGHTS_MAX = OsConstantsHolder._SC_COLL_WEIGHTS_MAX;
+        _SC_DELAYTIMER_MAX = OsConstantsHolder._SC_DELAYTIMER_MAX;
+        _SC_EXPR_NEST_MAX = OsConstantsHolder._SC_EXPR_NEST_MAX;
+        _SC_FSYNC = OsConstantsHolder._SC_FSYNC;
+        _SC_GETGR_R_SIZE_MAX = OsConstantsHolder._SC_GETGR_R_SIZE_MAX;
+        _SC_GETPW_R_SIZE_MAX = OsConstantsHolder._SC_GETPW_R_SIZE_MAX;
+        _SC_IOV_MAX = OsConstantsHolder._SC_IOV_MAX;
+        _SC_JOB_CONTROL = OsConstantsHolder._SC_JOB_CONTROL;
+        _SC_LINE_MAX = OsConstantsHolder._SC_LINE_MAX;
+        _SC_LOGIN_NAME_MAX = OsConstantsHolder._SC_LOGIN_NAME_MAX;
+        _SC_MAPPED_FILES = OsConstantsHolder._SC_MAPPED_FILES;
+        _SC_MEMLOCK = OsConstantsHolder._SC_MEMLOCK;
+        _SC_MEMLOCK_RANGE = OsConstantsHolder._SC_MEMLOCK_RANGE;
+        _SC_MEMORY_PROTECTION = OsConstantsHolder._SC_MEMORY_PROTECTION;
+        _SC_MESSAGE_PASSING = OsConstantsHolder._SC_MESSAGE_PASSING;
+        _SC_MQ_OPEN_MAX = OsConstantsHolder._SC_MQ_OPEN_MAX;
+        _SC_MQ_PRIO_MAX = OsConstantsHolder._SC_MQ_PRIO_MAX;
+        _SC_NGROUPS_MAX = OsConstantsHolder._SC_NGROUPS_MAX;
+        _SC_NPROCESSORS_CONF = OsConstantsHolder._SC_NPROCESSORS_CONF;
+        _SC_NPROCESSORS_ONLN = OsConstantsHolder._SC_NPROCESSORS_ONLN;
+        _SC_OPEN_MAX = OsConstantsHolder._SC_OPEN_MAX;
+        _SC_PAGESIZE = OsConstantsHolder._SC_PAGESIZE;
+        _SC_PAGE_SIZE = OsConstantsHolder._SC_PAGE_SIZE;
+        _SC_PASS_MAX = OsConstantsHolder._SC_PASS_MAX;
+        _SC_PHYS_PAGES = OsConstantsHolder._SC_PHYS_PAGES;
+        _SC_PRIORITIZED_IO = OsConstantsHolder._SC_PRIORITIZED_IO;
+        _SC_PRIORITY_SCHEDULING = OsConstantsHolder._SC_PRIORITY_SCHEDULING;
+        _SC_REALTIME_SIGNALS = OsConstantsHolder._SC_REALTIME_SIGNALS;
+        _SC_RE_DUP_MAX = OsConstantsHolder._SC_RE_DUP_MAX;
+        _SC_RTSIG_MAX = OsConstantsHolder._SC_RTSIG_MAX;
+        _SC_SAVED_IDS = OsConstantsHolder._SC_SAVED_IDS;
+        _SC_SEMAPHORES = OsConstantsHolder._SC_SEMAPHORES;
+        _SC_SEM_NSEMS_MAX = OsConstantsHolder._SC_SEM_NSEMS_MAX;
+        _SC_SEM_VALUE_MAX = OsConstantsHolder._SC_SEM_VALUE_MAX;
+        _SC_SHARED_MEMORY_OBJECTS = OsConstantsHolder._SC_SHARED_MEMORY_OBJECTS;
+        _SC_SIGQUEUE_MAX = OsConstantsHolder._SC_SIGQUEUE_MAX;
+        _SC_STREAM_MAX = OsConstantsHolder._SC_STREAM_MAX;
+        _SC_SYNCHRONIZED_IO = OsConstantsHolder._SC_SYNCHRONIZED_IO;
+        _SC_THREADS = OsConstantsHolder._SC_THREADS;
+        _SC_THREAD_ATTR_STACKADDR = OsConstantsHolder._SC_THREAD_ATTR_STACKADDR;
+        _SC_THREAD_ATTR_STACKSIZE = OsConstantsHolder._SC_THREAD_ATTR_STACKSIZE;
+        _SC_THREAD_DESTRUCTOR_ITERATIONS = OsConstantsHolder._SC_THREAD_DESTRUCTOR_ITERATIONS;
+        _SC_THREAD_KEYS_MAX = OsConstantsHolder._SC_THREAD_KEYS_MAX;
+        _SC_THREAD_PRIORITY_SCHEDULING = OsConstantsHolder._SC_THREAD_PRIORITY_SCHEDULING;
+        _SC_THREAD_PRIO_INHERIT = OsConstantsHolder._SC_THREAD_PRIO_INHERIT;
+        _SC_THREAD_PRIO_PROTECT = OsConstantsHolder._SC_THREAD_PRIO_PROTECT;
+        _SC_THREAD_SAFE_FUNCTIONS = OsConstantsHolder._SC_THREAD_SAFE_FUNCTIONS;
+        _SC_THREAD_STACK_MIN = OsConstantsHolder._SC_THREAD_STACK_MIN;
+        _SC_THREAD_THREADS_MAX = OsConstantsHolder._SC_THREAD_THREADS_MAX;
+        _SC_TIMERS = OsConstantsHolder._SC_TIMERS;
+        _SC_TIMER_MAX = OsConstantsHolder._SC_TIMER_MAX;
+        _SC_TTY_NAME_MAX = OsConstantsHolder._SC_TTY_NAME_MAX;
+        _SC_TZNAME_MAX = OsConstantsHolder._SC_TZNAME_MAX;
+        _SC_VERSION = OsConstantsHolder._SC_VERSION;
+        _SC_XBS5_ILP32_OFF32 = OsConstantsHolder._SC_XBS5_ILP32_OFF32;
+        _SC_XBS5_ILP32_OFFBIG = OsConstantsHolder._SC_XBS5_ILP32_OFFBIG;
+        _SC_XBS5_LP64_OFF64 = OsConstantsHolder._SC_XBS5_LP64_OFF64;
+        _SC_XBS5_LPBIG_OFFBIG = OsConstantsHolder._SC_XBS5_LPBIG_OFFBIG;
+        _SC_XOPEN_CRYPT = OsConstantsHolder._SC_XOPEN_CRYPT;
+        _SC_XOPEN_ENH_I18N = OsConstantsHolder._SC_XOPEN_ENH_I18N;
+        _SC_XOPEN_LEGACY = OsConstantsHolder._SC_XOPEN_LEGACY;
+        _SC_XOPEN_REALTIME = OsConstantsHolder._SC_XOPEN_REALTIME;
+        _SC_XOPEN_REALTIME_THREADS = OsConstantsHolder._SC_XOPEN_REALTIME_THREADS;
+        _SC_XOPEN_SHM = OsConstantsHolder._SC_XOPEN_SHM;
+        _SC_XOPEN_UNIX = OsConstantsHolder._SC_XOPEN_UNIX;
+        _SC_XOPEN_VERSION = OsConstantsHolder._SC_XOPEN_VERSION;
+        _SC_XOPEN_XCU_VERSION = OsConstantsHolder._SC_XOPEN_XCU_VERSION;
     }
 
     /**

@@ -16,6 +16,7 @@
 
 package libcore.dalvik.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
 import android.system.Os;
 import android.system.OsConstants;
 import junit.framework.TestCase;
@@ -32,6 +33,7 @@ import java.util.Set;
 
 import dalvik.system.BlockGuard;
 
+@DisabledOnRavenwood(reason = "BlockGuard behavior differs on host")
 public class BlockGuardTest extends TestCase {
 
     private BlockGuard.Policy oldPolicy;

@@ -441,3 +441,13 @@ filegroup {
         ":non_openjdk_javadoc_files",
     ],
 }
+
+filegroup {
+    name: "libcore-ravenwood-sources",
+    visibility: [
+        "//frameworks/base/ravenwood",
+    ],
+    srcs: [
+        "*/src/main/java/**/*_ravenwood.java",
+    ],
+}

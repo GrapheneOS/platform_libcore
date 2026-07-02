@@ -16,6 +16,7 @@
 
 package libcore.libcore.util;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
 import android.platform.test.annotations.RequiresFlagsEnabled;
 
 import java.util.Collection;
@@ -25,6 +26,7 @@ import libcore.util.NativeAllocationRegistry;
 
 import org.junit.Ignore;
 
+@DisabledOnRavenwood(reason = "Uses fake NativeAllocationRegistry due to missing ART intrinsic")
 public class NativeAllocationRegistryTest extends TestCase {
 
     static {

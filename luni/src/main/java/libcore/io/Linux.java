@@ -17,6 +17,8 @@
 package libcore.io;
 
 import android.ravenwood.annotation.RavenwoodKeepWholeClass;
+import android.ravenwood.annotation.RavenwoodRedirect;
+import android.ravenwood.annotation.RavenwoodRedirectionClass;
 import android.system.ErrnoException;
 import android.system.GaiException;
 import android.system.Int32Ref;
@@ -51,6 +53,7 @@ import java.nio.ByteBuffer;
 import java.nio.NioUtils;
 
 @RavenwoodKeepWholeClass
+@RavenwoodRedirectionClass("Linux_ravenwood")
 public final class Linux implements Os {
     Linux() { }
 
@@ -155,6 +158,7 @@ public final class Linux implements Os {
     @CriticalNative
     private static native int nativeGetuid();
     @Override
+    @RavenwoodRedirect
     public int getuid() {
         return nativeGetuid();
     }

@@ -16,23 +16,20 @@
 
 package libcore.dalvik.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import junit.framework.TestCase;
-import libcore.io.Streams;
 
 import java.io.File;
-import java.io.InputStream;
 import java.lang.reflect.Method;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
 
 import dalvik.system.DelegateLastClassLoader;
 import dalvik.system.PathClassLoader;
 
+@DisabledOnRavenwood(blockedBy = DelegateLastClassLoader.class)
 public class DelegateLastClassLoaderTest extends TestCase {
 
     // NOTE: the jar files used by this test are created by create_test_jars.sh in the same

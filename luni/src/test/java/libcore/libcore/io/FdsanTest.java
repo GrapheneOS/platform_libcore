@@ -16,6 +16,8 @@
 
 package libcore.libcore.io;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -29,6 +31,7 @@ import junit.framework.TestCase;
 
 import libcore.io.Libcore;
 
+@DisabledOnRavenwood(reason = "Fdsan is unsupported on Ravenwood")
 public class FdsanTest extends TestCase {
     public void testFileInputStream() throws Exception {
         try (FileInputStream fis = new FileInputStream("/dev/null")) {

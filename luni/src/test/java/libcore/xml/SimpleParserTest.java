@@ -226,7 +226,7 @@ public class SimpleParserTest extends TestCase {
                 text.toString().contains("test"));
     }
     public void testGetValue() throws Exception{
-        parser.parse(getClass().getResourceAsStream("/staffNS.xml"),
+        parser.parse(getClass().getResource("/staffNS.xml").toString(),
                 new DefaultHandler() {
             boolean firstAddressElem = true;
             @Override
