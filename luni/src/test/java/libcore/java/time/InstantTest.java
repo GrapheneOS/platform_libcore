@@ -16,6 +16,7 @@
 package libcore.java.time;
 
 import org.junit.Test;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalUnit;
@@ -49,5 +50,14 @@ public class InstantTest {
         assertEquals(false, Instant.EPOCH.isSupported(ChronoUnit.MILLENNIA));
         assertEquals(false, Instant.EPOCH.isSupported(ChronoUnit.ERAS));
         assertEquals(false, Instant.EPOCH.isSupported(ChronoUnit.FOREVER));
+    }
+
+    @Test
+    public void test_until_Instant() {
+        Instant start = Instant.ofEpochSecond(1000);
+        Instant end = Instant.ofEpochSecond(1500, 500);
+        assertEquals(Duration.ofSeconds(500, 500), start.until(end));
+        assertEquals(Duration.ofSeconds(-500, -500), end.until(start));
+        assertEquals(Duration.ZERO, start.until(start));
     }
 }
