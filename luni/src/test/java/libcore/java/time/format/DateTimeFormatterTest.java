@@ -19,6 +19,7 @@ import org.junit.Assume;
 import org.junit.Test;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -134,5 +135,13 @@ public class DateTimeFormatterTest {
                 .withLocale(new Locale("tok"))
                 .withZone(ZoneOffset.UTC);
         assertEquals("00:00", dateTimeFormatter.format(TEST_INSTANT));
+    }
+
+    @Test
+    public void test_ofLocalizedPattern() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofLocalizedPattern("yMd").withLocale(Locale.US);
+        LocalDate date = LocalDate.of(2026, 6, 29);
+        String formatted = date.format(formatter);
+        assertEquals("6/29/2026", formatted);
     }
 }
