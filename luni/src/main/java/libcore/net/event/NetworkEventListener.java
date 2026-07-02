@@ -21,6 +21,7 @@ import android.compat.annotation.UnsupportedAppUsage;
 /**
  * A base class for objects interested in network events.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public class NetworkEventListener {
 
   @UnsupportedAppUsage

@@ -17,6 +17,7 @@
 package libcore.libcore.net;
 
 import junit.framework.TestCase;
+import android.platform.test.annotations.DisabledOnRavenwood;
 import libcore.io.IoUtils;
 import libcore.net.NetworkSecurityPolicy;
 import java.io.Closeable;
@@ -132,6 +133,8 @@ public class NetworkSecurityPolicyTest extends TestCase {
         }
     }
 
+    @DisabledOnRavenwood(
+            reason = "FTP is handled by host JRE which does not honor NetworkSecurityPolicy")
     public void testCleartextTrafficPolicyWithFtpURLConnection() throws Exception {
         // Assert that client transmits some data when cleartext traffic is permitted.
         NetworkSecurityPolicy.setInstance(new TestNetworkSecurityPolicy(true));
@@ -187,6 +190,8 @@ public class NetworkSecurityPolicyTest extends TestCase {
         }
     }
 
+    @DisabledOnRavenwood(
+            reason = "FTP is handled by host JRE which does not honor NetworkSecurityPolicy")
     public void testCleartextTrafficPolicyWithJarFtpURLConnection() throws Exception {
         // Assert that client transmits some data when cleartext traffic is permitted.
         NetworkSecurityPolicy.setInstance(new TestNetworkSecurityPolicy(true));
@@ -215,6 +220,9 @@ public class NetworkSecurityPolicyTest extends TestCase {
         }
     }
 
+    @DisabledOnRavenwood(
+            reason = "SocketHandler is handled by host JRE which do not "
+                    + "honor NetworkSecurityPolicy")
     public void testCleartextTrafficPolicyWithLoggingSocketHandler() throws Exception {
         // Assert that client transmits some data when cleartext traffic is permitted.
         NetworkSecurityPolicy.setInstance(new TestNetworkSecurityPolicy(true));
