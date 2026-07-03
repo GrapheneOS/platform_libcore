@@ -16,6 +16,8 @@
 
 package libcore.dalvik.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import java.lang.reflect.Method;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -23,18 +25,17 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import libcore.io.Streams;
 import junit.framework.TestCase;
 
-import dalvik.system.BaseDexClassLoader;
 import dalvik.system.InMemoryDexClassLoader;
 import dalvik.system.DexPathList;
 
 /**
  * Tests for the class {@link InMemoryDexClassLoader}.
  */
+@DisabledOnRavenwood(blockedBy = InMemoryDexClassLoader.class)
 public class InMemoryDexClassLoaderTest extends TestCase {
     private static final String PACKAGE_PATH = "dalvik/system/";
 

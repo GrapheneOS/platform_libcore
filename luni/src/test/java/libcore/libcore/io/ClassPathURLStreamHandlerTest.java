@@ -16,6 +16,8 @@
 
 package libcore.libcore.io;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import junit.framework.TestCase;
 
 import java.io.File;
@@ -34,6 +36,7 @@ import libcore.io.Streams;
 
 import tests.support.resource.Support_Resources;
 
+@DisabledOnRavenwood(blockedBy = ClassPathURLStreamHandler.class)
 public class ClassPathURLStreamHandlerTest extends TestCase {
 
     // A well formed jar file with 6 entries.

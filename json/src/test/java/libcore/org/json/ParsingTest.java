@@ -16,8 +16,6 @@
 
 package libcore.org.json;
 
-import android.platform.test.annotations.DisabledOnRavenwood;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -134,7 +132,6 @@ public class ParsingTest extends TestCase {
         assertParsed(message, 0x80000000L, "0x80000000");
     }
 
-    @DisabledOnRavenwood(reason = "Included in knownfailures.txt")
     public void test64BitHexValues() throws JSONException {
         assertParsed("Large hex longs shouldn't be yield ints or strings",
                 -1L, "0xFFFFFFFFFFFFFFFF");

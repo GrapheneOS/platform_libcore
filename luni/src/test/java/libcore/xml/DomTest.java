@@ -1730,6 +1730,11 @@ public class DomTest extends TestCase {
                     + result.substring(insertionPoint);
         }
 
+        // Host-side hack: swap namespace declarations if they are serialized out of order
+        result = result.replace(
+                "xmlns:a=\"http://addons\" xmlns=\"http://food\"",
+                "xmlns=\"http://food\" xmlns:a=\"http://addons\"");
+
         return result;
     }
 

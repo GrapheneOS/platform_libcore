@@ -8,6 +8,10 @@
     },
     {
       "name": "libcore-sdk-current-test"
+    },
+    {
+      "name": "CtsLibcoreTestCasesRavenwood",
+      "host": true
     }
   ],
   "presubmit-large": [

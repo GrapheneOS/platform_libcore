@@ -1305,8 +1305,8 @@ static void ExpatAttributes_freeAttributes(JNIEnv*, jobject, jlong pointer) {
  *
  * @param clazz Java ExpatParser class
  */
-static void ExpatParser_staticInitialize(JNIEnv* env, jobject classObject, jstring empty) {
-    jclass clazz = reinterpret_cast<jclass>(classObject);
+static void ExpatParser_staticInitialize(JNIEnv* env, jobject, jstring empty) {
+    jclass clazz = env->FindClass("org/apache/harmony/xml/ExpatParser");
     startElementMethod = env->GetMethodID(clazz, "startElement",
         "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI)V");
     if (startElementMethod == NULL) return;
@@ -1377,7 +1377,10 @@ static JNINativeMethod parserMethods[] = {
     NATIVE_METHOD(ExpatParser, line, "(J)I"),
     NATIVE_METHOD(ExpatParser, release, "(J)V"),
     NATIVE_METHOD(ExpatParser, releaseParser, "(J)V"),
-    NATIVE_METHOD(ExpatParser, staticInitialize, "(Ljava/lang/String;)V"),
+};
+
+static JNINativeMethod initializerMethods[] = {
+    { "staticInitialize", "(Ljava/lang/String;)V", (void*)ExpatParser_staticInitialize },
 };
 
 static JNINativeMethod attributeMethods[] = {
@@ -1392,6 +1395,7 @@ static JNINativeMethod attributeMethods[] = {
     NATIVE_METHOD(ExpatAttributes, getValue, "(JLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;"),
 };
 void register_org_apache_harmony_xml_ExpatParser(JNIEnv* env) {
+    jniRegisterNativeMethods(env, "org/apache/harmony/xml/ExpatParser$JniInitializer", initializerMethods, NELEM(initializerMethods));
     jniRegisterNativeMethods(env, "org/apache/harmony/xml/ExpatParser", parserMethods, NELEM(parserMethods));
     jniRegisterNativeMethods(env, "org/apache/harmony/xml/ExpatAttributes", attributeMethods, NELEM(attributeMethods));
 }

@@ -19,6 +19,7 @@ package libcore.dalvik.system;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
 import android.platform.test.annotations.RequiresFlagsEnabled;
 import android.platform.test.flag.junit.CheckFlagsRule;
 import android.platform.test.flag.junit.DeviceFlagsValueProvider;
@@ -40,6 +41,7 @@ import org.junit.runners.JUnit4;
  * Test VMRuntime behavior.
  */
 @RunWith(JUnit4.class)
+@DisabledOnRavenwood(reason = "Ravenwood uses a fake implementation")
 public final class VMRuntimeTest {
 
     @Rule

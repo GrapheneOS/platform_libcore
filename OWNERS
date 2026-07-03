@@ -15,6 +15,9 @@ include OWNERS_primary
 # unless you are in the libcore team.
 paulduffin@google.com #{LAST_RESORT_SUGGESTION}
 
+# Ravenwood redirection classes are owned by the Ravenwood team
+per-file **_ravenwood.* = file:platform/frameworks/base:/ravenwood/OWNERS
+
 # Don't send these folks any review emails for this project.
 hboehm@google.com #{LAST_RESORT_SUGGESTION}
 narayan@google.com #{LAST_RESORT_SUGGESTION}

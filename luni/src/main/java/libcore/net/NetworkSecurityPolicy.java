@@ -40,6 +40,7 @@ import java.lang.annotation.RetentionPolicy;
  * {@link #isCleartextTrafficPermitted(String)} and
  * {@link #isCertificateTransparencyVerificationRequired(String)} methods.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @SystemApi(client = MODULE_LIBRARIES)
 @libcore.api.IntraCoreApi
 public abstract class NetworkSecurityPolicy {

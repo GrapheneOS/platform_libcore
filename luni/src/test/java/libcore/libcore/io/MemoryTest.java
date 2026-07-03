@@ -17,12 +17,15 @@
 
 package libcore.libcore.io;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import dalvik.system.VMRuntime;
 import java.util.Arrays;
 import junit.framework.TestCase;
 
 import libcore.io.Memory;
 
+@DisabledOnRavenwood(blockedBy = Memory.class)
 public class MemoryTest extends TestCase {
     public void testSetIntArray() {
         int[] values = { 3, 7, 31, 127, 8191, 131071, 524287, 2147483647 };

@@ -16,6 +16,7 @@
 
 package libcore.android.system;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
 import android.system.ErrnoException;
 import android.system.Int64Ref;
 import android.system.NetlinkSocketAddress;
@@ -166,6 +167,7 @@ public class OsTest {
     }
 
     @Test
+    @DisabledOnRavenwood(reason = "Socket credentials are not supported")
     public void testUnixDomainSockets_in_file_system() throws Exception {
         String path = System.getProperty("java.io.tmpdir") + "/test_unix_socket";
         new File(path).delete();
@@ -173,6 +175,7 @@ public class OsTest {
     }
 
     @Test
+    @DisabledOnRavenwood(reason = "Socket credentials are not supported")
     public void testUnixDomainSocket_abstract_name() throws Exception {
         // Linux treats a sun_path starting with a NUL byte as an abstract name. See unix(7).
         checkUnixDomainSocket(UnixSocketAddress.createAbstract("/abstract_name_unix_socket"), true);
@@ -620,6 +623,7 @@ public class OsTest {
     }
 
     @Test
+    @DisabledOnRavenwood(reason = "Permission checks don't work on Ravenwood")
     public void test_NetlinkSocket() throws Exception {
         FileDescriptor nlSocket = Os.socket(AF_NETLINK, SOCK_DGRAM, NETLINK_ROUTE);
         try {
@@ -2358,11 +2362,13 @@ public class OsTest {
     }
 
     @Test
+    @DisabledOnRavenwood(reason = "Environment variables are unmodifiable from host JVM")
     public void environmentsInitiallyEqual() throws Exception {
         assertEnvironmentsEqual();
     }
 
     @Test
+    @DisabledOnRavenwood(reason = "Environment variables are unmodifiable from host JVM")
     public void getSetUnsetenvEnviron_Success() throws Exception {
         String variable1 = "OSTEST_VARIABLE1";
         String variable2 = "OSTEST_VARIABLE2";
@@ -2483,6 +2489,7 @@ public class OsTest {
     }
 
     @Test
+    @DisabledOnRavenwood(blockedBy = Unsafe.class)
     public void testMsync() throws Exception {
         File temp = Files.createTempFile("regular-file", "txt").toFile();
 
