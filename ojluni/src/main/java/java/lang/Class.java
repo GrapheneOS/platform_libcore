@@ -250,10 +250,10 @@ public final class Class<T> implements java.io.Serializable,
     private transient Object vtable;
 
     /** Declared fields. */
-    private transient long fields;
+    private transient int fields;
 
     /** All methods with this class as the base for virtual dispatch. */
-    private transient long methods;
+    private transient int methods;
 
     /** access flags; low 16 bits are defined by VM spec */
     private transient int accessFlags;
