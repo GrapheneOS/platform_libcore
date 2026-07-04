@@ -25,6 +25,7 @@ import android.annotation.SystemApi;
 
 import java.nio.ByteOrder;
 
+import dalvik.annotation.optimization.CriticalNative;
 import dalvik.annotation.optimization.FastNative;
 
 import libcore.util.NonNull;
@@ -221,7 +222,7 @@ public final class Memory {
 
     @Hide
     @UnsupportedAppUsage
-    @FastNative
+    @CriticalNative
     public static native byte peekByte(long address);
 
     @Hide
@@ -233,7 +234,7 @@ public final class Memory {
         }
         return result;
     }
-    @FastNative
+    @CriticalNative
     private static native int peekIntNative(long address);
 
     @Hide
@@ -245,7 +246,7 @@ public final class Memory {
         }
         return result;
     }
-    @FastNative
+    @CriticalNative
     private static native long peekLongNative(long address);
 
     @Hide
@@ -256,7 +257,7 @@ public final class Memory {
         }
         return result;
     }
-    @FastNative
+    @CriticalNative
     private static native short peekShortNative(long address);
 
     @Hide
@@ -290,7 +291,7 @@ public final class Memory {
 
     @Hide
     @UnsupportedAppUsage
-    @FastNative
+    @CriticalNative
     public static native void pokeByte(long address, byte value);
 
     @Hide
@@ -301,7 +302,7 @@ public final class Memory {
         }
         pokeIntNative(address, value);
     }
-    @FastNative
+    @CriticalNative
     private static native void pokeIntNative(long address, int value);
 
     @Hide
@@ -312,7 +313,7 @@ public final class Memory {
         }
         pokeLongNative(address, value);
     }
-    @FastNative
+    @CriticalNative
     private static native void pokeLongNative(long address, long value);
 
     @Hide
@@ -322,7 +323,7 @@ public final class Memory {
         }
         pokeShortNative(address, value);
     }
-    @FastNative
+    @CriticalNative
     private static native void pokeShortNative(long address, short value);
 
     @Hide

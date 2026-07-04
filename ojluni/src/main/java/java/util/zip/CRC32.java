@@ -31,6 +31,7 @@ import java.util.Objects;
 
 import sun.nio.ch.DirectBuffer;
 import dalvik.annotation.optimization.CriticalNative;
+import dalvik.annotation.optimization.FastNative;
 import jdk.internal.vm.annotation.IntrinsicCandidate;
 
 /**
@@ -152,6 +153,7 @@ public class CRC32 implements Checksum {
         return updateBytes0(crc, b, off, len);
     }
 
+    @FastNative
     @IntrinsicCandidate
     private static native int updateBytes0(int crc, byte[] b, int off, int len);
 
@@ -178,6 +180,7 @@ public class CRC32 implements Checksum {
         return updateByteBuffer0(alder, addr, off, len);
     }
 
+    @CriticalNative
     @IntrinsicCandidate
     private static native int updateByteBuffer0(int alder, long addr,
                                                 int off, int len);

@@ -193,4 +193,45 @@ public class MemoryTest extends TestCase {
             }
         }
     }
+
+    public void testPeekAndPokePrimitives() {
+        VMRuntime runtime = VMRuntime.getRuntime();
+        int size = 64;
+        byte[] array = (byte[]) runtime.newNonMovableArray(byte.class, size);
+        long base_ptr = runtime.addressOf(array);
+
+        for (int offset = 0; offset < 8; ++offset) {
+            long ptr = base_ptr + offset;
+            Arrays.fill(array, (byte) 0);
+
+            // Byte accessors
+            byte[] byteValues = { 0, 1, -1, Byte.MIN_VALUE, Byte.MAX_VALUE, (byte) 0x7f, (byte) 0x80 };
+            for (byte v : byteValues) {
+                Memory.pokeByte(ptr, v);
+                assertEquals("Byte mismatch at offset " + offset, v, Memory.peekByte(ptr));
+            }
+
+            // Short accessors (unswapped uses peekShortNative / pokeShortNative)
+            short[] shortValues = { 0, 1, -1, 0x1234, Short.MIN_VALUE, Short.MAX_VALUE };
+            for (short v : shortValues) {
+                Memory.pokeShort(ptr, v, false);
+                assertEquals("Short mismatch at offset " + offset, v, Memory.peekShort(ptr, false));
+            }
+
+            // Int accessors (unswapped uses peekIntNative / pokeIntNative)
+            int[] intValues = { 0, 1, -1, 0x12345678, Integer.MIN_VALUE, Integer.MAX_VALUE };
+            for (int v : intValues) {
+                Memory.pokeInt(ptr, v, false);
+                assertEquals("Int mismatch at offset " + offset, v, Memory.peekInt(ptr, false));
+            }
+
+            // Long accessors (unswapped uses peekLongNative / pokeLongNative)
+            long[] longValues = { 0L, 1L, -1L, 0x123456789abcdef0L, Long.MIN_VALUE, Long.MAX_VALUE };
+            for (long v : longValues) {
+                Memory.pokeLong(ptr, v, false);
+                assertEquals("Long mismatch at offset " + offset, v, Memory.peekLong(ptr, false));
+            }
+        }
+    }
 }
+

@@ -59,8 +59,7 @@ ZIP_CRC32(jint crc, const jbyte *buf, jint len)
 }
 
 JNIEXPORT jint JNICALL
-Java_java_util_zip_CRC32_updateByteBuffer0(JNIEnv *env, jclass cls, jint crc,
-                                              jlong address, jint off, jint len)
+Java_java_util_zip_CRC32_updateByteBuffer0(jint crc, jlong address, jint off, jint len)
 {
     Bytef *buf = (Bytef *)jlong_to_ptr(address);
     if (buf) {
@@ -71,13 +70,12 @@ Java_java_util_zip_CRC32_updateByteBuffer0(JNIEnv *env, jclass cls, jint crc,
 
 // Android-changed: register native methods.
 #include <nativehelper/JNIHelp.h>
-#define NATIVE_METHOD(className, functionName, signature) \
-{ #functionName, signature, (void*)(className ## _ ## functionName) }
+#include <nativehelper/jni_macros.h>
 
 static JNINativeMethod gMethods[] = {
-  NATIVE_METHOD(Java_java_util_zip_CRC32, update, "(II)I"),
-  NATIVE_METHOD(Java_java_util_zip_CRC32, updateBytes0, "(I[BII)I"),
-  NATIVE_METHOD(Java_java_util_zip_CRC32, updateByteBuffer0, "(IJII)I"),
+  CRITICAL_NATIVE_METHOD(Java_java_util_zip_CRC32, update, "(II)I"),
+  FAST_NATIVE_METHOD(Java_java_util_zip_CRC32, updateBytes0, "(I[BII)I"),
+  CRITICAL_NATIVE_METHOD(Java_java_util_zip_CRC32, updateByteBuffer0, "(IJII)I"),
 };
 
 void register_java_util_zip_CRC32(JNIEnv* env) {
