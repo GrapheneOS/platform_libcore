@@ -1050,38 +1050,39 @@ public class ZipFile implements ZipConstants, Closeable {
                     }
                 }
 
-                byte[] loc = new byte[LOCHDR];
+                // BEGIN Android-changed: Combine LOC header and name reads (b/531193413).
+                int expectedNameLen = 0;
+                DirectByteBuffer cen = null;
+                if (!zsrc.assumeImmutable) {
+                    cen = zsrc.cen;
+                    expectedNameLen = CENNAM(cen, cenpos);
+                }
+                byte[] loc = new byte[LOCHDR + expectedNameLen];
                 int len = zsrc.readFullyAt(loc, 0, loc.length, pos);
-                if (len != LOCHDR) {
+                if (len != loc.length) {
                     throw new ZipException("ZipFile error reading zip file");
                 }
                 if (LOCSIG(loc) != LOCSIG) {
                     throw new ZipException("ZipFile invalid LOC header (bad signature)");
                 }
+                // END Android-changed: Combine LOC header and name reads (b/531193413).
 
-                // BEGIN Android-added: Verify LOC header matches CEN for unsafe paths
-                // (b/514725100).
+                // BEGIN Android-added: Verify LOC header matches CEN (b/514725100).
                 if (!zsrc.assumeImmutable) {
-                    DirectByteBuffer cen = zsrc.cen;
-                    int expectedNameLen = CENNAM(cen, cenpos);
                     int locNameLen = LOCNAM(loc);
                     if (locNameLen != expectedNameLen) {
                         throw new ZipException(
                                 "ZipFile invalid LOC header (inconsistent name length)");
                     }
                     // Verify name bytes match
-                    byte[] locName = new byte[locNameLen];
-                    if (zsrc.readFullyAt(locName, 0, locName.length, pos + LOCHDR) != locNameLen) {
-                        throw new ZipException("ZipFile error reading LOC name");
-                    }
                     for (int i = 0; i < locNameLen; i++) {
-                        if (locName[i] != cen.get(cenpos + CENHDR + i)) {
+                        if (loc[LOCHDR + i] != cen.get(cenpos + CENHDR + i)) {
                             throw new ZipException(
                                     "ZipFile invalid LOC header (inconsistent name)");
                         }
                     }
                 }
-                // END Android-added: Verify LOC header matches CEN for unsafe paths (b/514725100).
+                // END Android-added: Verify LOC header matches CEN (b/514725100).
 
                 pos += LOCHDR + LOCNAM(loc) + LOCEXT(loc);
 
