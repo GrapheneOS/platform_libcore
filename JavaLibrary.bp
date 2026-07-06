@@ -1379,6 +1379,10 @@ cc_aconfig_library {
 // Define the public SDK API provided by the ART module.
 java_sdk_library {
     name: "art.module.public.api",
+    java_version: select(release_flag("RELEASE_SDK_JAVA_VERSION"), {
+        any @ version: version,
+        default: "1.8",
+    }),
     visibility: [
         "//art/build/sdk",
         "//build/soong/java/core-libraries",
