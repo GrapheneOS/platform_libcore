@@ -36,6 +36,7 @@ void register_libjavacore(JNIEnv* env) {
     REGISTER(register_libcore_io_Linux);
     REGISTER(register_libcore_io_Memory);
     REGISTER(register_libcore_math_NativeBN);
+    REGISTER(register_libcore_util_LibcoreStatsLog);
     REGISTER(register_libcore_util_NativeAllocationRegistry);
     REGISTER(register_org_apache_harmony_xml_ExpatParser);
 #undef REGISTER
