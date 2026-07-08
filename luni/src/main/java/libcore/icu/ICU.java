@@ -45,6 +45,7 @@ import libcore.util.BasicLruCache;
 /**
  * Makes ICU data accessible to Java.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @Hide
 public final class ICU {
 
