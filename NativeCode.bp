@@ -76,6 +76,13 @@ cc_library_shared {
         "libcrypto_static", // Not FIPS tested - for bignums only.
         "libziparchive",
     ],
+    target: {
+        android: {
+            shared_libs: [
+                "libstatssocket",
+            ],
+        },
+    },
     version_script: "libjavacore.map",
 }
 

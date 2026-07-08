@@ -23,17 +23,6 @@ import android.annotation.Hide;
 @Hide
 @android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class LibcoreStatsLog {
-    // The atom ID comes from frameworks/proto_logging/stats/atoms.proto
-    public static final int RUNTIME_UNSAFE_DCL_REPORTED = 1179;
-
-    public static void writeRuntimeUnsafeDclReported(
-            int callingUid, String className, String fileName) {
-        ReflexiveStatsLog.write(ReflexiveStatsEvent.newBuilder()
-                .setAtomId(RUNTIME_UNSAFE_DCL_REPORTED)
-                .writeInt(callingUid)
-                .writeString(className)
-                .writeString(fileName)
-                .usePooledBuffer()
-                .build());
-    }
+    public static native void writeRuntimeUnsafeDclReported(
+            int callingUid, String className, String fileName);
 }
