@@ -42,6 +42,7 @@ filegroup {
         "libcore_io_AsynchronousCloseMonitor.cpp",
         "libcore_io_Linux.cpp",
         "libcore_io_Memory.cpp",
+        "libcore_util_LibcoreStatsLog.cpp",
         "libcore_util_NativeAllocationRegistry.cpp",
         "org_apache_harmony_xml_ExpatParser.cpp",
     ],
