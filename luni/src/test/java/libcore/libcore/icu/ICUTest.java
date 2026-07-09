@@ -16,6 +16,8 @@
 
 package libcore.libcore.icu;
 
+import android.platform.test.annotations.DisabledOnRavenwood;
+
 import java.text.BreakIterator;
 import java.text.Collator;
 import java.util.Arrays;
@@ -155,6 +157,7 @@ public class ICUTest extends junit.framework.TestCase {
     }
   }
 
+  @DisabledOnRavenwood(reason = "Locale data mismatch: Collator doesn't support kn on host JDK")
   public void testScriptsPassedToIcu() throws Exception {
     Locale sr_Cyrl_BA = Locale.forLanguageTag("sr-Cyrl-BA");
     Locale sr_Cyrl_ME = Locale.forLanguageTag("sr-Cyrl-ME");

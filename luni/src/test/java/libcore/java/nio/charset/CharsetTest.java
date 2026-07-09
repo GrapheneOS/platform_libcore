@@ -68,4 +68,28 @@ public class CharsetTest extends junit.framework.TestCase {
             assertTrue(!ct.failed);
         }
     }
+
+    public void test_forName_withFallback() {
+        Charset fallback = Charset.forName("US-ASCII");
+
+        // 1. Valid and supported charset returns the requested charset, not fallback.
+        Charset utf8 = Charset.forName("UTF-8", fallback);
+        assertEquals("UTF-8", utf8.name());
+
+        // 2. Unsupported charset name returns fallback.
+        Charset unsupported = Charset.forName("UnsupportedCharsetName-9999", fallback);
+        assertSame(fallback, unsupported);
+
+        // 3. Illegal charset name (e.g. containing illegal symbols) returns fallback without throwing exception.
+        Charset illegal = Charset.forName("Illegal Charset Name !", fallback);
+        assertSame(fallback, illegal);
+
+        // 4. Null charset name throws IllegalArgumentException.
+        try {
+            Charset.forName(null, fallback);
+            fail("Expected IllegalArgumentException for null charset name");
+        } catch (IllegalArgumentException expected) {
+            // expected
+        }
+    }
 }

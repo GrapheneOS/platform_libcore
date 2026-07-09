@@ -1058,7 +1058,6 @@ java_test {
 
         // Unsupported APIs on Ravenwood
         "luni/src/test/java/libcore/android/crypto/**/*.java",
-        "luni/src/test/java/libcore/libcore/icu/**/*.java",
         "luni/src/test/java/tests/com/android/org/bouncycastle/**/*.java",
         "luni/src/test/java/tests/security/**/*.java",
         "luni/src/test/java/tests/targets/**/*.java",
@@ -1119,6 +1118,7 @@ java_test {
 java_genrule {
     name: "libcore-non-cts-tests-txt",
     srcs: [
+        ":skippedCtsTest-manual-base-jar",
         ":apache-harmony-tests{.jar}",
         ":conscrypt-tests{.jar}",
         ":core-tests{.jar}",
