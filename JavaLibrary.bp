@@ -1105,6 +1105,7 @@ java_test {
 java_genrule {
     name: "libcore-non-cts-tests-txt",
     srcs: [
+        ":skippedCtsTest-manual-base-jar",
         ":apache-harmony-tests{.jar}",
         ":conscrypt-tests{.jar}",
         ":core-tests{.jar}",

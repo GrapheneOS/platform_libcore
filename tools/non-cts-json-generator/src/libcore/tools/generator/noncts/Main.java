@@ -29,6 +29,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -87,7 +88,7 @@ public class Main {
 
 
         NonCtsAnnotationReader reader = new NonCtsAnnotationReader(mainArgs.inputFiles).parse();
-        ExpectationStore baseStore = readBaseExpectationStore();
+        ExpectationStore baseStore = readBaseExpectationStore(mainArgs.inputFiles);
         ExpectationWriter writer = ExpectationWriter.from(baseStore, reader);
         try {
             writer.write(out);
@@ -96,7 +97,7 @@ public class Main {
         }
     }
 
-    private static ExpectationStore readBaseExpectationStore() {
+    private static ExpectationStore readBaseExpectationStore(List<File> inputFiles) {
         Log.setOutput(new LogOutput() {
             @Override
             public void verbose(String s) {
@@ -124,9 +125,26 @@ public class Main {
             @Override
             public void info(String message, Throwable throwable) {}
         });
+        Set<File> tempFiles = new TreeSet<>();
+        for (File jarFile : inputFiles) {
+            try (ZipFile zipFile = new ZipFile(jarFile)) {
+                ZipEntry entry = zipFile.getEntry("skippedCtsTest_manual_base.txt");
+                if (entry != null) {
+                    try (InputStream in = zipFile.getInputStream(entry)) {
+                        File tempFile = File.createTempFile("skippedCtsTest_manual_base", ".txt");
+                        tempFile.deleteOnExit();
+                        try (OutputStream out = new FileOutputStream(tempFile)) {
+                            in.transferTo(out);
+                        }
+                        tempFiles.add(tempFile);
+                    }
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
         try {
-            return ExpectationStore.parseResources(Main.class,
-                    Set.of("/skippedCtsTest_manual_base.txt"), ModeId.HOST);
+            return ExpectationStore.parse(tempFiles, ModeId.HOST);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

@@ -51,8 +51,13 @@ java_library {
     min_sdk_version: "S",
 }
 
-java_library_host {
+java_library {
     name: "skippedCtsTest-manual-base-jar",
+    host_supported: true,
     java_resources: ["skippedCtsTest_manual_base.txt"],
-    visibility: ["//libcore/tools/non-cts-json-generator"],
+    sdk_version: "core_current",
+    visibility: [
+        "//libcore",
+        "//libcore/tools/non-cts-json-generator",
+    ],
 }
