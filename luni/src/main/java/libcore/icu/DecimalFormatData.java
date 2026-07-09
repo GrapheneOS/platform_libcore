@@ -31,6 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Data cache for classes, e.g. {@link java.text.DecimalFormat} and
  * {@link java.text.DecimalFormatSymbols}.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @Hide
 public class DecimalFormatData {
 

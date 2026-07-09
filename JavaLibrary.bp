@@ -1058,7 +1058,6 @@ java_test {
 
         // Unsupported APIs on Ravenwood
         "luni/src/test/java/libcore/android/crypto/**/*.java",
-        "luni/src/test/java/libcore/libcore/icu/**/*.java",
         "luni/src/test/java/tests/com/android/org/bouncycastle/**/*.java",
         "luni/src/test/java/tests/security/**/*.java",
         "luni/src/test/java/tests/targets/**/*.java",

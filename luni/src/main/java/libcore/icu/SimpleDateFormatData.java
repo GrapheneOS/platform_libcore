@@ -30,6 +30,7 @@ import sun.util.locale.LanguageTag;
 /**
  * Pattern cache for {@link SimpleDateFormat}
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @Hide
 public class SimpleDateFormatData {
 

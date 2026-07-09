@@ -15,6 +15,7 @@ import java.text.CollationKey;
 /**
  * A concrete implementation of the abstract java.text.CollationKey.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 public final class CollationKeyICU extends CollationKey {
     /**
      * The key.

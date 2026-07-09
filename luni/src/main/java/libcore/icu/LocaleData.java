@@ -38,6 +38,7 @@ import libcore.util.Objects;
  * in the case of arrays. If you ever expose any of these things to user code, you must give
  * them a clone rather than the original.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @Hide
 public final class LocaleData {
 

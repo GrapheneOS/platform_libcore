@@ -20,6 +20,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
 import android.icu.text.DateTimePatternGenerator;
+import android.platform.test.annotations.DisabledOnRavenwood;
 
 import android.icu.util.VersionInfo;
 import java.text.DateFormatSymbols;
@@ -116,6 +117,7 @@ public class LocaleDataTest {
 
   // Test for b/159514442 when targetSdkVersion == current
   @Test
+  @DisabledOnRavenwood(reason = "Locale data mismatch: host JDK vs Android ICU4J")
   public void test_rootLocale_icu4jConsistency() {
     assertRootDataEqualsToTargetLocaleData(Locale.ROOT);
   }
@@ -123,6 +125,7 @@ public class LocaleDataTest {
   // Test for b/159514442
   @Test
   @SwitchTargetSdkVersionRule.TargetSdkVersion(30)
+  @DisabledOnRavenwood(reason = "Locale data mismatch: host JDK vs Android ICU4J")
   public void test_rootLocale_useRealRootLocaleData() {
     assertRootDataEqualsToTargetLocaleData(Locale.ROOT);
 
@@ -135,6 +138,7 @@ public class LocaleDataTest {
   // Test for b/159514442
   @Test
   @SwitchTargetSdkVersionRule.TargetSdkVersion(29)
+  @DisabledOnRavenwood(reason = "Locale data mismatch: host JDK vs Android ICU4J")
   public void test_rootLocale_notUseRealRootLocaleData() {
     Locale LOCALE_EN_US_POSIX = new Locale("en", "US", "POSIX");
     assertRootDataEqualsToTargetLocaleData(LOCALE_EN_US_POSIX);

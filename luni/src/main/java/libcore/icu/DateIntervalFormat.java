@@ -29,6 +29,7 @@ import java.util.Formatter;
 /**
  * This class is only kept for @UnsupportedAppUsage, and should not be used by libcore / frameworks.
  */
+@android.ravenwood.annotation.RavenwoodKeepWholeClass
 @Hide
 public final class DateIntervalFormat {
 
