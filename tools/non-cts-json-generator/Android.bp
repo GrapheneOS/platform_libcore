@@ -24,6 +24,10 @@ package {
 
 java_binary_host {
     name: "non-cts-json-generator",
+    visibility: [
+        "//libcore:__subpackages__",
+        "//external/conscrypt:__subpackages__",
+    ],
     srcs: ["src/**/*.java"],
     manifest: "src/manifest.txt",
     static_libs: [
@@ -32,7 +36,6 @@ java_binary_host {
         "ow2-asm",
         "ow2-asm-tree",
         "ow2-asm-util",
-        "skippedCtsTest-manual-base-jar",
         "vogarexpectlib",
     ],
 }
