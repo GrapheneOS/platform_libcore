@@ -7356,6 +7356,7 @@ package java.nio.charset {
     method public final java.nio.ByteBuffer encode(java.nio.CharBuffer);
     method public final boolean equals(Object);
     method public static java.nio.charset.Charset forName(String);
+    method @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") public static java.nio.charset.Charset forName(String, java.nio.charset.Charset);
     method public final int hashCode();
     method public final boolean isRegistered();
     method public static boolean isSupported(String);
@@ -7458,6 +7459,9 @@ package java.nio.charset {
     field public static final java.nio.charset.Charset UTF_16;
     field public static final java.nio.charset.Charset UTF_16BE;
     field public static final java.nio.charset.Charset UTF_16LE;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") public static final java.nio.charset.Charset UTF_32;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") public static final java.nio.charset.Charset UTF_32BE;
+    field @FlaggedApi("com.android.libcore.openjdk_25_v2_apis") public static final java.nio.charset.Charset UTF_32LE;
     field public static final java.nio.charset.Charset UTF_8;
   }
 

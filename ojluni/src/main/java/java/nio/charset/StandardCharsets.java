@@ -77,4 +77,29 @@ public final class StandardCharsets {
      */
     // public static final Charset UTF_16 = new sun.nio.cs.UTF_16();
     public static final Charset UTF_16 = Charset.forName("UTF-16");
+    /**
+     * Thirty-two-bit UCS Transformation Format, big-endian byte order.
+     *
+     * @since 22
+     */
+    // Android-changed: libcore uses ICU4C for charset encoding / decoding.
+    // public static final Charset UTF_32BE = new sun.nio.cs.UTF_32BE();
+    public static final Charset UTF_32BE = Charset.forName("UTF-32BE");
+    /**
+     * Thirty-two-bit UCS Transformation Format, little-endian byte order.
+     *
+     * @since 22
+     */
+    // Android-changed: libcore uses ICU4C for charset encoding / decoding.
+    // public static final Charset UTF_32LE = new sun.nio.cs.UTF_32LE();
+    public static final Charset UTF_32LE = Charset.forName("UTF-32LE");
+    /**
+     * Thirty-two-bit UCS Transformation Format, byte order identified by an
+     * optional byte-order mark.
+     *
+     * @since 22
+     */
+    // Android-changed: libcore uses ICU4C for charset encoding / decoding.
+    // public static final Charset UTF_32 = new sun.nio.cs.UTF_32();
+    public static final Charset UTF_32 = Charset.forName("UTF-32");
 }
