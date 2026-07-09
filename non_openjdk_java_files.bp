@@ -445,6 +445,9 @@ filegroup {
         "//frameworks/base/ravenwood",
     ],
     srcs: [
+        // Ravenwood redirection targets
         "*/src/main/java/**/*_ravenwood.java",
+        // We want a copy of this class in Ravenwood
+        "ojluni/src/main/java/sun/util/locale/provider/CalendarDataUtility.java",
     ],
 }

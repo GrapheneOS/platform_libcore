@@ -51,6 +51,9 @@ public class CalendarDataUtility {
     // be changed, but the implementation has been rewritten; logic / identifiers
     // that weren't used from anywhere else have been dropped altogether.
 
+    // Ravenwood-note: This class is copied into the Ravenwood runtime, but repackaged
+    // under the package name com.android.ravenwood.jdkpatch.
+
     // Android-removed: Dead code, unused on Android.
     // public static final String FIRST_DAY_OF_WEEK = "firstDayOfWeek";
     // public static final String MINIMAL_DAYS_IN_FIRST_WEEK = "minimalDaysInFirstWeek";
