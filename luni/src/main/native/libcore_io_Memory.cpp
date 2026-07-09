@@ -101,11 +101,11 @@ static void Memory_memmove(JNIEnv* env, jclass, jobject dstObject, jint dstOffse
     memmove(dstBytes.get() + dstOffset, srcBytes.get() + srcOffset, length);
 }
 
-static jbyte Memory_peekByte(JNIEnv*, jclass, jlong srcAddress) {
+static jbyte Memory_peekByte(jlong srcAddress) {
     return *cast<const jbyte*>(srcAddress);
 }
 
-static void Memory_pokeByte(JNIEnv*, jclass, jlong dstAddress, jbyte value) {
+static void Memory_pokeByte(jlong dstAddress, jbyte value) {
     *cast<jbyte*>(dstAddress) = value;
 }
 
@@ -157,27 +157,27 @@ static void Memory_pokeShortArray(JNIEnv* env, jclass, jlong dstAddress, jshortA
     POKER(jshort, Short, jshort, swapShorts);
 }
 
-static jshort Memory_peekShortNative(JNIEnv*, jclass, jlong srcAddress) {
+static jshort Memory_peekShortNative(jlong srcAddress) {
     return get_unaligned<jshort>(cast<const jshort*>(srcAddress));
 }
 
-static void Memory_pokeShortNative(JNIEnv*, jclass, jlong dstAddress, jshort value) {
+static void Memory_pokeShortNative(jlong dstAddress, jshort value) {
     put_unaligned<jshort>(cast<jshort*>(dstAddress), value);
 }
 
-static jint Memory_peekIntNative(JNIEnv*, jclass, jlong srcAddress) {
+static jint Memory_peekIntNative(jlong srcAddress) {
     return get_unaligned<jint>(cast<const jint*>(srcAddress));
 }
 
-static void Memory_pokeIntNative(JNIEnv*, jclass, jlong dstAddress, jint value) {
+static void Memory_pokeIntNative(jlong dstAddress, jint value) {
     put_unaligned<jint>(cast<jint*>(dstAddress), value);
 }
 
-static jlong Memory_peekLongNative(JNIEnv*, jclass, jlong srcAddress) {
+static jlong Memory_peekLongNative(jlong srcAddress) {
     return get_unaligned<jlong>(cast<const jlong*>(srcAddress));
 }
 
-static void Memory_pokeLongNative(JNIEnv*, jclass, jlong dstAddress, jlong value) {
+static void Memory_pokeLongNative(jlong dstAddress, jlong value) {
     put_unaligned<jlong>(cast<jlong*>(dstAddress), value);
 }
 
@@ -240,20 +240,20 @@ static void Memory_unsafeBulkPut(JNIEnv* env, jclass, jbyteArray dstArray, jint 
 // The remaining Memory methods are contained in art/runtime/native/libcore_io_Memory.cc
 static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Memory, memmove, "(Ljava/lang/Object;ILjava/lang/Object;IJ)V"),
-    FAST_NATIVE_METHOD(Memory, peekByte, "(J)B"),
-    FAST_NATIVE_METHOD(Memory, peekIntNative, "(J)I"),
-    FAST_NATIVE_METHOD(Memory, peekLongNative, "(J)J"),
-    FAST_NATIVE_METHOD(Memory, peekShortNative, "(J)S"),
-    FAST_NATIVE_METHOD(Memory, pokeByte, "(JB)V"),
+    CRITICAL_NATIVE_METHOD(Memory, peekByte, "(J)B"),
+    CRITICAL_NATIVE_METHOD(Memory, peekIntNative, "(J)I"),
+    CRITICAL_NATIVE_METHOD(Memory, peekLongNative, "(J)J"),
+    CRITICAL_NATIVE_METHOD(Memory, peekShortNative, "(J)S"),
+    CRITICAL_NATIVE_METHOD(Memory, pokeByte, "(JB)V"),
     NATIVE_METHOD(Memory, pokeByteArray, "(J[BII)V"),
     NATIVE_METHOD(Memory, pokeCharArray, "(J[CIIZ)V"),
     NATIVE_METHOD(Memory, pokeDoubleArray, "(J[DIIZ)V"),
     NATIVE_METHOD(Memory, pokeFloatArray, "(J[FIIZ)V"),
-    FAST_NATIVE_METHOD(Memory, pokeIntNative, "(JI)V"),
+    CRITICAL_NATIVE_METHOD(Memory, pokeIntNative, "(JI)V"),
     NATIVE_METHOD(Memory, pokeIntArray, "(J[IIIZ)V"),
-    FAST_NATIVE_METHOD(Memory, pokeLongNative, "(JJ)V"),
+    CRITICAL_NATIVE_METHOD(Memory, pokeLongNative, "(JJ)V"),
     NATIVE_METHOD(Memory, pokeLongArray, "(J[JIIZ)V"),
-    FAST_NATIVE_METHOD(Memory, pokeShortNative, "(JS)V"),
+    CRITICAL_NATIVE_METHOD(Memory, pokeShortNative, "(JS)V"),
     NATIVE_METHOD(Memory, pokeShortArray, "(J[SIIZ)V"),
     NATIVE_METHOD(Memory, unsafeBulkGet, "(Ljava/lang/Object;II[BIIZ)V"),
     NATIVE_METHOD(Memory, unsafeBulkPut, "([BIILjava/lang/Object;IIZ)V"),

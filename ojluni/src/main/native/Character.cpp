@@ -29,82 +29,82 @@
 #include <stdio.h> // For BUFSIZ
 
 JNIEXPORT jboolean JNICALL
-Character_isLowerCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isLowerCaseImpl(jint codePoint) {
   return u_islower(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isUpperCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isUpperCaseImpl(jint codePoint) {
   return u_isupper(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isTitleCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isTitleCaseImpl(jint codePoint) {
   return u_istitle(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isDigitImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isDigitImpl(jint codePoint) {
   return u_isdigit(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isLetterImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isLetterImpl(jint codePoint) {
   return u_isalpha(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isLetterOrDigitImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isLetterOrDigitImpl(jint codePoint) {
   return u_isalnum(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isAlphabeticImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isAlphabeticImpl(jint codePoint) {
   return u_hasBinaryProperty(codePoint, UCHAR_ALPHABETIC);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isIdeographicImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isIdeographicImpl(jint codePoint) {
   return u_hasBinaryProperty(codePoint, UCHAR_IDEOGRAPHIC);
 }
 
 JNIEXPORT jint JNICALL
-Character_getTypeImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_getTypeImpl(jint codePoint) {
   return u_charType(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isUnicodeIdentifierStartImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isUnicodeIdentifierStartImpl(jint codePoint) {
   return u_isIDStart(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isUnicodeIdentifierPartImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isUnicodeIdentifierPartImpl(jint codePoint) {
   return u_isIDPart(codePoint);
 }
 
 JNIEXPORT jint JNICALL
-Character_toLowerCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_toLowerCaseImpl(jint codePoint) {
   return u_tolower(codePoint);
 }
 
 JNIEXPORT jint JNICALL
-Character_toUpperCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_toUpperCaseImpl(jint codePoint) {
   return u_toupper(codePoint);
 }
 
 JNIEXPORT jint JNICALL
-Character_toTitleCaseImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_toTitleCaseImpl(jint codePoint) {
   return u_totitle(codePoint);
 }
 
 JNIEXPORT jint JNICALL
-Character_digitImpl(JNIEnv* env, jclass, jint codePoint, jint radix) {
+Character_digitImpl(jint codePoint, jint radix) {
   return u_digit(codePoint, radix);
 }
 
 JNIEXPORT jint JNICALL
-Character_getNumericValueImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_getNumericValueImpl(jint codePoint) {
   double result = u_getNumericValue(codePoint);
   if (result == U_NO_NUMERIC_VALUE) {
     return -1;
@@ -115,32 +115,32 @@ Character_getNumericValueImpl(JNIEnv* env, jclass, jint codePoint) {
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isWhitespaceImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isWhitespaceImpl(jint codePoint) {
   return u_isWhitespace(codePoint);
 }
 
 JNIEXPORT jbyte JNICALL
-Character_getDirectionalityImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_getDirectionalityImpl(jint codePoint) {
   return u_charDirection(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isMirroredImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isMirroredImpl(jint codePoint) {
   return u_isMirrored(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isDefinedImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isDefinedImpl(jint codePoint) {
   return u_isdefined(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isIdentifierIgnorableImpl(JNIEnv* env, jclass, jint codePoint) {
+Character_isIdentifierIgnorableImpl(jint codePoint) {
     return u_isIDIgnorable(codePoint);
 }
 
 JNIEXPORT jboolean JNICALL
-Character_isSpaceCharImpl(JNIEnv*, jclass, jint codePoint) {
+Character_isSpaceCharImpl(jint codePoint) {
     return u_isJavaSpaceChar(codePoint);
 }
 
@@ -169,29 +169,29 @@ Character_codePointOfImpl(JNIEnv* env, jclass, jstring s) {
 
 static JNINativeMethod gMethods[] = {
   FAST_NATIVE_METHOD(Character, codePointOfImpl, "(Ljava/lang/String;)I"),
-  FAST_NATIVE_METHOD(Character, digitImpl, "(II)I"),
-  FAST_NATIVE_METHOD(Character, getDirectionalityImpl, "(I)B"),
+  CRITICAL_NATIVE_METHOD(Character, digitImpl, "(II)I"),
+  CRITICAL_NATIVE_METHOD(Character, getDirectionalityImpl, "(I)B"),
   NATIVE_METHOD(Character, getNameImpl, "(I)Ljava/lang/String;"),
-  FAST_NATIVE_METHOD(Character, getNumericValueImpl, "(I)I"),
-  FAST_NATIVE_METHOD(Character, getTypeImpl, "(I)I"),
-  FAST_NATIVE_METHOD(Character, isAlphabeticImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isDefinedImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isDigitImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isIdentifierIgnorableImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isIdeographicImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isLetterImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isLetterOrDigitImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isLowerCaseImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isMirroredImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isSpaceCharImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isTitleCaseImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isUnicodeIdentifierPartImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isUnicodeIdentifierStartImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isUpperCaseImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, isWhitespaceImpl, "(I)Z"),
-  FAST_NATIVE_METHOD(Character, toLowerCaseImpl, "(I)I"),
-  FAST_NATIVE_METHOD(Character, toTitleCaseImpl, "(I)I"),
-  FAST_NATIVE_METHOD(Character, toUpperCaseImpl, "(I)I"),
+  CRITICAL_NATIVE_METHOD(Character, getNumericValueImpl, "(I)I"),
+  CRITICAL_NATIVE_METHOD(Character, getTypeImpl, "(I)I"),
+  CRITICAL_NATIVE_METHOD(Character, isAlphabeticImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isDefinedImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isDigitImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isIdentifierIgnorableImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isIdeographicImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isLetterImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isLetterOrDigitImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isLowerCaseImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isMirroredImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isSpaceCharImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isTitleCaseImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isUnicodeIdentifierPartImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isUnicodeIdentifierStartImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isUpperCaseImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, isWhitespaceImpl, "(I)Z"),
+  CRITICAL_NATIVE_METHOD(Character, toLowerCaseImpl, "(I)I"),
+  CRITICAL_NATIVE_METHOD(Character, toTitleCaseImpl, "(I)I"),
+  CRITICAL_NATIVE_METHOD(Character, toUpperCaseImpl, "(I)I"),
 };
 
 void register_java_lang_Character(JNIEnv* env) {

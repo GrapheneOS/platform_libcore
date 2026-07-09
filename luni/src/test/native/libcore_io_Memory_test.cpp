@@ -82,14 +82,14 @@ TEST(libcore, swapLongs_align_test) {
 }
 
 template<typename T>
-void memory_peek_test(T (*peek_func)(JNIEnv*, jclass, jlong), T value) {
+void memory_peek_test(T (*peek_func)(jlong), T value) {
   T* src = nullptr;
   ASSERT_EQ(0, posix_memalign(reinterpret_cast<void**>(&src), ALIGNMENT,
                               sizeof(T) + ALIGNMENT));
   for (size_t i = 0; i < ALIGNMENT; i++) {
     jlong src_aligned = reinterpret_cast<jlong>(src) + i;
     memcpy(reinterpret_cast<void*>(src_aligned), &value, sizeof(T));
-    T result = peek_func(nullptr, nullptr, src_aligned);
+    T result = peek_func(src_aligned);
     ASSERT_EQ(value, result);
   }
   free(src);
@@ -108,14 +108,14 @@ TEST(libcore, Memory_peekLongNative_align_check) {
 }
 
 template<typename T>
-void memory_poke_test(void (*poke_func)(JNIEnv*, jclass, jlong, T), T value) {
+void memory_poke_test(void (*poke_func)(jlong, T), T value) {
   T* dst = nullptr;
   ASSERT_EQ(0, posix_memalign(reinterpret_cast<void**>(&dst), ALIGNMENT,
                               sizeof(T) + ALIGNMENT));
   for(size_t i = 0; i < ALIGNMENT; i++) {
     memset(dst, 0, sizeof(T) + ALIGNMENT);
     jlong dst_aligned = reinterpret_cast<jlong>(dst) + i;
-    poke_func(nullptr, nullptr, dst_aligned, value);
+    poke_func(dst_aligned, value);
     ASSERT_EQ(0, memcmp(reinterpret_cast<void*>(dst_aligned), &value, sizeof(T)));
   }
   free(dst);

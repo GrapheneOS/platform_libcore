@@ -25,6 +25,7 @@
 
 package java.lang;
 
+import dalvik.annotation.optimization.CriticalNative;
 import dalvik.annotation.optimization.FastNative;
 // Android-removed: CDS is not used on Android.
 // import jdk.internal.misc.CDS;
@@ -10185,7 +10186,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isLowerCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isLowerCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10260,7 +10261,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isUpperCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isUpperCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10347,7 +10348,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isTitleCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isTitleCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10430,7 +10431,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isDigitImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isDigitImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10493,7 +10494,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isDefinedImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isDefinedImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10580,7 +10581,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isLetterImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isLetterImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10645,7 +10646,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isLetterOrDigitImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isLetterOrDigitImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10753,7 +10754,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isAlphabeticImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isAlphabeticImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -10776,7 +10777,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
     public static boolean isIdeographic(int codePoint) {
         return isIdeographicImpl(codePoint);
     }
-    @FastNative
+    @CriticalNative
     static native boolean isIdeographicImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11054,7 +11055,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isUnicodeIdentifierStartImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isUnicodeIdentifierStartImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11165,7 +11166,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isUnicodeIdentifierPartImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isUnicodeIdentifierPartImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11240,7 +11241,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isIdentifierIgnorableImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isIdentifierIgnorableImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11444,7 +11445,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return toLowerCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native int toLowerCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11523,7 +11524,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return toUpperCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native int toUpperCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11592,7 +11593,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return toTitleCaseImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native int toTitleCaseImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11723,7 +11724,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return digitImpl(codePoint, radix);
     }
 
-    @FastNative
+    @CriticalNative
     native static int digitImpl(int codePoint, int radix);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11827,7 +11828,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return getNumericValueImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     native static int getNumericValueImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -11954,7 +11955,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isSpaceCharImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     static native boolean isSpaceCharImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -12055,7 +12056,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isWhitespaceImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     native static boolean isWhitespaceImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -12205,7 +12206,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return (type + 1);
     }
 
-    @FastNative
+    @CriticalNative
     static native int getTypeImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -12346,7 +12347,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return Character.DIRECTIONALITY_UNDEFINED;
     }
 
-    @FastNative
+    @CriticalNative
     native static byte getDirectionalityImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
@@ -12398,7 +12399,7 @@ class Character implements java.io.Serializable, Comparable<Character>, Constabl
         return isMirroredImpl(codePoint);
     }
 
-    @FastNative
+    @CriticalNative
     native static boolean isMirroredImpl(int codePoint);
     // END Android-changed: Reimplement methods natively on top of ICU4C.
 
