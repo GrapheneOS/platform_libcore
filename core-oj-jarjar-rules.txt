@@ -1,4 +1,0 @@
-# Strip the Hide and RemovedFromApi annotations from the dex file.
-# This prevents class resolution/loading issues or failures in tests like ClassLinkerTest.Libcore.
-strip-annotation android.annotation.Hide
-strip-annotation android.annotation.RemovedFromApi
