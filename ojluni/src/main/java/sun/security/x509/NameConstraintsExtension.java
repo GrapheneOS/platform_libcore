@@ -512,6 +512,19 @@ implements CertAttrSet<String>, Cloneable {
                 case GeneralNameInterface.NAME_DIFF_TYPE:
                 case GeneralNameInterface.NAME_WIDENS: // name widens excluded
                 case GeneralNameInterface.NAME_SAME_TYPE:
+                    if (name instanceof DNSName && exName instanceof DNSName) {
+                        String nameStr = ((DNSName) name).getName();
+                        if (nameStr.startsWith("*.")) {
+                            String exNameStr = ((DNSName) exName).getName().toLowerCase(Locale.ENGLISH);
+                            String suffix = nameStr.substring(1).toLowerCase(Locale.ENGLISH);
+                            if (exNameStr.endsWith(suffix)) {
+                                int suffixStartIndex = exNameStr.length() - suffix.length();
+                                if (suffixStartIndex > 0 && exNameStr.lastIndexOf('.', suffixStartIndex - 1) == -1) {
+                                    return false;
+                                }
+                            }
+                        }
+                    }
                     break;
                 case GeneralNameInterface.NAME_MATCH:
                 case GeneralNameInterface.NAME_NARROWS: // subject name excluded
