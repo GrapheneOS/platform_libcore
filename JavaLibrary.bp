@@ -308,7 +308,10 @@ java_library {
         "conscrypt.module.intra.core.api.stubs",
     ],
 
-    java_version: "21",
+    java_version: select(release_flag("RELEASE_LIBCORE_TARGET_JAVA_25"), {
+        true: "25",
+        default: "21",
+    }),
 }
 
 platform_compat_config {
@@ -507,7 +510,10 @@ java_library {
         ],
     },
 
-    java_version: "21",
+    java_version: select(release_flag("RELEASE_LIBCORE_TARGET_JAVA_25"), {
+        true: "25",
+        default: "21",
+    }),
 }
 
 // Java library for use on host, e.g. by robolectric or layoutlib.
