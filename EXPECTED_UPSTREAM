@@ -1986,6 +1986,8 @@ ojluni/src/test/java/io/Serializable/records/UnsharedTest.java,jdk25u/jdk-25.0.1
 ojluni/src/test/java/io/Serializable/records/WriteReplaceTest.java,jdk21u/jdk-21.0.6-ga,test/jdk/java/io/Serializable/records/WriteReplaceTest.java
 ojluni/src/test/java/io/Writer/Append.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/io/Writer/Append.java
 ojluni/src/test/java/io/Writer/NullWriter.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/io/Writer/NullWriter.java
+ojluni/src/test/java/javax/crypto/KEM/GenLargeNumberOfKeys.java,jdk21u/jdk-21.0.6-ga,test/jdk/javax/crypto/KEM/GenLargeNumberOfKeys.java
+ojluni/src/test/java/javax/crypto/KEM/KemTest.java,jdk21u/jdk-21.0.6-ga,test/jdk/javax/crypto/KEM/KemTest.java
 ojluni/src/test/java/lang/AbstractCompressExpandTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/AbstractCompressExpandTest.java
 ojluni/src/test/java/lang/CharSequence/Emptiness.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/CharSequence/Emptiness.java
 ojluni/src/test/java/lang/CharSequence/GetChars.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/CharSequence/GetChars.java
@@ -2798,6 +2800,7 @@ ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFDBigInteger.java,jdk21u/j
 ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java
 ojluni/src/test/jdk/internal/math/ToDecimal/FloatToDecimalTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/jdk/internal/math/ToDecimal/FloatToDecimalTest.java
 ojluni/src/test/jdk/internal/math/ToString.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/ToString.java
+ojluni/src/test/jdk/test/lib/Asserts.java,jdk21u/jdk-21.0.6-ga,test/lib/jdk/test/lib/Asserts.java
 ojluni/src/test/resources/data/unicodedata/Blocks.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/Blocks.txt
 ojluni/src/test/resources/data/unicodedata/DerivedCoreProperties.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/DerivedCoreProperties.txt
 ojluni/src/test/resources/data/unicodedata/NormalizationTest.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/NormalizationTest.txt
