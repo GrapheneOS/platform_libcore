@@ -885,6 +885,14 @@ filegroup {
     visibility: ["//libcore/luni/src/test/java21language"],
 }
 
+// A filegroup that provides access to a source file for a toolchain test that
+// checks Java 25 language features are handled properly by JarJar.
+filegroup {
+    name: "core-java-25-language-features-source",
+    srcs: ["luni/src/main/java/libcore/internal/Java25LanguageFeatures.java"],
+    visibility: ["//libcore/luni/src/test/java25language"],
+}
+
 genrule {
     name: "core-tests-smali-dex",
     srcs: ["luni/src/test/java/**/*.smali"],
@@ -1026,7 +1034,12 @@ java_test {
         "core-java-21-language-tests",
         "libcore-crypto-tests",
         "nist-pkix-tests",
-    ],
+    ] + select(release_flag("RELEASE_LIBCORE_TARGET_JAVA_25"), {
+        true: [
+            "core-java-25-language-tests",
+        ],
+        default: [],
+    }),
     test_config: "AndroidTest-core-tests.xml",
 }
 
