@@ -436,7 +436,12 @@ filegroup {
         "xml/src/main/java/com/android/org/kxml2/io/KXmlParser.java",
         "xml/src/main/java/com/android/org/kxml2/io/KXmlSerializer.java",
         ":non_openjdk_javadoc_files",
-    ],
+    ] + select(release_flag("RELEASE_LIBCORE_TARGET_JAVA_25"), {
+        true: [
+            "luni/src/main/java/libcore/internal/Java25LanguageFeatures.java",
+        ],
+        default: [],
+    }),
 }
 
 filegroup {
