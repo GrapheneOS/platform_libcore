@@ -1817,5 +1817,14 @@
     "test.java.util.concurrent.tck.ThreadPoolExecutorTest#testPoolSizeInvariants",
     "test.java.util.concurrent.tck.ThreadTest#testGetAndSetDefaultUncaughtExceptionHandler"
  ]
+},
+{
+  description: "KEM algorithm not yet supported on Android",
+  bug: 526984467,
+  result: EXEC_FAILED,
+  names: [
+    "test.java.javax.crypto.KEM.KemTest",
+    "test.java.javax.crypto.KEM.GenLargeNumberOfKeys"
+  ]
 }
 ]

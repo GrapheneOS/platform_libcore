@@ -1302,6 +1302,7 @@ ojluni/src/main/java/javax/crypto/CryptoAllPermission.java,jdk11u/jdk-11.0.26-ga
 ojluni/src/main/java/javax/crypto/CryptoPermission.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/CryptoPermission.java
 ojluni/src/main/java/javax/crypto/CryptoPermissions.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/CryptoPermissions.java
 ojluni/src/main/java/javax/crypto/CryptoPolicyParser.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/CryptoPolicyParser.java
+ojluni/src/main/java/javax/crypto/DecapsulateException.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/DecapsulateException.java
 ojluni/src/main/java/javax/crypto/EncryptedPrivateKeyInfo.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/EncryptedPrivateKeyInfo.java
 ojluni/src/main/java/javax/crypto/ExemptionMechanism.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/ExemptionMechanism.java
 ojluni/src/main/java/javax/crypto/ExemptionMechanismException.java,jdk11u/jdk-11.0.26-ga,src/java.base/share/classes/javax/crypto/ExemptionMechanismException.java
@@ -1310,6 +1311,8 @@ ojluni/src/main/java/javax/crypto/IllegalBlockSizeException.java,jdk11u/jdk-11.0
 ojluni/src/main/java/javax/crypto/JarVerifier.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JarVerifier.java
 ojluni/src/main/java/javax/crypto/JceSecurity.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JceSecurity.java
 ojluni/src/main/java/javax/crypto/JceSecurityManager.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JceSecurityManager.java
+ojluni/src/main/java/javax/crypto/KEM.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/KEM.java
+ojluni/src/main/java/javax/crypto/KEMSpi.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/KEMSpi.java
 ojluni/src/main/java/javax/crypto/KeyAgreement.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/KeyAgreement.java
 ojluni/src/main/java/javax/crypto/KeyAgreementSpi.java,jdk11u/jdk-11.0.26-ga,src/java.base/share/classes/javax/crypto/KeyAgreementSpi.java
 ojluni/src/main/java/javax/crypto/KeyGenerator.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/KeyGenerator.java
@@ -1985,6 +1988,8 @@ ojluni/src/test/java/io/Serializable/records/UnsharedTest.java,jdk25u/jdk-25.0.1
 ojluni/src/test/java/io/Serializable/records/WriteReplaceTest.java,jdk21u/jdk-21.0.6-ga,test/jdk/java/io/Serializable/records/WriteReplaceTest.java
 ojluni/src/test/java/io/Writer/Append.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/io/Writer/Append.java
 ojluni/src/test/java/io/Writer/NullWriter.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/io/Writer/NullWriter.java
+ojluni/src/test/java/javax/crypto/KEM/GenLargeNumberOfKeys.java,jdk21u/jdk-21.0.6-ga,test/jdk/javax/crypto/KEM/GenLargeNumberOfKeys.java
+ojluni/src/test/java/javax/crypto/KEM/KemTest.java,jdk21u/jdk-21.0.6-ga,test/jdk/javax/crypto/KEM/KemTest.java
 ojluni/src/test/java/lang/AbstractCompressExpandTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/AbstractCompressExpandTest.java
 ojluni/src/test/java/lang/CharSequence/Emptiness.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/CharSequence/Emptiness.java
 ojluni/src/test/java/lang/CharSequence/GetChars.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/lang/CharSequence/GetChars.java
@@ -2797,6 +2802,7 @@ ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFDBigInteger.java,jdk21u/j
 ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java
 ojluni/src/test/jdk/internal/math/ToDecimal/FloatToDecimalTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/jdk/internal/math/ToDecimal/FloatToDecimalTest.java
 ojluni/src/test/jdk/internal/math/ToString.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/ToString.java
+ojluni/src/test/jdk/test/lib/Asserts.java,jdk21u/jdk-21.0.6-ga,test/lib/jdk/test/lib/Asserts.java
 ojluni/src/test/resources/data/unicodedata/Blocks.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/Blocks.txt
 ojluni/src/test/resources/data/unicodedata/DerivedCoreProperties.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/DerivedCoreProperties.txt
 ojluni/src/test/resources/data/unicodedata/NormalizationTest.txt,jdk25u/jdk-25.0.1-ga,src/java.base/share/data/unicodedata/NormalizationTest.txt
