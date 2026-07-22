@@ -1311,6 +1311,9 @@ ojluni/src/main/java/javax/crypto/IllegalBlockSizeException.java,jdk11u/jdk-11.0
 ojluni/src/main/java/javax/crypto/JarVerifier.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JarVerifier.java
 ojluni/src/main/java/javax/crypto/JceSecurity.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JceSecurity.java
 ojluni/src/main/java/javax/crypto/JceSecurityManager.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/JceSecurityManager.java
+ojluni/src/main/java/javax/crypto/KDF.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/javax/crypto/KDF.java
+ojluni/src/main/java/javax/crypto/KDFParameters.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/javax/crypto/KDFParameters.java
+ojluni/src/main/java/javax/crypto/KDFSpi.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/javax/crypto/KDFSpi.java
 ojluni/src/main/java/javax/crypto/KEM.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/KEM.java
 ojluni/src/main/java/javax/crypto/KEMSpi.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/KEMSpi.java
 ojluni/src/main/java/javax/crypto/KeyAgreement.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/KeyAgreement.java
@@ -1339,6 +1342,7 @@ ojluni/src/main/java/javax/crypto/spec/DHParameterSpec.java,jdk17u/jdk-17.0.14-g
 ojluni/src/main/java/javax/crypto/spec/DHPrivateKeySpec.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/javax/crypto/spec/DHPrivateKeySpec.java
 ojluni/src/main/java/javax/crypto/spec/DHPublicKeySpec.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/javax/crypto/spec/DHPublicKeySpec.java
 ojluni/src/main/java/javax/crypto/spec/GCMParameterSpec.java,jdk21u/jdk-21.0.6-ga,src/java.base/share/classes/javax/crypto/spec/GCMParameterSpec.java
+ojluni/src/main/java/javax/crypto/spec/HKDFParameterSpec.java,jdk25u/jdk-25.0.1-ga,src/java.base/share/classes/javax/crypto/spec/HKDFParameterSpec.java
 ojluni/src/main/java/javax/crypto/spec/IvParameterSpec.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/javax/crypto/spec/IvParameterSpec.java
 ojluni/src/main/java/javax/crypto/spec/OAEPParameterSpec.java,jdk8u/jdk8u121-b13,jdk/src/share/classes/javax/crypto/spec/OAEPParameterSpec.java
 ojluni/src/main/java/javax/crypto/spec/PBEKeySpec.java,jdk17u/jdk-17.0.14-ga,src/java.base/share/classes/javax/crypto/spec/PBEKeySpec.java
@@ -2798,6 +2802,10 @@ ojluni/src/test/java/util/zip/TestExtraTime.java,jdk25u/jdk-25.0.1-ga,test/jdk/j
 ojluni/src/test/java/util/zip/TestLocalTime.java,jdk25u/jdk-25.0.1-ga,test/jdk/java/util/zip/TestLocalTime.java
 ojluni/src/test/java/util/zip/ZipFile/TestCleaner.java,jdk21u/jdk-21.0.6-ga,test/jdk/java/util/zip/ZipFile/TestCleaner.java
 ojluni/src/test/java/util/zip/ZipFile/Zip64SizeTest.java,jdk11u/jdk-11.0.26-ga,test/jdk/java/util/zip/ZipFile/Zip64SizeTest.java
+ojluni/src/test/javax/crypto/KDF/KDFDelayedProviderException.java,jdk25u/jdk-25.0.1-ga,test/jdk/javax/crypto/KDF/KDFDelayedProviderException.java
+ojluni/src/test/javax/crypto/KDF/KDFDelayedProviderSyncTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/javax/crypto/KDF/KDFDelayedProviderSyncTest.java
+ojluni/src/test/javax/crypto/KDF/KDFDelayedProviderTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/javax/crypto/KDF/KDFDelayedProviderTest.java
+ojluni/src/test/javax/crypto/KDF/KDFDelayedProviderThreadingTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/javax/crypto/KDF/KDFDelayedProviderThreadingTest.java
 ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFDBigInteger.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/FloatingDecimal/TestFDBigInteger.java
 ojluni/src/test/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java,jdk21u/jdk-21.0.6-ga,test/jdk/jdk/internal/math/FloatingDecimal/TestFloatingDecimal.java
 ojluni/src/test/jdk/internal/math/ToDecimal/FloatToDecimalTest.java,jdk25u/jdk-25.0.1-ga,test/jdk/jdk/internal/math/ToDecimal/FloatToDecimalTest.java
