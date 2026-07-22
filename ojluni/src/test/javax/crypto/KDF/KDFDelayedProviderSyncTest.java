@@ -29,6 +29,8 @@
  * @summary multi-threading test for KDF
  */
 
+package test.javax.crypto.KDF;
+
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 

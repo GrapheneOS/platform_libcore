@@ -30,6 +30,8 @@
  * @summary delayed provider selection
  */
 
+package test.javax.crypto.KDF;
+
 import jdk.test.lib.Asserts;
 
 import javax.crypto.KDF;
@@ -73,6 +75,8 @@ public class KDFDelayedProviderTest {
         }
         Asserts.assertTrue(thrown);
 
+        // Android-removed: HKDF-SHA256 provider (SunJCE) is not present in Android libcore.
+        /*
         thrown = true;
         try {
             kdf = KDF.getInstance("HKDF-SHA256", new MyKDFParameters());
@@ -95,11 +99,13 @@ public class KDFDelayedProviderTest {
             System.out.println("Expected InvalidAlgorithmParameterException");
         }
         Asserts.assertTrue(thrown);
+        */
     }
 
     public static class Provider1 extends Provider {
         public Provider1() {
-            super("P1", "1", "1");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("P1", 1.0, "1");
             put("KDF.X", KDF1.class.getName());
         }
     }
@@ -113,7 +119,8 @@ public class KDFDelayedProviderTest {
 
     public static class Provider2 extends Provider {
         public Provider2() {
-            super("P2", "1", "1");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("P2", 1.0, "1");
             put("KDF.X", KDF2.class.getName());
         }
     }
@@ -139,7 +146,8 @@ public class KDFDelayedProviderTest {
 
     public static class Provider3 extends Provider {
         public Provider3() {
-            super("P3", "1", "1");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("P3", 1.0, "1");
             put("KDF.X", KDF3.class.getName());
         }
     }

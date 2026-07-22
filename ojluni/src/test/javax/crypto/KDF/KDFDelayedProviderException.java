@@ -30,6 +30,8 @@
  * @summary check delayed provider selection exception messages
  */
 
+package test.javax.crypto.KDF;
+
 import jdk.test.lib.Asserts;
 
 import javax.crypto.KDF;
@@ -72,14 +74,16 @@ public class KDFDelayedProviderException {
 
     public static class P1 extends Provider {
         public P1() {
-            super("P1", "1", "");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("P1", 1.0, "");
             put("KDF.K", K1.class.getName());
         }
     }
 
     public static class P2 extends Provider {
         public P2() {
-            super("P2", "1", "");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("P2", 1.0, "");
             put("KDF.K", K2.class.getName());
         }
     }

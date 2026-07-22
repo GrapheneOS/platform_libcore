@@ -19260,6 +19260,30 @@ package javax.crypto {
     ctor public IllegalBlockSizeException(String);
   }
 
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public final class KDF {
+    method public byte[] deriveData(java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException;
+    method public javax.crypto.SecretKey deriveKey(String, java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException, java.security.NoSuchAlgorithmException;
+    method public String getAlgorithm();
+    method public static javax.crypto.KDF getInstance(String) throws java.security.NoSuchAlgorithmException;
+    method public static javax.crypto.KDF getInstance(String, String) throws java.security.NoSuchAlgorithmException, java.security.NoSuchProviderException;
+    method public static javax.crypto.KDF getInstance(String, java.security.Provider) throws java.security.NoSuchAlgorithmException;
+    method public static javax.crypto.KDF getInstance(String, javax.crypto.KDFParameters) throws java.security.InvalidAlgorithmParameterException, java.security.NoSuchAlgorithmException;
+    method public static javax.crypto.KDF getInstance(String, javax.crypto.KDFParameters, String) throws java.security.InvalidAlgorithmParameterException, java.security.NoSuchAlgorithmException, java.security.NoSuchProviderException;
+    method public static javax.crypto.KDF getInstance(String, javax.crypto.KDFParameters, java.security.Provider) throws java.security.InvalidAlgorithmParameterException, java.security.NoSuchAlgorithmException;
+    method public javax.crypto.KDFParameters getParameters();
+    method public String getProviderName();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public interface KDFParameters {
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public abstract class KDFSpi {
+    ctor protected KDFSpi(javax.crypto.KDFParameters) throws java.security.InvalidAlgorithmParameterException;
+    method protected abstract byte[] engineDeriveData(java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException;
+    method protected abstract javax.crypto.SecretKey engineDeriveKey(String, java.security.spec.AlgorithmParameterSpec) throws java.security.InvalidAlgorithmParameterException, java.security.NoSuchAlgorithmException;
+    method protected abstract javax.crypto.KDFParameters engineGetParameters();
+  }
+
   @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public final class KEM {
     method public String getAlgorithm();
     method public static javax.crypto.KEM getInstance(String) throws java.security.NoSuchAlgorithmException;
@@ -19527,6 +19551,38 @@ package javax.crypto.spec {
     ctor public GCMParameterSpec(int, byte[], int, int);
     method public byte[] getIV();
     method public int getTLen();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public interface HKDFParameterSpec extends java.security.spec.AlgorithmParameterSpec {
+    method public static javax.crypto.spec.HKDFParameterSpec.Expand expandOnly(javax.crypto.SecretKey, byte[], int);
+    method public static javax.crypto.spec.HKDFParameterSpec.Builder ofExtract();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class HKDFParameterSpec.Builder {
+    method public javax.crypto.spec.HKDFParameterSpec.Builder addIKM(byte[]);
+    method public javax.crypto.spec.HKDFParameterSpec.Builder addIKM(javax.crypto.SecretKey);
+    method public javax.crypto.spec.HKDFParameterSpec.Builder addSalt(byte[]);
+    method public javax.crypto.spec.HKDFParameterSpec.Builder addSalt(javax.crypto.SecretKey);
+    method public javax.crypto.spec.HKDFParameterSpec.Extract extractOnly();
+    method public javax.crypto.spec.HKDFParameterSpec.ExtractThenExpand thenExpand(byte[], int);
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class HKDFParameterSpec.Expand implements javax.crypto.spec.HKDFParameterSpec {
+    method public byte[] info();
+    method public int length();
+    method public javax.crypto.SecretKey prk();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class HKDFParameterSpec.Extract implements javax.crypto.spec.HKDFParameterSpec {
+    method public java.util.List<javax.crypto.SecretKey> ikms();
+    method public java.util.List<javax.crypto.SecretKey> salts();
+  }
+
+  @FlaggedApi("com.android.libcore.openjdk_25_v3_apis") public static final class HKDFParameterSpec.ExtractThenExpand implements javax.crypto.spec.HKDFParameterSpec {
+    method public java.util.List<javax.crypto.SecretKey> ikms();
+    method public byte[] info();
+    method public int length();
+    method public java.util.List<javax.crypto.SecretKey> salts();
   }
 
   public class IvParameterSpec implements java.security.spec.AlgorithmParameterSpec {

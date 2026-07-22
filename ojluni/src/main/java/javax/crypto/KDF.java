@@ -353,7 +353,8 @@ public final class KDF {
             throws NoSuchAlgorithmException, InvalidAlgorithmParameterException {
         Objects.requireNonNull(algorithm, "algorithm must not be null");
         // make sure there is at least one service from a signed provider
-        Iterator<Service> t = GetInstance.getServices("KDF", algorithm);
+        // Android-changed: Use .iterator() to match Android GetInstance return type List<Service>.
+        Iterator<Service> t = GetInstance.getServices("KDF", algorithm).iterator();
 
         Delegate d = getNext(t, kdfParameters);
         return (t.hasNext() ?

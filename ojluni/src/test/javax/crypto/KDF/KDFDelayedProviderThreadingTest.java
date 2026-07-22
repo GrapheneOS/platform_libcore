@@ -30,6 +30,8 @@
  * @summary delayed provider selection threading test
  */
 
+package test.javax.crypto.KDF;
+
 import jdk.test.lib.Asserts;
 
 import javax.crypto.KDF;
@@ -97,7 +99,8 @@ public class KDFDelayedProviderThreadingTest {
 
     public static class P extends Provider {
         public P() {
-            super("ME", "1", "ME");
+            // Android-changed: Use double version 1.0 to match Android Provider constructor.
+            super("ME", 1.0, "ME");
             put("KDF.HKDF-SHA256", K.class.getName());
         }
     }
