@@ -119,4 +119,31 @@ static inline int android_getaddrinfofornet(const char* hostname, const char* se
 
 #endif  // __GLIBC__ && !__LP64__
 
+// Host JNI runtimes do not differentiate between regular and critical native methods,
+// requiring all JNI methods to accept JNIEnv* and jclass/jobject as their first two arguments.
+// The following macros declare those parameters when compiling for host targets while omitting
+// them when compiling for Android. Furthermore, on host targets, JNI signature checkers must
+// evaluate methods against standard JNI parameter rules rather than CriticalNative parameter rules.
+// We use `#ifndef RAVENWOOD` rather than `#ifdef __ANDROID__` here, because libcore
+// already has its own native host test suite, for which we must not prepend `JNIEnv*, jclass`.
+// We must inject them only on Ravenwood.
+#ifndef RAVENWOOD
+#define CRITICAL_JNI_PARAMS
+#define CRITICAL_JNI_PARAMS_COMMA
+#else
+#include <nativehelper/jni_macros.h>
+#define CRITICAL_JNI_PARAMS JNIEnv*, jclass
+#define CRITICAL_JNI_PARAMS_COMMA JNIEnv*, jclass,
+
+// Clear the following macros to disable signature checks, because on host side,
+// we don't have @CriticalNative, so these methods will still get the
+// first two arguments, injected by CRITICAL_JNI_PARAMS(_COMMA)
+#undef CRITICAL_NATIVE_METHOD
+#define CRITICAL_NATIVE_METHOD NATIVE_METHOD
+#undef OVERLOADED_CRITICAL_NATIVE_METHOD
+#define OVERLOADED_CRITICAL_NATIVE_METHOD OVERLOADED_NATIVE_METHOD
+#undef CRITICAL_NATIVE_METHOD_AUTOSIG
+#define CRITICAL_NATIVE_METHOD_AUTOSIG NATIVE_METHOD_AUTOSIG
+#endif
+
 #endif  // PORTABILITY_H_included
