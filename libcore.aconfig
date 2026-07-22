@@ -146,6 +146,15 @@ flag {
 }
 
 flag {
+    namespace: "core_libraries"
+    name: "openjdk_25_v3_apis"
+    is_exported: true
+    description: "This flag includes OpenJDK APIs released in 27Q2."
+    bug: "526984467"
+    is_fixed_read_only: true
+}
+
+flag {
     name: "virtual_thread_api_v1"
     namespace: "core_libraries"
     description: "Flag for the version 1 of Virtual Thread API."

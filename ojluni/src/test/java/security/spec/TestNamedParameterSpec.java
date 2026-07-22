@@ -47,10 +47,12 @@ public class TestNamedParameterSpec {
         "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024",
     };
     */
-    // END Android-changed: Modify the EXPECTED list accordingly with the existing constants.
     private static String[] EXPECTED = {
-            "ED25519", "ED448", "X25519", "X448", "ML_DSA_65", "ML_DSA_87",
+            "ED25519", "ED448", "X25519", "X448",
+            "ML_DSA_44", "ML_DSA_65", "ML_DSA_87",
+            "ML_KEM_768", "ML_KEM_1024",
     };
+    // END Android-changed: Modify the EXPECTED list accordingly with the existing constants.
 
     public static void main(String[] args) throws Exception {
         Arrays.sort(EXPECTED);

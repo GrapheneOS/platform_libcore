@@ -69,17 +69,13 @@ public class NamedParameterSpec implements AlgorithmParameterSpec {
     public static final NamedParameterSpec ED448
         = new NamedParameterSpec("Ed448");
 
-    // BEGIN Android-removed: Not implemented in Android.
-    /*
     /**
      * The ML-DSA-44 parameters
      *
      * @since 24
-     * /
+     */
     public static final NamedParameterSpec ML_DSA_44
         = new NamedParameterSpec("ML-DSA-44");
-    */
-    // END Android-removed: Not implemented in Android.
 
     /**
      * The ML-DSA-65 parameters
@@ -106,12 +102,14 @@ public class NamedParameterSpec implements AlgorithmParameterSpec {
      * /
     public static final NamedParameterSpec ML_KEM_512
             = new NamedParameterSpec("ML-KEM-512");
+    */
+    // END Android-removed: Not implemented in Android.
 
     /**
      * The ML-KEM-768 parameters
      *
      * @since 24
-     * /
+     */
     public static final NamedParameterSpec ML_KEM_768
             = new NamedParameterSpec("ML-KEM-768");
 
@@ -119,11 +117,9 @@ public class NamedParameterSpec implements AlgorithmParameterSpec {
      * The ML-KEM-1024 parameters
      *
      * @since 24
-     * /
+     */
     public static final NamedParameterSpec ML_KEM_1024
             = new NamedParameterSpec("ML-KEM-1024");
-    */
-    // END Android-removed: Not implemented in Android.
 
     private final String name;
 
