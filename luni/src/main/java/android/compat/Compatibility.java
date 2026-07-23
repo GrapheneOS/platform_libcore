@@ -252,7 +252,6 @@ public final class Compatibility {
         }
 
 
-        @Hide
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -264,14 +263,12 @@ public final class Compatibility {
                     disabled.equals(that.disabled);
         }
 
-        @Hide
         @Override
         public int hashCode() {
             return Objects.hash(enabled, disabled);
         }
 
 
-        @Hide
         @Override
         public String toString() {
             return "ChangeConfig{enabled=" + enabled + ", disabled=" + disabled + '}';

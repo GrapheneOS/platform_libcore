@@ -219,7 +219,6 @@ public final class MimeMap {
 
     /**
      */
-    @Hide
     @Override
     public int hashCode() {
         if (hashCode == 0) { // potentially uninitialized
@@ -230,7 +229,6 @@ public final class MimeMap {
 
     /**
      */
-    @Hide
     @Override
     public boolean equals(Object obj) {
         if (!(obj instanceof MimeMap)) {
@@ -245,7 +243,6 @@ public final class MimeMap {
 
     /**
      */
-    @Hide
     @Override
     public String toString() {
         return "MimeMap[" + mimeToExt + ", " + extToMime + "]";
@@ -395,7 +392,6 @@ public final class MimeMap {
 
         /**
          */
-        @Hide
         @Override
         public String toString() {
             return "MimeMap.Builder[" + mimeToExt + ", " + extToMime + "]";

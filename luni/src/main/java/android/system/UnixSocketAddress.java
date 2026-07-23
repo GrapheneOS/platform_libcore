@@ -117,7 +117,6 @@ public final class UnixSocketAddress extends SocketAddress {
         return sunPathCopy;
     }
 
-    @Hide
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -131,13 +130,11 @@ public final class UnixSocketAddress extends SocketAddress {
         return Arrays.equals(sun_path, that.sun_path);
     }
 
-    @Hide
     @Override
     public int hashCode() {
         return Arrays.hashCode(sun_path);
     }
 
-    @Hide
     @Override
     public String toString() {
         return "UnixSocketAddress[" +

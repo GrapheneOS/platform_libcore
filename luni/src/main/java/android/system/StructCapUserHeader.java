@@ -63,7 +63,6 @@ public final class StructCapUserHeader {
         this.pid = pid;
     }
 
-    @Hide
     @Override public String toString() {
         return Objects.toString(this);
     }

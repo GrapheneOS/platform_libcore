@@ -65,7 +65,6 @@ public final class StructCapUserData {
         this.inheritable = inheritable;
     }
 
-    @Hide
     @Override public String toString() {
         return Objects.toString(this);
     }

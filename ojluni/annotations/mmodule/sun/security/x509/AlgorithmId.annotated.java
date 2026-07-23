@@ -74,19 +74,16 @@ public byte[] getEncodedParams() throws java.io.IOException { throw new RuntimeE
 @android.annotation.Hide
 public boolean equals(sun.security.x509.AlgorithmId other) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public boolean equals(java.lang.Object other) { throw new RuntimeException("Stub!"); }
 
 @android.annotation.Hide
 public final boolean equals(sun.security.util.ObjectIdentifier id) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public int hashCode() { throw new RuntimeException("Stub!"); }
 
 @android.annotation.Hide
 protected java.lang.String paramsToString() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public java.lang.String toString() { throw new RuntimeException("Stub!"); }
 
 @android.annotation.Hide

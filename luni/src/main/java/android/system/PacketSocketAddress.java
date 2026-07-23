@@ -125,7 +125,6 @@ public final class PacketSocketAddress extends SocketAddress {
         this.sll_addr = sll_addr;
     }
 
-    @Hide
     @Override
     public String toString() {
         return Objects.toString(this);
