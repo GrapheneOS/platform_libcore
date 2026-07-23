@@ -1232,7 +1232,7 @@ static jstring Linux_android_fdsan_get_tag_type(JNIEnv* env, jclass, jlong tag) 
 #endif
 }
 
-static jlong Linux_nativeAndroid_fdsan_get_tag_value(jlong tag) {
+static jlong Linux_nativeAndroid_fdsan_get_tag_value(CRITICAL_JNI_PARAMS_COMMA jlong tag) {
 #if defined(__BIONIC__)
     return android_fdsan_get_tag_value(tag);
 #else
@@ -1464,15 +1464,15 @@ static jobjectArray Linux_android_getaddrinfo(JNIEnv* env, jobject, jstring java
     return result;
 }
 
-static jint Linux_nativeGetegid() {
+static jint Linux_nativeGetegid(CRITICAL_JNI_PARAMS) {
     return getegid();
 }
 
-static jint Linux_nativeGeteuid() {
+static jint Linux_nativeGeteuid(CRITICAL_JNI_PARAMS) {
     return geteuid();
 }
 
-static jint Linux_nativeGetgid() {
+static jint Linux_nativeGetgid(CRITICAL_JNI_PARAMS) {
     return getgid();
 }
 
@@ -1508,11 +1508,11 @@ static jint Linux_getpgid(JNIEnv* env, jobject, jint pid) {
     return throwIfMinusOne(env, "getpgid", TEMP_FAILURE_RETRY(getpgid(pid)));
 }
 
-static jint Linux_nativeGetpid() {
+static jint Linux_nativeGetpid(CRITICAL_JNI_PARAMS) {
     return TEMP_FAILURE_RETRY(getpid());
 }
 
-static jint Linux_nativeGetppid() {
+static jint Linux_nativeGetppid(CRITICAL_JNI_PARAMS) {
     return TEMP_FAILURE_RETRY(getppid());
 }
 
@@ -1621,7 +1621,7 @@ static jobject Linux_getsockoptUcred(JNIEnv* env, jobject, jobject javaFd, jint 
   return makeStructUcred(env, u);
 }
 
-static jint Linux_nativeGettid() {
+static jint Linux_nativeGettid(CRITICAL_JNI_PARAMS) {
 #if defined(__BIONIC__)
   return TEMP_FAILURE_RETRY(gettid());
 #else
@@ -1629,7 +1629,7 @@ static jint Linux_nativeGettid() {
 #endif
 }
 
-static jint Linux_nativeGetuid() {
+static jint Linux_nativeGetuid(CRITICAL_JNI_PARAMS) {
     return getuid();
 }
 
@@ -2823,7 +2823,7 @@ static void Linux_tcsendbreak(JNIEnv* env, jobject, jobject javaFd, jint duratio
   throwIfMinusOne(env, "tcsendbreak", TEMP_FAILURE_RETRY(tcsendbreak(fd, duration)));
 }
 
-static jint Linux_nativeUmaskImpl(jint mask) {
+static jint Linux_nativeUmaskImpl(CRITICAL_JNI_PARAMS_COMMA jint mask) {
     return umask(mask);
 }
 

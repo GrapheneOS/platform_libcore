@@ -51,8 +51,8 @@ droidstubs {
         // flagged APIs can be reverted but disable the compatibility check as it is not required.
         last_released: {
             enabled: false,
-            api_file: ":android.api.combined.system-server.latest",
-            removed_api_file: ":android-removed.api.combined.system-server.latest",
+            api_file: ":android.api.combined.public.latest",
+            removed_api_file: ":android-removed.api.combined.public.latest",
         },
     },
     libs: [

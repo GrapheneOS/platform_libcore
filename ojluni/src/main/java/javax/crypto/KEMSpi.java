@@ -61,7 +61,7 @@ import java.security.spec.AlgorithmParameterSpec;
  * {@snippet lang = java:
  * public static class MyKEMImpl implements KEMSpi {
  *
- *     @Override
+ *     &#64;Override
  *     public KEMSpi.EncapsulatorSpi engineNewEncapsulator(PublicKey publicKey,
  *             AlgorithmParameterSpec spec, SecureRandom secureRandom)
  *             throws InvalidAlgorithmParameterException, InvalidKeyException {
@@ -84,7 +84,7 @@ import java.security.spec.AlgorithmParameterSpec;
  *             this.publicKey = publicKey;
  *         }
  *
- *         @Override
+ *         &#64;Override
  *         public KEM.Encapsulated encapsulate(int from, int to, String algorithm) {
  *             byte[] encapsulation;
  *             byte[] secret;
