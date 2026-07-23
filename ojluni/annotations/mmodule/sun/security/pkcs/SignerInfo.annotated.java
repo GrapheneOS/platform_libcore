@@ -96,6 +96,5 @@ public sun.security.pkcs.PKCS7 getTsToken() throws java.io.IOException { throw n
 @android.annotation.Hide
 public java.security.Timestamp getTimestamp() throws java.security.cert.CertificateException, java.io.IOException, java.security.NoSuchAlgorithmException, java.security.SignatureException { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public java.lang.String toString() { throw new RuntimeException("Stub!"); }
 }

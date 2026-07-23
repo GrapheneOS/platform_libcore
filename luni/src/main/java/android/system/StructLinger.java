@@ -79,7 +79,6 @@ public final class StructLinger {
         return l_onoff != 0;
     }
 
-    @Hide
     @Override
     public String toString() {
         return Objects.toString(this);

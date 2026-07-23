@@ -100,7 +100,6 @@ public sun.security.pkcs.SignerInfo[] getSignerInfos() { throw new RuntimeExcept
 @android.annotation.Hide
 public X509Certificate getCertificate(java.math.BigInteger serial, X500Name issuerName) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public java.lang.String toString() { throw new RuntimeException("Stub!"); }
 
 @android.annotation.Hide

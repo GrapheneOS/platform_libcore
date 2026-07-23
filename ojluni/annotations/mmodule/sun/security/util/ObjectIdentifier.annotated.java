@@ -48,16 +48,13 @@ public static sun.security.util.ObjectIdentifier newInternal(int[] values) { thr
 @Deprecated
 public boolean equals(sun.security.util.ObjectIdentifier other) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public boolean equals(java.lang.Object obj) { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public int hashCode() { throw new RuntimeException("Stub!"); }
 
 @android.annotation.Hide
 public int[] toIntArray() { throw new RuntimeException("Stub!"); }
 
-@android.annotation.Hide
 public java.lang.String toString() { throw new RuntimeException("Stub!"); }
 }
 
