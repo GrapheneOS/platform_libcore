@@ -944,12 +944,10 @@ public class Runtime {
             System.logW("Attempt to load writable file: " + filename
                     + ". This will throw on a future Android version"
             + ". Current sdk version: " + VMRuntime.getSdkVersion());
-            if (VMRuntime.isReadOnlyDynamicCodeLoadWwLogEnabled()) {
-                LibcoreStatsLog.writeRuntimeUnsafeDclReported(
-                        uid,
-                        fromClass.getPackageName(),
-                        file.getName());
-            }
+            LibcoreStatsLog.writeRuntimeUnsafeDclReported(
+                    uid,
+                    fromClass.getPackageName(),
+                    file.getName());
             if (VMRuntime.isReadOnlyDynamicCodeLoadThrowExceptionEnabled()
                     && VMRuntime.isThrowErrorForWritableDclEnabled()
                     && VMRuntime.getSdkVersion() >= VersionCodes.CINNAMON_BUN) {

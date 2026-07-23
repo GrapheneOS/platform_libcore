@@ -1071,9 +1071,6 @@ public final class VMRuntime {
     public static native boolean isReadOnlyDynamicCodeLoadThrowExceptionEnabled();
 
     @Hide
-    public static native boolean isReadOnlyDynamicCodeLoadWwLogEnabled();
-
-    @Hide
     public static boolean isThrowErrorForWritableDclEnabled() {
         return Compatibility.isChangeEnabled(THROW_ERROR_FOR_WRITABLE_DCL);
     }
