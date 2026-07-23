@@ -948,8 +948,7 @@ public class Runtime {
                     uid,
                     fromClass.getPackageName(),
                     file.getName());
-            if (VMRuntime.isReadOnlyDynamicCodeLoadThrowExceptionEnabled()
-                    && VMRuntime.isThrowErrorForWritableDclEnabled()
+            if (VMRuntime.isThrowErrorForWritableDclEnabled()
                     && VMRuntime.getSdkVersion() >= VersionCodes.CINNAMON_BUN) {
                 throw new UnsatisfiedLinkError(
                   "Attempt to load writable file: " + filename);
