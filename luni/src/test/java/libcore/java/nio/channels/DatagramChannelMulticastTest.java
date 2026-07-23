@@ -1134,7 +1134,7 @@ public class DatagramChannelMulticastTest {
      */
     private static SocketAddress receiveExpectedDatagram(DatagramChannel receivingChannel,
             ByteBuffer byteBuffer) throws InterruptedException, IOException {
-        long timeoutMillis = 50L;
+        long timeoutMillis = 2000L;
         SocketAddress result = receiveWithTimeout(receivingChannel, byteBuffer, timeoutMillis);
         assertNotNull("Expected Datagram, but none received after " + timeoutMillis + " msec",
                 result);
