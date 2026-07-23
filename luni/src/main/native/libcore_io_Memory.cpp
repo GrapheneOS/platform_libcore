@@ -101,11 +101,11 @@ static void Memory_memmove(JNIEnv* env, jclass, jobject dstObject, jint dstOffse
     memmove(dstBytes.get() + dstOffset, srcBytes.get() + srcOffset, length);
 }
 
-static jbyte Memory_peekByte(jlong srcAddress) {
+static jbyte Memory_peekByte(CRITICAL_JNI_PARAMS_COMMA jlong srcAddress) {
     return *cast<const jbyte*>(srcAddress);
 }
 
-static void Memory_pokeByte(jlong dstAddress, jbyte value) {
+static void Memory_pokeByte(CRITICAL_JNI_PARAMS_COMMA jlong dstAddress, jbyte value) {
     *cast<jbyte*>(dstAddress) = value;
 }
 
@@ -157,27 +157,27 @@ static void Memory_pokeShortArray(JNIEnv* env, jclass, jlong dstAddress, jshortA
     POKER(jshort, Short, jshort, swapShorts);
 }
 
-static jshort Memory_peekShortNative(jlong srcAddress) {
+static jshort Memory_peekShortNative(CRITICAL_JNI_PARAMS_COMMA jlong srcAddress) {
     return get_unaligned<jshort>(cast<const jshort*>(srcAddress));
 }
 
-static void Memory_pokeShortNative(jlong dstAddress, jshort value) {
+static void Memory_pokeShortNative(CRITICAL_JNI_PARAMS_COMMA jlong dstAddress, jshort value) {
     put_unaligned<jshort>(cast<jshort*>(dstAddress), value);
 }
 
-static jint Memory_peekIntNative(jlong srcAddress) {
+static jint Memory_peekIntNative(CRITICAL_JNI_PARAMS_COMMA jlong srcAddress) {
     return get_unaligned<jint>(cast<const jint*>(srcAddress));
 }
 
-static void Memory_pokeIntNative(jlong dstAddress, jint value) {
+static void Memory_pokeIntNative(CRITICAL_JNI_PARAMS_COMMA jlong dstAddress, jint value) {
     put_unaligned<jint>(cast<jint*>(dstAddress), value);
 }
 
-static jlong Memory_peekLongNative(jlong srcAddress) {
+static jlong Memory_peekLongNative(CRITICAL_JNI_PARAMS_COMMA jlong srcAddress) {
     return get_unaligned<jlong>(cast<const jlong*>(srcAddress));
 }
 
-static void Memory_pokeLongNative(jlong dstAddress, jlong value) {
+static void Memory_pokeLongNative(CRITICAL_JNI_PARAMS_COMMA jlong dstAddress, jlong value) {
     put_unaligned<jlong>(cast<jlong*>(dstAddress), value);
 }
 
