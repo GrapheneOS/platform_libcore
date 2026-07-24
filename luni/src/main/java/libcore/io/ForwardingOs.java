@@ -682,6 +682,5 @@ public class ForwardingOs implements Os {
     public int writev(FileDescriptor fd, Object[] buffers, int[] offsets, int[] byteCounts) throws ErrnoException, InterruptedIOException { return os.writev(fd, buffers, offsets, byteCounts); }
 
 
-    @Hide
     public String toString() { return "ForwardingOs{os=" + os + "}"; }
 }

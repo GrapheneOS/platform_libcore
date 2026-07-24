@@ -111,7 +111,6 @@ public final class NetlinkSocketAddress extends SocketAddress {
         return nlGroupsMask;
     }
 
-    @Hide
     @Override public String toString() {
       return Objects.toString(this);
     }

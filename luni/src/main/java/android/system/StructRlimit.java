@@ -51,7 +51,6 @@ public final class StructRlimit {
         this.rlim_max = rlim_max;
     }
 
-    @Hide
     @Override public String toString() {
         return Objects.toString(this);
     }
