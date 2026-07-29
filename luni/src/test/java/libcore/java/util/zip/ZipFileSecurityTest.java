@@ -205,4 +205,40 @@ public final class ZipFileSecurityTest {
         }
         return -1;
     }
+
+    @Test
+    public void zipFileCorruptHeaderSizeRejected() throws Exception {
+        File file = tempFolder.newFile("corrupt_header.zip");
+        writeDummyZip(file);
+
+        // CEN filename length is at offset 28 in CEN header.
+        // Make it larger than the CEN buffer size.
+        // Dummy ZIP has one entry "test.txt" (8 bytes name).
+        // CEN size is CENHDR (46) + 8 = 54 bytes.
+        // Let's set filename length to 100.
+        modifyCenFilenameLengthOnDisk(file, 100);
+
+        try (ZipFile zf = new ZipFile(file)) {
+            fail("ZipException expected");
+        } catch (ZipException e) {
+            assertTrue("Actual message: " + e.getMessage(),
+                    e.getMessage().contains("bad header size"));
+        }
+    }
+
+    private void modifyCenFilenameLengthOnDisk(File file, int newLength) throws IOException {
+        byte[] fileBytes = java.nio.file.Files.readAllBytes(file.toPath());
+        byte[] cenSig = {0x50, 0x4b, 0x01, 0x02};
+        int cenPos = findBytes(fileBytes, cenSig);
+        assertTrue("CEN signature not found", cenPos >= 0);
+
+        int namLenPos = cenPos + 28; // CENNAM offset is 28
+
+        try (RandomAccessFile raf = new RandomAccessFile(file, "rw")) {
+            raf.seek(namLenPos);
+            // Write 16-bit integer in little endian
+            raf.write(newLength & 0xff);
+            raf.write((newLength >> 8) & 0xff);
+        }
+    }
 }
