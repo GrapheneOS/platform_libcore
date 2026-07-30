@@ -294,13 +294,9 @@ static const char *parentPath;
  */
 static const char * const *parentPathv;
 
-static jfieldID field_exitcode;
-
 JNIEXPORT void JNICALL
 UNIXProcess_initIDs(JNIEnv *env, jclass clazz)
 {
-    field_exitcode = (*env)->GetFieldID(env, clazz, "exitcode", "I");
-
     parentPath  = effectivePath();
     parentPathv = splitPath(env, parentPath);
 
