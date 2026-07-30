@@ -2069,6 +2069,13 @@ public class ZipFile implements ZipConstants, Closeable {
                 // BEGIN Android-changed: Optimize duplicate check and mitigate double-decoding
                 // (b/514725100).
                 int nlen = CENNAM(cen, pos);
+                // BEGIN Android-added: Prevent out of bounds read before checkAndAddEntry
+                // (b/529404129).
+                if ((long) entryPos + nlen > limit) {
+                    zerror("invalid CEN header (bad header size)");
+                }
+                // END Android-added: Prevent out of bounds read before checkAndAddEntry
+                // (b/529404129).
                 ZipCoder zcp = zipCoderForPos(pos);
                 int hash = 0;
                 String name = null;

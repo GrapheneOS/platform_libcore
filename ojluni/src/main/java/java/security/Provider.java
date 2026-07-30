@@ -1366,6 +1366,10 @@ public abstract class Provider extends Properties {
         addEngine("KeyAgreement",                       true,  null);
         addEngine("KeyGenerator",                       false, null);
         addEngine("SecretKeyFactory",                   false, null);
+        // BEGIN Android-changed: Support KDF and KEM engine types.
+        addEngine("KDF",                                false, "javax.crypto.KDFParameters");
+        addEngine("KEM",                                false, null);
+        // END Android-changed: Support KDF and KEM engine types.
         // JSSE
         addEngine("KeyManagerFactory",                  false, null);
         addEngine("SSLContext",                         false, null);
