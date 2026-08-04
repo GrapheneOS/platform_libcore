@@ -1068,6 +1068,11 @@ public abstract class SSLSocket extends Socket
      * been listed by getSupportedCipherSuites(), or the method will
      * fail.  Following a successful call to this method, only suites
      * listed in the <code>suites</code> parameter are enabled for use.
+     * <p>
+     * On Android 10 (API level 29) and higher, when TLS 1.3 is enabled, its
+     * supported cipher suites are always enabled and cannot be individually
+     * disabled using this method. Attempts to disable TLS 1.3 cipher suites
+     * are ignored.
      * <P>
      * See {@link #getEnabledCipherSuites()} for more information
      * on why a specific ciphersuite may never be used on a connection.
