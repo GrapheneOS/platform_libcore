@@ -178,11 +178,12 @@ public abstract class URLStreamHandler {
             */
             LOOP: for (i = start; i < limit; i++) {
                 switch (spec.charAt(i)) {
-                    case '/':  // Start of path
-                    case '\\': // Start of path - see https://url.spec.whatwg.org/#host-state
-                    case '?':  // Start of query
-                    case '#':  // Start of fragment
+                    // '/', '\\': Start of path
+                    // '?': Start of query
+                    // '#': Start of fragment
+                    case '/', '\\', '?', '#' -> {
                         break LOOP;
+                    }
                 }
             }
             // END Android-changed: Check for all hostname termination chars. http://b/110955991

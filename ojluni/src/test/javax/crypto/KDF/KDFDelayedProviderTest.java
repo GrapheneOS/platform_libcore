@@ -47,33 +47,41 @@ import java.util.Objects;
 
 public class KDFDelayedProviderTest {
     public static void main(String[] args) throws Exception {
-        Security.addProvider(new Provider1());
-        Security.addProvider(new Provider2());
-        Security.addProvider(new Provider3());
-        KDF kdf;
-
-        kdf = KDF.getInstance("X", new KDFParameters() {});
-        kdf.deriveData(new AlgorithmParameterSpec() {});
-        Asserts.assertEquals(kdf.getProviderName(), "P1");
-
-        kdf = KDF.getInstance("X");
-        kdf.deriveData(new MyDerivationSpec() {});
-        Asserts.assertEquals(kdf.getProviderName(), "P2");
-
-        kdf = KDF.getInstance("X");
-        kdf.deriveData(new AlgorithmParameterSpec() {});
-        Asserts.assertEquals(kdf.getProviderName(), "P3");
-
-        boolean thrown = true;
+        // BEGIN Android-changed: Clean up installed providers in finally block.
         try {
-            kdf = KDF.getInstance("Y");
-            thrown = false;
-        } catch(Exception nsae) {
-            // Expected exception
-            Asserts.assertTrue(nsae instanceof NoSuchAlgorithmException);
-            System.out.println("Expected NoSuchAlgorithmException");
+            Security.addProvider(new Provider1());
+            Security.addProvider(new Provider2());
+            Security.addProvider(new Provider3());
+            KDF kdf;
+
+            kdf = KDF.getInstance("X", new KDFParameters() {});
+            kdf.deriveData(new AlgorithmParameterSpec() {});
+            Asserts.assertEquals(kdf.getProviderName(), "P1");
+
+            kdf = KDF.getInstance("X");
+            kdf.deriveData(new MyDerivationSpec() {});
+            Asserts.assertEquals(kdf.getProviderName(), "P2");
+
+            kdf = KDF.getInstance("X");
+            kdf.deriveData(new AlgorithmParameterSpec() {});
+            Asserts.assertEquals(kdf.getProviderName(), "P3");
+
+            boolean thrown = true;
+            try {
+                kdf = KDF.getInstance("Y");
+                thrown = false;
+            } catch(Exception nsae) {
+                // Expected exception
+                Asserts.assertTrue(nsae instanceof NoSuchAlgorithmException);
+                System.out.println("Expected NoSuchAlgorithmException");
+            }
+            Asserts.assertTrue(thrown);
+        } finally {
+            Security.removeProvider("P1");
+            Security.removeProvider("P2");
+            Security.removeProvider("P3");
         }
-        Asserts.assertTrue(thrown);
+        // END Android-changed: Clean up installed providers in finally block.
 
         // Android-removed: HKDF-SHA256 provider (SunJCE) is not present in Android libcore.
         /*
