@@ -22,8 +22,10 @@ import static org.junit.Assert.fail;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.MulticastSocket;
+import java.net.NetworkInterface;
 import java.net.SocketTimeoutException;
 import libcore.junit.util.ResourceLeakageDetector;
 import libcore.test.util.MulticastUtil;
@@ -53,7 +55,8 @@ public final class MulticastSocketTest {
     }
 
     private void testGroupReceive(InetAddress mcGroup) throws IOException {
-        assumeMulticastCapabilities();
+        MulticastUtil.Capabilities multicastInfo = MulticastUtil.getMulticastCapabilities();
+        assumeMulticastCapabilities(multicastInfo);
 
         final String message = "hello";
 
@@ -61,6 +64,11 @@ public final class MulticastSocketTest {
              DatagramSocket ds = new DatagramSocket()) {
             mcSock.setSoTimeout(SO_TIMEOUT);
             final int mcPort = mcSock.getLocalPort();
+
+            NetworkInterface netIf = (mcGroup instanceof Inet4Address)
+                    ? multicastInfo.ipv4NetworkInterface()
+                    : multicastInfo.ipv6NetworkInterface();
+            mcSock.setNetworkInterface(netIf);
 
             DatagramPacket p = new DatagramPacket(message.getBytes(), message.length());
             p.setAddress(mcGroup);
@@ -94,9 +102,7 @@ public final class MulticastSocketTest {
         }
     }
 
-    private void assumeMulticastCapabilities() throws IOException {
-        var multicastInfo = MulticastUtil.getMulticastCapabilities();
-
+    private void assumeMulticastCapabilities(MulticastUtil.Capabilities multicastInfo) {
         Assume.assumeTrue("Device does not support multicast. Skipping test.",
                 multicastInfo.supportsMulticast());
         Assume.assumeTrue("No IPv4 multicast interface found. Skipping test.",
