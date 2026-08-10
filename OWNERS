@@ -22,5 +22,4 @@ per-file **_ravenwood.* = file:platform/frameworks/base:/ravenwood/OWNERS
 hboehm@google.com #{LAST_RESORT_SUGGESTION}
 narayan@google.com #{LAST_RESORT_SUGGESTION}
 ngeoffray@google.com #{LAST_RESORT_SUGGESTION}
-rpl@google.com #{LAST_RESORT_SUGGESTION}
 vmarko@google.com #{LAST_RESORT_SUGGESTION}
