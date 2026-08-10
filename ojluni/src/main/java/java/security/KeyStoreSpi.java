@@ -511,6 +511,10 @@ public abstract class KeyStoreSpi {
                 Key key = engineGetKey(alias, password);
                 if (key instanceof PrivateKey) {
                     Certificate[] chain = engineGetCertificateChain(alias);
+                    // Android-added: Return null if missing certificate chain (b/543979648)
+                    if (chain == null || chain.length == 0) {
+                        return null;
+                    }
                     return new KeyStore.PrivateKeyEntry((PrivateKey)key, chain);
                 } else if (key instanceof SecretKey) {
                     return new KeyStore.SecretKeyEntry((SecretKey)key);
