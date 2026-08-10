@@ -65,20 +65,27 @@ public class KDFDelayedProviderThreadingTest {
     }
 
     public static void main(String[] args) throws Exception {
-        Security.insertProviderAt(new P(), 1);
-        for (int i = 0; i < ITERATIONS; i++) {
-            test();
-        }
+        // BEGIN Android-changed: Clean up installed provider in finally block.
+        Provider p = new P();
+        try {
+            Security.insertProviderAt(p, 1);
+            for (int i = 0; i < ITERATIONS; i++) {
+                test();
+            }
 
-        // If the value of threadOrderReversalCounter is consistently zero,
-        // then this test may need to be adjusted for newer hardware to ensure
-        // a thorough test. This didn't seem fitting for a check, such as
-        // `Asserts.assertTrue(threadOrderReversalCounter > 0);`, since we
-        // may not want to start failing the test right away when running on
-        // better hardware someday.
-        System.out.println("Also tested atypical threading condition "
-                           + threadOrderReversalCounter + "/" + ITERATIONS
-                           + " iterations (depends on hardware specs/utilization).");
+            // If the value of threadOrderReversalCounter is consistently zero,
+            // then this test may need to be adjusted for newer hardware to ensure
+            // a thorough test. This didn't seem fitting for a check, such as
+            // `Asserts.assertTrue(threadOrderReversalCounter > 0);`, since we
+            // may not want to start failing the test right away when running on
+            // better hardware someday.
+            System.out.println("Also tested atypical threading condition "
+                               + threadOrderReversalCounter + "/" + ITERATIONS
+                               + " iterations (depends on hardware specs/utilization).");
+        } finally {
+            Security.removeProvider(p.getName());
+        }
+        // END Android-changed: Clean up installed provider in finally block.
     }
 
     static void test() throws Exception {
