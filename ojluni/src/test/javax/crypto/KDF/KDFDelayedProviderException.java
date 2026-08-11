@@ -47,24 +47,32 @@ import java.security.spec.NamedParameterSpec;
 public class KDFDelayedProviderException {
     public static void main(String[] args) throws Exception {
 
-        Security.addProvider(new P1()); // only accepts NamedParameterSpec.ED25519
-        Security.addProvider(new P2()); // only accepts NamedParameterSpec.ED448
+        // BEGIN Android-changed: Clean up installed providers in finally block.
+        Provider p1 = new P1();
+        Provider p2 = new P2();
+        try {
+            Security.addProvider(p1); // only accepts NamedParameterSpec.ED25519
+            Security.addProvider(p2); // only accepts NamedParameterSpec.ED448
 
-        checkMessage("No provider supports this input",
-                () -> KDF.getInstance("K").deriveData(NamedParameterSpec.X25519));
+            checkMessage("No provider supports this input",
+                    () -> KDF.getInstance("K").deriveData(NamedParameterSpec.X25519));
 
-        checkMessage("The specified P1 provider does not support this input",
-                () -> KDF.getInstance("K", "P1").deriveData(NamedParameterSpec.ED448));
+            checkMessage("The specified P1 provider does not support this input",
+                    () -> KDF.getInstance("K", "P1").deriveData(NamedParameterSpec.ED448));
 
-        // ED448 is supported by one provider
-        KDF.getInstance("K").deriveData(NamedParameterSpec.ED448);
+            // ED448 is supported by one provider
+            KDF.getInstance("K").deriveData(NamedParameterSpec.ED448);
 
-        // After P1 has been selected, ED448 is no longer supported
-        var k = KDF.getInstance("K");
-        k.deriveData(NamedParameterSpec.ED25519);
-        checkMessage("The previously selected P1 provider does not support this input",
-                () -> k.deriveData(NamedParameterSpec.ED448));
-
+            // After P1 has been selected, ED448 is no longer supported
+            var k = KDF.getInstance("K");
+            k.deriveData(NamedParameterSpec.ED25519);
+            checkMessage("The previously selected P1 provider does not support this input",
+                    () -> k.deriveData(NamedParameterSpec.ED448));
+        } finally {
+            Security.removeProvider(p1.getName());
+            Security.removeProvider(p2.getName());
+        }
+        // END Android-changed: Clean up installed providers in finally block.
     }
 
     public static void checkMessage(String msg, Asserts.TestMethod testMethod) {
