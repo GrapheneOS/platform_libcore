@@ -27,6 +27,7 @@
 package java.nio;
 
 import java.io.FileDescriptor;
+import java.lang.ref.Reference;
 import java.util.Objects;
 
 import dalvik.annotation.codegen.CovariantReturnType;
@@ -247,7 +248,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private byte get(long a) {
-        return Memory.peekByte(a);
+        try {
+            return Memory.peekByte(a);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -279,8 +284,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         int rem = (pos <= lim ? lim - pos : 0);
         if (length > rem)
             throw new BufferUnderflowException();
-        Memory.peekByteArray(ix(pos),
-                dst, dstOffset, length);
+        try {
+            Memory.peekByteArray(ix(pos),
+                    dst, dstOffset, length);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         position = pos + length;
         return this;
     }
@@ -292,13 +301,21 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         }
         checkBounds(index, length, limit());
         checkBounds(dstOffset, length, dst.length);
-        Memory.peekByteArray(ix(index),
-                dst, dstOffset, length);
+        try {
+            Memory.peekByteArray(ix(index),
+                    dst, dstOffset, length);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
     private ByteBuffer put(long a, byte x) {
-        Memory.pokeByte(a, x);
+        try {
+            Memory.pokeByte(a, x);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -307,7 +324,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        return super.put(src);
+        try {
+            return super.put(src);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -350,8 +371,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         int rem = (pos <= lim ? lim - pos : 0);
         if (length > rem)
             throw new BufferOverflowException();
-        Memory.pokeByteArray(ix(pos),
-                src, srcOffset, length);
+        try {
+            Memory.pokeByteArray(ix(pos),
+                    src, srcOffset, length);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         position = pos + length;
         return this;
     }
@@ -370,7 +395,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         int lim = limit();
         assert (pos <= lim);
         int rem = (pos <= lim ? lim - pos : 0);
-        System.arraycopy(hb, position + offset, hb, offset, remaining());
+        try {
+            System.arraycopy(hb, position + offset, hb, offset, remaining());
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         position(rem);
         limit(capacity());
         discardMark();
@@ -408,7 +437,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (newPosition > limit()) {
             throw new BufferUnderflowException();
         }
-        char x = (char) Memory.peekShort(ix(position), !nativeByteOrder);
+        char x;
+        try {
+            x = (char) Memory.peekShort(ix(position), !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         position = newPosition;
         return x;
     }
@@ -419,7 +453,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
             throw new IllegalStateException("buffer is inaccessible");
         }
         checkIndex(i, Character.BYTES);
-        return (char) Memory.peekShort(ix(i), !nativeByteOrder);
+        try {
+            return (char) Memory.peekShort(ix(i), !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -427,7 +465,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        return (char) Memory.peekShort(ix(i), !nativeByteOrder);
+        try {
+            return (char) Memory.peekShort(ix(i), !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -435,12 +477,20 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekCharArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekCharArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putChar(long a, char x) {
-        Memory.pokeShort(a, (short) x, !nativeByteOrder);
+        try {
+            Memory.pokeShort(a, (short) x, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -481,8 +531,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeCharArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeCharArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -505,7 +559,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private short getShort(long a) {
-        return Memory.peekShort(a, !nativeByteOrder);
+        try {
+            return Memory.peekShort(a, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -537,12 +595,20 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekShortArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekShortArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putShort(long a, short x) {
-        Memory.pokeShort(a, x, !nativeByteOrder);
+        try {
+            Memory.pokeShort(a, x, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -583,8 +649,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeShortArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeShortArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -607,7 +677,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private int getInt(long a) {
-        return Memory.peekInt(a, !nativeByteOrder);
+        try {
+            return Memory.peekInt(a, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -639,12 +713,20 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekIntArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekIntArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putInt(long a, int x) {
-        Memory.pokeInt(a, x, !nativeByteOrder);
+        try {
+            Memory.pokeInt(a, x, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -685,8 +767,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeIntArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeIntArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -709,7 +795,11 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private long getLong(long a) {
-        return Memory.peekLong(a, !nativeByteOrder);
+        try {
+            return Memory.peekLong(a, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -741,12 +831,20 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekLongArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekLongArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putLong(long a, long x) {
-        Memory.pokeLong(a, x, !nativeByteOrder);
+        try {
+            Memory.pokeLong(a, x, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -787,8 +885,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeLongArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeLongArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -811,7 +913,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private float getFloat(long a) {
-        int x = Memory.peekInt(a, !nativeByteOrder);
+        int x;
+        try {
+            x = Memory.peekInt(a, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return Float.intBitsToFloat(x);
     }
 
@@ -844,13 +951,21 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekFloatArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekFloatArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putFloat(long a, float x) {
         int y = Float.floatToRawIntBits(x);
-        Memory.pokeInt(a, y, !nativeByteOrder);
+        try {
+            Memory.pokeInt(a, y, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -891,8 +1006,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeFloatArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeFloatArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
@@ -915,7 +1034,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
     }
 
     private double getDouble(long a) {
-        long x = Memory.peekLong(a, !nativeByteOrder);
+        long x;
+        try {
+            x = Memory.peekLong(a, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return Double.longBitsToDouble(x);
     }
 
@@ -948,13 +1072,21 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.peekDoubleArray(ix(pos),
-                dst, dstOffset, length, !nativeByteOrder);
+        try {
+            Memory.peekDoubleArray(ix(pos),
+                    dst, dstOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     private ByteBuffer putDouble(long a, double x) {
         long y = Double.doubleToRawLongBits(x);
-        Memory.pokeLong(a, y, !nativeByteOrder);
+        try {
+            Memory.pokeLong(a, y, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
         return this;
     }
 
@@ -995,8 +1127,12 @@ public class DirectByteBuffer extends MappedByteBuffer implements DirectBuffer {
         if (!memoryRef.isAccessible) {
             throw new IllegalStateException("buffer is inaccessible");
         }
-        Memory.pokeDoubleArray(ix(pos),
-                src, srcOffset, length, !nativeByteOrder);
+        try {
+            Memory.pokeDoubleArray(ix(pos),
+                    src, srcOffset, length, !nativeByteOrder);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     @Override
