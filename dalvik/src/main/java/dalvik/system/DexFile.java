@@ -376,6 +376,9 @@ public final class DexFile {
     /**
      * Called when the class is finalized. Makes sure the DEX file is closed.
      *
+     * <p>Note: dex2oat bypasses finalization during multi-process app image generation by dropping the
+     * java.lang.ref.FinalizerReference.head poimter before GC.
+     *
      * @throws IOException
      *             if an I/O error occurs during closing the file, which
      *             normally should not happen
