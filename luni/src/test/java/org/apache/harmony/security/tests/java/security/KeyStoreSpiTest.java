@@ -30,6 +30,7 @@ import java.security.KeyStoreSpi;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 import java.security.PublicKey;
+import java.security.PrivateKey;
 import java.security.SignatureException;
 import java.security.UnrecoverableEntryException;
 import java.security.UnrecoverableKeyException;
@@ -235,6 +236,52 @@ public class KeyStoreSpiTest extends TestCase {
             }
         };
         assertFalse(ksSpi.engineProbe(inputStream));
+    }
+
+    public void testEngineGetEntry_privateKeyWithNullChain() throws Exception {
+        final PrivateKey mockPrivateKey = new PrivateKey() {
+            @Override public String getAlgorithm() { return "RSA"; }
+            @Override public String getFormat() { return null; }
+            @Override public byte[] getEncoded() { return null; }
+        };
+        KeyStoreSpi ksSpi = new MyKeyStoreSpi() {
+            @Override
+            public boolean engineIsKeyEntry(String alias) {
+                return true;
+            }
+            @Override
+            public Key engineGetKey(String alias, char[] password) {
+                return mockPrivateKey;
+            }
+            @Override
+            public Certificate[] engineGetCertificateChain(String alias) {
+                return null;
+            }
+        };
+        assertNull(ksSpi.engineGetEntry("alias", null));
+    }
+
+    public void testEngineGetEntry_privateKeyWithEmptyChain() throws Exception {
+        final PrivateKey mockPrivateKey = new PrivateKey() {
+            @Override public String getAlgorithm() { return "RSA"; }
+            @Override public String getFormat() { return null; }
+            @Override public byte[] getEncoded() { return null; }
+        };
+        KeyStoreSpi ksSpi = new MyKeyStoreSpi() {
+            @Override
+            public boolean engineIsKeyEntry(String alias) {
+                return true;
+            }
+            @Override
+            public Key engineGetKey(String alias, char[] password) {
+                return mockPrivateKey;
+            }
+            @Override
+            public Certificate[] engineGetCertificateChain(String alias) {
+                return new Certificate[0];
+            }
+        };
+        assertNull(ksSpi.engineGetEntry("alias", null));
     }
 }
 
