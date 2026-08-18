@@ -286,6 +286,12 @@ public final class Class<T> implements java.io.Serializable,
      */
     private transient int dexTypeIndex;
 
+    /**
+     * The lowest dex field index of all fields declared by this class in the dex file.
+     * Used by the runtime to compute field dex indexes dynamically.
+     */
+    private transient int firstFieldIdx;
+
     /** Number of instance fields that are object references. */
     private transient int numReferenceInstanceFields;
 
