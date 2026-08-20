@@ -1308,7 +1308,7 @@ java_library {
     srcs: [
         // Needs @UnsupportedAppUsage definition from this source
         ":app-compat-annotations-source",
-        // Needs @AssumeFalseForR8 and AconfigFlagAccessor from this source
+        // Needs @AssumeFalseForR8 from this source
         ":framework-api-annotations",
     ],
     sdk_version: "none",
