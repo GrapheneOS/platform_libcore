@@ -13393,6 +13393,7 @@ package java.util {
   public abstract class AbstractSequentialList<E> extends java.util.AbstractList<E> {
     ctor protected AbstractSequentialList();
     method public E get(int);
+    method @NonNull public abstract java.util.ListIterator<E> listIterator(int);
   }
 
   public abstract class AbstractSet<E> extends java.util.AbstractCollection<E> implements java.util.Set<E> {
