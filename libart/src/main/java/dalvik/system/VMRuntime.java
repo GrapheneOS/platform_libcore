@@ -1067,8 +1067,6 @@ public final class VMRuntime {
     @Hide
     public static native long getFullGcCount();
 
-    @Hide
-    public static native boolean isReadOnlyDynamicCodeLoadThrowExceptionEnabled();
 
     @Hide
     public static boolean isThrowErrorForWritableDclEnabled() {
